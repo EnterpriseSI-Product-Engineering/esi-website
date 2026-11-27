@@ -47,7 +47,7 @@ const StacbotUses = () => {
           </OrbitingCircles>
         </div>
       </div>
-      <div className="border  rounded-xl grid place-items-center bg-white">
+      <div className="border  rounded-xl grid place-items-center bg-[#f9f7ef]">
         <img src={IMGS.STACBOT_GIF} alt="" className="mt-15" />
       </div>
     </div>

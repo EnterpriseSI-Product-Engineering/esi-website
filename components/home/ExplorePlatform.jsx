@@ -86,7 +86,7 @@ export default function ExplorePlatform() {
   const current = PLATFORM_TABS.find((t) => t.id === activeTab) || PLATFORM_TABS[0];
 
   return (
-    <section id="explore-platform" className="py-20 md:py-28 bg-[#f8fafc] border-b border-neutral-300/60">
+    <section id="explore-platform" className="py-20 md:py-28 bg-[#f9f7ef] border-b border-neutral-300/60">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
@@ -114,7 +114,7 @@ export default function ExplorePlatform() {
                 className={`flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer border ${
                   isActive
                     ? "bg-[#047857] text-white border-[#047857] shadow-md shadow-[#047857]/20"
-                    : "bg-[#f8fafc] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#eef2f7]"
+                    : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                 }`}
               >
                 <Icon className={`w-5 h-5 ${isActive ? "text-white" : "text-[#047857]"}`} />
@@ -125,7 +125,7 @@ export default function ExplorePlatform() {
         </div>
 
         {/* Active Tab Content Card */}
-        <div className="rounded-3xl bg-[#f8fafc] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-12 transition-all duration-300">
+        <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-12 transition-all duration-300">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content Column */}
             <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
@@ -175,7 +175,7 @@ export default function ExplorePlatform() {
             </div>
 
             {/* Right Feature Highlights Column */}
-            <div className="lg:col-span-5 bg-[#f8fafc] rounded-2xl p-6 sm:p-7 border border-neutral-300/80 space-y-4 shadow-sm">
+            <div className="lg:col-span-5 bg-[#f9f7ef] rounded-2xl p-6 sm:p-7 border border-neutral-300/80 space-y-4 shadow-sm">
               <div className="flex items-center justify-between pb-3 border-b border-neutral-300">
                 <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
                   Feature Highlights
@@ -187,7 +187,7 @@ export default function ExplorePlatform() {
                 {current.features.map((f, i) => (
                   <div
                     key={i}
-                    className="p-4 rounded-xl bg-[#f8fafc] border border-neutral-300/80 shadow-xs hover:border-[#047857]/40 transition-colors"
+                    className="p-4 rounded-xl bg-[#f9f7ef] border border-neutral-300/80 shadow-xs hover:border-[#047857]/40 transition-colors"
                   >
                     <div className="font-semibold text-sm text-neutral-900 mb-1">{f.name}</div>
                     <div className="text-xs text-neutral-500 leading-relaxed">{f.desc}</div>

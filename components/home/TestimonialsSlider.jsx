@@ -110,7 +110,7 @@ export default function TestimonialsSlider() {
   return (
     <section
       id="testimonials"
-      className="relative py-20 md:py-28 bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9]/60 to-[#f8fafc] border-b border-neutral-300/60 overflow-hidden"
+      className="relative py-20 md:py-28 bg-gradient-to-b from-[#f9f7ef] via-[#f1f5f9]/60 to-[#f9f7ef] border-b border-neutral-300/60 overflow-hidden"
       aria-label="Client testimonials and reviews"
     >
       {/* Background Decorative Accents */}
@@ -179,7 +179,7 @@ export default function TestimonialsSlider() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsPaused(!isPaused)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-900 bg-white border border-neutral-200 px-3 py-1.5 rounded-lg shadow-2xs hover:bg-neutral-50 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 hover:text-neutral-900 bg-[#f9f7ef] border border-neutral-200 px-3 py-1.5 rounded-lg shadow-2xs hover:bg-[#f2efe4] transition cursor-pointer"
               title={isPaused ? "Resume auto-sliding" : "Pause auto-sliding"}
               aria-label={isPaused ? "Resume auto-sliding" : "Pause auto-sliding"}
             >
@@ -205,7 +205,7 @@ export default function TestimonialsSlider() {
             <button
               onClick={handlePrev}
               disabled={total <= visibleCount}
-              className="p-2 rounded-full bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:text-[#047857] hover:border-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-2xs cursor-pointer"
+              className="p-2 rounded-full bg-[#f9f7ef] border border-neutral-200 text-neutral-700 hover:bg-[#f2efe4] hover:text-[#047857] hover:border-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-2xs cursor-pointer"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -213,7 +213,7 @@ export default function TestimonialsSlider() {
             <button
               onClick={handleNext}
               disabled={total <= visibleCount}
-              className="p-2 rounded-full bg-white border border-neutral-200 text-neutral-700 hover:bg-neutral-50 hover:text-[#047857] hover:border-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-2xs cursor-pointer"
+              className="p-2 rounded-full bg-[#f9f7ef] border border-neutral-200 text-neutral-700 hover:bg-[#f2efe4] hover:text-[#047857] hover:border-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-2xs cursor-pointer"
               aria-label="Next testimonial"
             >
               <ChevronRight className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default function TestimonialsSlider() {
                   className="px-2.5 sm:px-3 shrink-0"
                   style={{ width: `${100 / visibleCount}%` }}
                 >
-                  <article className="h-full flex flex-col justify-between bg-white rounded-2xl border border-neutral-200/90 p-6 md:p-7 shadow-xs hover:shadow-md hover:border-emerald-300/80 transition-all duration-300 relative group">
+                  <article className="h-full flex flex-col justify-between bg-[#f9f7ef] rounded-2xl border border-neutral-200/90 p-6 md:p-7 shadow-xs hover:shadow-md hover:border-emerald-300/80 transition-all duration-300 relative group">
                     {/* Top Row: Rating & Quote Icon */}
                     <div>
                       <div className="flex items-center justify-between mb-4">

@@ -28,7 +28,7 @@ const LabsList = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
         >
           {visibleLabs?.map((data, index) => (
-            <div key={index} className="border bg-white rounded-xl p-4 shadow">
+            <div key={index} className="border bg-[#f9f7ef] rounded-xl p-4 shadow">
               <div className="border border-gray-200 rounded-full px-4 py-1 text-xs w-max">
                 medium
               </div>

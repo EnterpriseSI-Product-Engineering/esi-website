@@ -69,7 +69,7 @@ const ProgramDetail = ({ slug }) => {
 
         <aside>
           <div className="space-y-3 lg:sticky lg:top-28">
-            <div className="rounded-xl border border-neutral-300/80 bg-white p-6 shadow-xs">
+            <div className="rounded-xl border border-neutral-300/80 bg-[#f9f7ef] p-6 shadow-xs">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-xl font-bold text-neutral-900">
                   Live Cohort

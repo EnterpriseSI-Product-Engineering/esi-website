@@ -99,7 +99,7 @@ const Product = () => {
               return (
                 <div
                   key={index}
-                  className="group h-full border-2 border-neutral-200 rounded-xl p-6 hover:border-[#047857]/40 hover:shadow-xl transition-all duration-300 bg-white flex flex-col"
+                  className="group h-full border-2 border-neutral-200 rounded-xl p-6 hover:border-[#047857]/40 hover:shadow-xl transition-all duration-300 bg-[#f9f7ef] flex flex-col"
                 >
                   <div className="flex items-start gap-3 md:gap-4 mb-4">
                     <div className="p-2 md:p-3 rounded-lg bg-[#047857]/10 border border-[#047857]/20">

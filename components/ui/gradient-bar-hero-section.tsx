@@ -77,7 +77,7 @@ export const GradientBarHeroSection: React.FC<
         <div className="flex flex-col sm:flex-row gap-3 px-4">
           <a
             href="#explore-platform"
-            className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-black font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-gray-100 shadow-lg shadow-white/10 cursor-pointer"
+            className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#f9f7ef] text-black font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-gray-100 shadow-lg shadow-white/10 cursor-pointer"
           >
             Explore platform
           </a>

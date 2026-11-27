@@ -8,7 +8,7 @@ import BookACall from "@/components/home/BookACall";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full bg-[#f8fafc]">
+    <div className="flex flex-col w-full bg-[#f9f7ef]">
       {/* 1. Hero */}
       <Hero />
 

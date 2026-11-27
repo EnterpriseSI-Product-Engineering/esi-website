@@ -32,7 +32,7 @@ export default function AboutShortDesc() {
   return (
     <section
       id="about"
-      className="py-20 md:py-28 bg-[#f8fafc] border-b border-neutral-300/60"
+      className="py-20 md:py-28 bg-[#f9f7ef] border-b border-neutral-300/60"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
@@ -72,7 +72,7 @@ export default function AboutShortDesc() {
           {PILLARS.map(({ icon, title, description, wide }) => (
             <article
               key={title}
-              className={`rounded-3xl border border-neutral-300/80 bg-white p-7 transition-colors hover:border-[#047857]/50 ${
+              className={`rounded-3xl border border-neutral-300/80 bg-[#f9f7ef] p-7 transition-colors hover:border-[#047857]/50 ${
                 wide
                   ? "md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-5"
                   : ""

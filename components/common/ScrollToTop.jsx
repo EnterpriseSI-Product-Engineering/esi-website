@@ -51,7 +51,7 @@ const ScrollToTop = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="border shadow rounded-full bg-white z-50 fixed bottom-4 cursor-pointer right-4 p-4"
+              className="border shadow rounded-full bg-[#f9f7ef] z-50 fixed bottom-4 cursor-pointer right-4 p-4"
               onClick={handleScrollTop}
             >
               <CircleArrowUp className="text-zinc-600" />

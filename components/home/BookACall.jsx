@@ -47,7 +47,7 @@ export default function BookACall() {
   };
 
   return (
-    <section id="book-a-call" className="relative py-20 md:py-28 bg-[#f8fafc] border-b border-neutral-300/60 overflow-hidden">
+    <section id="book-a-call" className="relative py-20 md:py-28 bg-[#f9f7ef] border-b border-neutral-300/60 overflow-hidden">
       {/* Background Accent Gradients */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 rounded-full bg-emerald-100/30 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-amber-100/30 blur-3xl pointer-events-none" />
@@ -139,7 +139,7 @@ export default function BookACall() {
 
           {/* Right Column: Interactive Booking Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#f8fafc] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-10 relative">
+            <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-10 relative">
               <div className="mb-6 pb-4 border-b border-neutral-300 flex items-center justify-between">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-neutral-900">
@@ -164,7 +164,7 @@ export default function BookACall() {
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="mt-4 px-5 py-2.5 rounded-xl border border-neutral-300 text-neutral-700 text-sm font-medium hover:bg-[#eef2f7] transition-colors cursor-pointer"
+                    className="mt-4 px-5 py-2.5 rounded-xl border border-neutral-300 text-neutral-700 text-sm font-medium hover:bg-[#f2efe4] transition-colors cursor-pointer"
                   >
                     Submit Another Request
                   </button>
@@ -183,7 +183,7 @@ export default function BookACall() {
                         type="text"
                         placeholder="e.g. John"
                         required
-                        className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -196,7 +196,7 @@ export default function BookACall() {
                         type="text"
                         placeholder="e.g. Doe"
                         required
-                        className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                       />
                     </div>
                   </div>
@@ -213,7 +213,7 @@ export default function BookACall() {
                         type="email"
                         placeholder="john.doe@company.com"
                         required
-                        className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -227,7 +227,7 @@ export default function BookACall() {
                         type="url"
                         placeholder="https://linkedin.com/in/username"
                         required
-                        className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                       />
                     </div>
                   </div>
@@ -244,7 +244,7 @@ export default function BookACall() {
                         className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                           status === "employee"
                             ? "bg-[#047857] text-white border-[#047857] shadow-sm"
-                            : "bg-[#f8fafc] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#eef2f7]"
+                            : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                         }`}
                       >
                         <Briefcase className="w-4 h-4" />
@@ -257,7 +257,7 @@ export default function BookACall() {
                         className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                           status === "student"
                             ? "bg-[#047857] text-white border-[#047857] shadow-sm"
-                            : "bg-[#f8fafc] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#eef2f7]"
+                            : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                         }`}
                       >
                         <GraduationCap className="w-4 h-4" />
@@ -279,7 +279,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. Microsoft, Deloitte, Acme Corp"
                           required
-                          className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -292,7 +292,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. Lead AI Architect, VP Engineering"
                           required
-                          className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                         />
                       </div>
                     </div>
@@ -308,7 +308,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. Stanford University, IIT, BITS"
                           required
-                          className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -321,7 +321,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. B.Tech Computer Science, MS AI"
                           required
-                          className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
                         />
                       </div>
                     </div>
@@ -337,7 +337,7 @@ export default function BookACall() {
                       name="message"
                       rows={3}
                       placeholder="Share any specific AI topics, pilot initiatives, or questions you would like to discuss..."
-                      className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] resize-none"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] resize-none"
                     />
                   </div>
 

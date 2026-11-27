@@ -2,7 +2,7 @@ import { LabsVector } from "@/assets";
 
 export default function LabsHero() {
   return (
-    <div className="bg-gray-50">
+    <div className="bg-[#f2efe4]">
       <section className="relative lg:pb-40">
         <div className="absolute bottom-0 right-0 overflow-hidden">
           <img

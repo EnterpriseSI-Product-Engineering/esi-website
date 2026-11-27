@@ -237,7 +237,7 @@ const CopilotCarousel = ({ copilots, areaKey }) => {
                 <div
                   className={`relative rounded-xl border-2 ${
                     copilot.imageSource ? "border-solid" : "border-dashed"
-                  } ${styles.border} bg-white min-h-[320px] flex items-center justify-center overflow-hidden`}
+                  } ${styles.border} bg-[#f9f7ef] min-h-[320px] flex items-center justify-center overflow-hidden`}
                 >
                   {copilot.imageSource ? (
                     <img
@@ -265,14 +265,14 @@ const CopilotCarousel = ({ copilots, areaKey }) => {
 
       <button
         onClick={scrollPrev}
-        className={`absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border ${styles.border} bg-white flex items-center justify-center hover:${styles.bgLight} transition-all duration-300 shadow-md z-10`}
+        className={`absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border ${styles.border} bg-[#f9f7ef] flex items-center justify-center hover:${styles.bgLight} transition-all duration-300 shadow-md z-10`}
         aria-label="Previous"
       >
         <ChevronLeft className={`w-5 h-5 ${styles.text}`} />
       </button>
       <button
         onClick={scrollNext}
-        className={`absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border ${styles.border} bg-white flex items-center justify-center hover:${styles.bgLight} transition-all duration-300 shadow-md z-10`}
+        className={`absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border ${styles.border} bg-[#f9f7ef] flex items-center justify-center hover:${styles.bgLight} transition-all duration-300 shadow-md z-10`}
         aria-label="Next"
       >
         <ChevronRight className={`w-5 h-5 ${styles.text}`} />

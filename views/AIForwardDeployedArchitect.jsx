@@ -134,10 +134,10 @@ const toolsHighlight = [
 const StageAccordion = ({ stage }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-neutral-200 rounded-xl overflow-hidden bg-white shadow-sm mb-4">
+    <div className="border border-neutral-200 rounded-xl overflow-hidden bg-[#f9f7ef] shadow-sm mb-4">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-neutral-50 transition-colors duration-200"
+        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-[#f2efe4] transition-colors duration-200"
         aria-expanded={open}
       >
         <div className="flex items-center gap-4">
@@ -162,7 +162,7 @@ const StageAccordion = ({ stage }) => {
       </button>
 
       {open && (
-        <div className="px-6 pb-6 pt-2 border-t border-neutral-100 bg-neutral-50/50">
+        <div className="px-6 pb-6 pt-2 border-t border-neutral-100 bg-[#f2efe4]/50">
           <div className="grid md:grid-cols-2 gap-8 mt-4">
             <div>
               <p className="text-xs font-bold text-[#047857] uppercase tracking-wider mb-2">
@@ -317,7 +317,7 @@ const AIForwardDeployedArchitect = () => {
       <div className="max-w-4xl mx-auto mb-16 md:mb-20 text-center">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-[#047857]/20 text-[#047857] px-6 py-4 font-semibold shadow-sm hover:shadow-md hover:bg-neutral-50 transition-all duration-300"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f9f7ef] border border-[#047857]/20 text-[#047857] px-6 py-4 font-semibold shadow-sm hover:shadow-md hover:bg-[#f2efe4] transition-all duration-300"
         >
           <Download className="w-5 h-5" />
           Download Detailed Curriculum
@@ -344,7 +344,7 @@ const AIForwardDeployedArchitect = () => {
               {toolsHighlight.map((tool, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200 text-sm font-medium text-neutral-700 shadow-sm hover:border-[#047857]/40 hover:text-[#047857] hover:shadow-md transition-all duration-200"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f9f7ef] border border-neutral-200 text-sm font-medium text-neutral-700 shadow-sm hover:border-[#047857]/40 hover:text-[#047857] hover:shadow-md transition-all duration-200"
                 >
                   <Star className="w-3 h-3 text-[#9333ea]" />
                   {tool}
@@ -464,7 +464,7 @@ const AIForwardDeployedArchitect = () => {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
             onClick={() => setIsModalOpen(false)}
           ></div>
-          <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+          <div className="relative w-full max-w-2xl bg-[#f9f7ef] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#9333ea] to-[#047857]"></div>
             
             <button 

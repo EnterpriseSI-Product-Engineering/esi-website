@@ -64,7 +64,7 @@ const ManagedAgenticSandboxesRelease = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6">
               {/* Industries Box */}
-              <div className="p-5 sm:p-6 rounded-xl border border-neutral-200 bg-white shadow-2xs">
+              <div className="p-5 sm:p-6 rounded-xl border border-neutral-200 bg-[#f9f7ef] shadow-2xs">
                 <h3 className="text-xs font-bold text-[#047857] uppercase tracking-wider mb-3 sm:mb-4 pb-2 border-b border-neutral-100">
                   Specific Industries
                 </h3>
@@ -79,7 +79,7 @@ const ManagedAgenticSandboxesRelease = () => {
               </div>
 
               {/* Business Functions Box */}
-              <div className="p-5 sm:p-6 rounded-xl border border-neutral-200 bg-white shadow-2xs">
+              <div className="p-5 sm:p-6 rounded-xl border border-neutral-200 bg-[#f9f7ef] shadow-2xs">
                 <h3 className="text-xs font-bold text-[#047857] uppercase tracking-wider mb-3 sm:mb-4 pb-2 border-b border-neutral-100">
                   Business Functions
                 </h3>
@@ -111,7 +111,7 @@ const ManagedAgenticSandboxesRelease = () => {
           </div>
 
           {/* Turnkey Architecture & Capabilities */}
-          <div className="my-8 sm:my-10 p-5 sm:p-8 rounded-2xl border border-neutral-200 bg-neutral-50/70">
+          <div className="my-8 sm:my-10 p-5 sm:p-8 rounded-2xl border border-neutral-200 bg-[#f2efe4]/70">
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-neutral-900 mb-3 sm:mb-4">
               Turnkey Backend &amp; Agent Harness
             </h2>

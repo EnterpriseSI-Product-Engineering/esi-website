@@ -213,35 +213,35 @@ const AgenticAIBuilderPlayground = () => {
 
             {/* Platform Logos */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 my-6 md:my-8">
-              <div className="flex items-center justify-center p-3 md:p-4 bg-neutral-50 rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
+              <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
                 <img
                   src={JupyterLogo?.src || JupyterLogo}
                   alt="Jupyter"
                   className="h-8 md:h-10 object-contain"
                 />
               </div>
-              <div className="flex items-center justify-center p-3 md:p-4 bg-neutral-50 rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
+              <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
                 <img
                   src={AmazonWebServicesLogo?.src || AmazonWebServicesLogo}
                   alt="AWS"
                   className="h-8 md:h-10 object-contain"
                 />
               </div>
-              <div className="flex items-center justify-center p-3 md:p-4 bg-neutral-50 rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
+              <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
                 <img
                   src={VisualStudioCodeLogo?.src || VisualStudioCodeLogo}
                   alt="VS Code"
                   className="h-8 md:h-10 object-contain"
                 />
               </div>
-              <div className="flex items-center justify-center p-3 md:p-4 bg-neutral-50 rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
+              <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
                 <img
                   src={LangflowLogo?.src || LangflowLogo}
                   alt="Langflow"
                   className="h-8 md:h-10 object-contain"
                 />
               </div>
-              <div className="flex items-center justify-center p-3 md:p-4 bg-neutral-50 rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
+              <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
                 <img
                   src={N8nLogo?.src || N8nLogo}
                   alt="n8n"
@@ -251,7 +251,7 @@ const AgenticAIBuilderPlayground = () => {
             </div>
 
             {/* Lab Preview Slideshow */}
-            <div className="relative rounded-xl border-2 border-neutral-200 bg-white overflow-hidden">
+            <div className="relative rounded-xl border-2 border-neutral-200 bg-[#f9f7ef] overflow-hidden">
               <div className="relative aspect-video">
                 {learnerSlides.map((slide, index) => (
                   <img
@@ -321,7 +321,7 @@ const AgenticAIBuilderPlayground = () => {
             </div>
 
             {/* Builder Lab Slideshow */}
-            <div className="relative rounded-xl border-2 border-neutral-200 bg-white overflow-hidden">
+            <div className="relative rounded-xl border-2 border-neutral-200 bg-[#f9f7ef] overflow-hidden">
               <div className="relative aspect-video">
                 {builderSlides.map((slide, index) => (
                   <img
@@ -387,7 +387,7 @@ const AgenticAIBuilderPlayground = () => {
             </div>
 
             {/* Admin Slideshow */}
-            <div className="relative rounded-xl border-2 border-neutral-200 bg-white overflow-hidden">
+            <div className="relative rounded-xl border-2 border-neutral-200 bg-[#f9f7ef] overflow-hidden">
               <div className="relative aspect-video">
                 {adminSlides.map((slide, index) => (
                   <img
@@ -569,7 +569,7 @@ const AgenticAIBuilderPlayground = () => {
                   ].map((logo, idx) => (
                     <div
                       key={idx}
-                      className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-white border-2 border-neutral-200 rounded-xl hover:border-[#047857]/40 hover:shadow-lg transition-all duration-300"
+                      className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-[#f9f7ef] border-2 border-neutral-200 rounded-xl hover:border-[#047857]/40 hover:shadow-lg transition-all duration-300"
                     >
                       <img
                         src={logo?.src || logo}
@@ -599,7 +599,7 @@ const AgenticAIBuilderPlayground = () => {
                   ].map((logo, idx) => (
                     <div
                       key={idx}
-                      className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-white border-2 border-neutral-200 rounded-xl hover:border-[#047857]/40 hover:shadow-lg transition-all duration-300"
+                      className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-[#f9f7ef] border-2 border-neutral-200 rounded-xl hover:border-[#047857]/40 hover:shadow-lg transition-all duration-300"
                     >
                       <img
                         src={logo?.src || logo}
@@ -630,7 +630,7 @@ const AgenticAIBuilderPlayground = () => {
                   ].map((logo, idx) => (
                     <div
                       key={idx}
-                      className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-white border-2 border-neutral-200 rounded-xl hover:border-[#047857]/40 hover:shadow-lg transition-all duration-300"
+                      className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-[#f9f7ef] border-2 border-neutral-200 rounded-xl hover:border-[#047857]/40 hover:shadow-lg transition-all duration-300"
                     >
                       <img
                         src={logo?.src || logo}

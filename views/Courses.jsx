@@ -23,7 +23,7 @@ const CourseCard = ({ slug, title, summary, topics, audience }) => {
   return (
     <Link
       href={`/courses/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#047857]/50 hover:shadow-xl hover:shadow-[#047857]/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-[#f9f7ef] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#047857]/50 hover:shadow-xl hover:shadow-[#047857]/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative overflow-hidden bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] p-6 sm:p-7 text-emerald-950">
         <Icon

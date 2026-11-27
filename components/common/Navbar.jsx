@@ -75,7 +75,7 @@ const Navbar = () => {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 ${isHomePage && !scrolled ? "bg-white/20 " : "bg-[#f8fafc]/95 lg:backdrop-blur-md border border-neutral-300/80 shadow-xs"} mx-4 px-0 sm:px-2 lg:px-6 lg:mx-auto lg:w-[calc(100%-2rem)] lg:max-w-7xl mt-2 sm:mt-4 md:mt-5 rounded-full`}
+      className={`fixed top-0 left-0 right-0 z-50 ${isHomePage && !scrolled ? "bg-white/20 " : "bg-[#f9f7ef]/95 lg:backdrop-blur-md border border-neutral-300/80 shadow-xs"} mx-4 px-0 sm:px-2 lg:px-6 lg:mx-auto lg:w-[calc(100%-2rem)] lg:max-w-7xl mt-2 sm:mt-4 md:mt-5 rounded-full`}
     >
       <div className="flex items-center justify-between gap-6 py-2.5 lg:py-3 px-4 lg:px-0">
         {/* logo */}
@@ -373,7 +373,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 h-dvh overflow-y-auto bg-[#f8fafc] lg:hidden pt-10">
+        <div className="fixed inset-0 z-40 h-dvh overflow-y-auto bg-[#f9f7ef] lg:hidden pt-10">
           <div className="container mx-auto px-4 py-4">
             <button
               onClick={() => setIsMobileMenuOpen(false)}

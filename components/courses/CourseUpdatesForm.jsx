@@ -30,7 +30,7 @@ export default function CourseUpdatesForm({ course }) {
   };
 
   return (
-    <div className="rounded-xl border border-neutral-300/80 bg-white p-5 shadow-xs">
+    <div className="rounded-xl border border-neutral-300/80 bg-[#f9f7ef] p-5 shadow-xs">
       <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-neutral-600">
         Get course updates
       </h2>

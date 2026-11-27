@@ -104,7 +104,7 @@ const Masterclass = () => (
         {stats.map(({ icon: Icon, value, label }) => (
           <div
             key={label}
-            className="flex flex-col items-center bg-white p-6 text-center"
+            className="flex flex-col items-center bg-[#f9f7ef] p-6 text-center"
           >
             <Icon className="h-5 w-5 text-[#047857]" aria-hidden="true" />
             <dt className="order-last mt-1 text-sm text-neutral-600">
@@ -137,7 +137,7 @@ const Masterclass = () => (
               className="group relative pb-10 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-x-24 md:pl-0"
             >
               <span
-                className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#047857] bg-white text-sm font-bold text-[#047857] ring-4 ring-[#f8fafc] transition-colors group-hover:bg-[#047857] group-hover:text-white md:left-1/2 md:-translate-x-1/2"
+                className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#047857] bg-[#f9f7ef] text-sm font-bold text-[#047857] ring-4 ring-[#f9f7ef] transition-colors group-hover:bg-[#047857] group-hover:text-white md:left-1/2 md:-translate-x-1/2"
                 aria-hidden="true"
               >
                 {i + 1}
@@ -171,7 +171,7 @@ const Masterclass = () => (
     </section>
 
     {/* How it works */}
-    <section className="border-y border-neutral-200 bg-white py-16 md:py-24">
+    <section className="border-y border-neutral-200 bg-[#f9f7ef] py-16 md:py-24">
       <div className={container}>
         <h2 className={`text-center ${heading}`}>How it works</h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3">

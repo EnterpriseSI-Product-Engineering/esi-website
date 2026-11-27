@@ -12,7 +12,7 @@ const Items = ({ items }) => (
 const Module = ({ module, open }) => (
   <details
     open={open}
-    className="group rounded-xl border border-neutral-300/80 bg-white"
+    className="group rounded-xl border border-neutral-300/80 bg-[#f9f7ef]"
   >
     <summary className="flex cursor-pointer list-none items-center gap-3 p-4 sm:px-5 [&::-webkit-details-marker]:hidden">
       <span className="flex-1 font-semibold text-neutral-900">
@@ -29,7 +29,7 @@ const Module = ({ module, open }) => (
     <div className="border-t border-neutral-200 p-4 sm:px-5">
       <Items items={module.topics} />
       {module.labs?.length > 0 && (
-        <div className="mt-5 rounded-lg bg-[#f8fafc] p-4">
+        <div className="mt-5 rounded-lg bg-[#f9f7ef] p-4">
           <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
             Hands-on labs
           </h4>

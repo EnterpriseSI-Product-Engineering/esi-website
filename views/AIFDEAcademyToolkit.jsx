@@ -117,7 +117,7 @@ const AIFDEAcademyToolkit = () => {
             {toolkitFeatures.map((feat, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl border border-neutral-200 bg-neutral-50/50"
+                className="p-5 rounded-xl border border-neutral-200 bg-[#f2efe4]/50"
               >
                 <h4 className="text-base font-bold text-neutral-900 mb-1.5">
                   {feat.title}

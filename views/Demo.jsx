@@ -46,7 +46,7 @@ const Demo = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f9f7ef] pt-32 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
@@ -66,7 +66,7 @@ const Demo = () => {
         </div>
 
         {/* Form Container */}
-        <div className="rounded-3xl bg-[#f8fafc] border border-neutral-300/90 shadow-xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
           {isSubmitted ? (
             <div className="py-16 px-6 text-center space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
@@ -80,7 +80,7 @@ const Demo = () => {
               </p>
               <button
                 onClick={() => setIsSubmitted(false)}
-                className="mt-6 px-6 py-3 rounded-xl border border-neutral-300 text-neutral-700 text-sm font-semibold hover:bg-[#eef2f7] transition-colors cursor-pointer"
+                className="mt-6 px-6 py-3 rounded-xl border border-neutral-300 text-neutral-700 text-sm font-semibold hover:bg-[#f2efe4] transition-colors cursor-pointer"
               >
                 Submit Another Request
               </button>
@@ -99,7 +99,7 @@ const Demo = () => {
                     type="text"
                     placeholder="Enter your first name"
                     required
-                    className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                   />
                 </div>
                 <div className="space-y-2">
@@ -112,7 +112,7 @@ const Demo = () => {
                     type="text"
                     placeholder="Enter your last name"
                     required
-                    className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                   />
                 </div>
               </div>
@@ -129,7 +129,7 @@ const Demo = () => {
                     type="email"
                     placeholder="name@company.com"
                     required
-                    className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                   />
                 </div>
                 <div className="space-y-2">
@@ -143,7 +143,7 @@ const Demo = () => {
                     type="url"
                     placeholder="https://linkedin.com/in/username"
                     required
-                    className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                   />
                 </div>
               </div>
@@ -160,7 +160,7 @@ const Demo = () => {
                     className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border text-sm sm:text-base font-semibold transition-all cursor-pointer ${
                       status === "employee"
                         ? "bg-[#047857] text-white border-[#047857] shadow-sm"
-                        : "bg-[#f8fafc] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#eef2f7]"
+                        : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                     }`}
                   >
                     <Briefcase className="w-4 h-4" />
@@ -173,7 +173,7 @@ const Demo = () => {
                     className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border text-sm sm:text-base font-semibold transition-all cursor-pointer ${
                       status === "student"
                         ? "bg-[#047857] text-white border-[#047857] shadow-sm"
-                        : "bg-[#f8fafc] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#eef2f7]"
+                        : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                     }`}
                   >
                     <GraduationCap className="w-5 h-5" />
@@ -195,7 +195,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. Microsoft, Deloitte, Acme Corp"
                       required
-                      className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                     />
                   </div>
                   <div className="space-y-2">
@@ -208,7 +208,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. Head of Engineering, AI Architect"
                       required
-                      className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                     />
                   </div>
                 </div>
@@ -224,7 +224,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. Stanford University, IIT, BITS"
                       required
-                      className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                     />
                   </div>
                   <div className="space-y-2">
@@ -237,7 +237,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. B.Tech Computer Science, MS AI"
                       required
-                      className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
                     />
                   </div>
                 </div>
@@ -253,7 +253,7 @@ const Demo = () => {
                   name="purpose"
                   rows={4}
                   placeholder="Tell us about the AI use case, architecture goals, or questions you would like to explore..."
-                  className="bg-[#f8fafc] border-neutral-300 focus:border-[#047857] resize-none"
+                  className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] resize-none"
                 />
               </div>
 
