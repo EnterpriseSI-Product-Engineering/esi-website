@@ -13,6 +13,7 @@ import {
   GraduationCap,
   Linkedin,
 } from "lucide-react";
+import { Reveal } from "@/components/common/ScrollEffects";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -55,7 +56,7 @@ export default function BookACall() {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Value Prop & Contact Info */}
-          <div className="lg:col-span-5 space-y-6">
+          <Reveal x={-80} className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 text-[#047857] text-xs font-semibold tracking-wider uppercase">
               <Calendar className="w-3.5 h-3.5" />
               Schedule a Consultation
@@ -135,10 +136,10 @@ export default function BookACall() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Interactive Booking Form */}
-          <div className="lg:col-span-7">
+          <Reveal x={80} delay={0.15} className="lg:col-span-7">
             <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-10 relative">
               <div className="mb-6 pb-4 border-b border-neutral-300 flex items-center justify-between">
                 <div>
@@ -365,7 +366,7 @@ export default function BookACall() {
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

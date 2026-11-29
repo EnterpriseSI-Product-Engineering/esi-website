@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Layers,
 } from "lucide-react";
+import { TiltUp } from "@/components/common/ScrollEffects";
 
 const PLATFORM_TABS = [
   {
@@ -125,85 +126,87 @@ export default function ExplorePlatform() {
         </div>
 
         {/* Active Tab Content Card */}
-        <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-12 transition-all duration-300">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-              <div>
-                <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#047857] bg-[#047857]/10 px-3 py-1 rounded-full mb-3">
-                  {current.badge}
-                </span>
-                <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
-                  {current.heading}
-                </h3>
-                <p className="mt-3 text-base text-neutral-600 leading-relaxed">
-                  {current.summary}
-                </p>
-              </div>
+        <TiltUp>
+          <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-12 transition-all duration-300">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Left Content Column */}
+              <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+                <div>
+                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#047857] bg-[#047857]/10 px-3 py-1 rounded-full mb-3">
+                    {current.badge}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+                    {current.heading}
+                  </h3>
+                  <p className="mt-3 text-base text-neutral-600 leading-relaxed">
+                    {current.summary}
+                  </p>
+                </div>
 
-              {/* Key Capabilities List */}
-              <div className="space-y-3 pt-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-                  Core Capabilities
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {current.points.map((pt, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
-                      <span className="text-sm text-neutral-700 leading-snug">{pt}</span>
-                    </div>
-                  ))}
+                {/* Key Capabilities List */}
+                <div className="space-y-3 pt-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    Core Capabilities
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {current.points.map((pt, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                        <span className="text-sm text-neutral-700 leading-snug">{pt}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* CTA button */}
+                <div className="pt-4 flex flex-wrap items-center gap-4">
+                  <Link
+                    href={current.href}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-medium text-sm transition-all duration-200 shadow-md shadow-[#047857]/25 hover:shadow-lg hover:shadow-[#047857]/35 cursor-pointer"
+                  >
+                    <span>{current.buttonText}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/product"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-[#047857] transition-colors"
+                  >
+                    View complete platform architecture
+                  </Link>
                 </div>
               </div>
 
-              {/* CTA button */}
-              <div className="pt-4 flex flex-wrap items-center gap-4">
-                <Link
-                  href={current.href}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-medium text-sm transition-all duration-200 shadow-md shadow-[#047857]/25 hover:shadow-lg hover:shadow-[#047857]/35 cursor-pointer"
-                >
-                  <span>{current.buttonText}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/product"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-[#047857] transition-colors"
-                >
-                  View complete platform architecture
-                </Link>
-              </div>
-            </div>
+              {/* Right Feature Highlights Column */}
+              <div className="lg:col-span-5 bg-[#f9f7ef] rounded-2xl p-6 sm:p-7 border border-neutral-300/80 space-y-4 shadow-sm">
+                <div className="flex items-center justify-between pb-3 border-b border-neutral-300">
+                  <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
+                    Feature Highlights
+                  </span>
+                  <span className="text-xs text-[#047857] font-medium">EnterpriseSI Platform</span>
+                </div>
 
-            {/* Right Feature Highlights Column */}
-            <div className="lg:col-span-5 bg-[#f9f7ef] rounded-2xl p-6 sm:p-7 border border-neutral-300/80 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between pb-3 border-b border-neutral-300">
-                <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-                  Feature Highlights
-                </span>
-                <span className="text-xs text-[#047857] font-medium">EnterpriseSI Platform</span>
-              </div>
+                <div className="space-y-3">
+                  {current.features.map((f, i) => (
+                    <div
+                      key={i}
+                      className="p-4 rounded-xl bg-[#f9f7ef] border border-neutral-300/80 shadow-xs hover:border-[#047857]/40 transition-colors"
+                    >
+                      <div className="font-semibold text-sm text-neutral-900 mb-1">{f.name}</div>
+                      <div className="text-xs text-neutral-500 leading-relaxed">{f.desc}</div>
+                    </div>
+                  ))}
+                </div>
 
-              <div className="space-y-3">
-                {current.features.map((f, i) => (
-                  <div
-                    key={i}
-                    className="p-4 rounded-xl bg-[#f9f7ef] border border-neutral-300/80 shadow-xs hover:border-[#047857]/40 transition-colors"
-                  >
-                    <div className="font-semibold text-sm text-neutral-900 mb-1">{f.name}</div>
-                    <div className="text-xs text-neutral-500 leading-relaxed">{f.desc}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#047857]/5 border border-[#047857]/20 text-xs text-neutral-700 flex items-start gap-2.5">
-                <ShieldCheck className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
-                <span>
-                  All environments adhere to SOC2, ISO27001, and human-in-the-loop enterprise governance protocols.
-                </span>
+                <div className="p-4 rounded-xl bg-[#047857]/5 border border-[#047857]/20 text-xs text-neutral-700 flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
+                  <span>
+                    All environments adhere to SOC2, ISO27001, and human-in-the-loop enterprise governance protocols.
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </TiltUp>
       </div>
     </section>
   );

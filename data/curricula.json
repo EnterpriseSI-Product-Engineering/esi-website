@@ -448,5 +448,162 @@
         ]
       }
     ]
+  },
+  "nativeDev": {
+    "totalHours": 40,
+    "outcomes": [
+      "Learners master autonomous coding workflows using Claude Code, OpenAI Codex, and GitHub Copilot",
+      "Learners implement Spec-Driven Development using GitHub Spec Kit and structured prompts to write production code",
+      "Learners build and integrate Model Context Protocol (MCP) servers and Agent Skills into developer environments",
+      "Learners establish multi-agent code reviews, automated unit & integration test generation, and CI/CD deployment pipelines"
+    ],
+    "highlights": [
+      "Hands-on labs on setting up local and cloud AI coding agents",
+      "Multi-agent developer workflows with Claude Code, Cursor, and Copilot Workspace",
+      "Real-world refactoring and test-suite generation on enterprise repositories",
+      "Building custom MCP developer tools and Agent Skills for IDEs"
+    ],
+    "stages": [
+      {
+        "title": "AI Coding Agents Foundation & Modern Ecosystem",
+        "hours": 10,
+        "tools": "Claude Code, OpenAI Codex, GitHub Copilot, Cursor",
+        "modules": [
+          {
+            "title": "Evolution of Developer AI: From Autocomplete to Autonomous Agents",
+            "hours": 4,
+            "topics": [
+              "Comparing LLM code assistants: GitHub Copilot, Cursor, Windsurf, Claude Code, Aider",
+              "Under the hood: Token windows, context management, AST parsing, and repo-level indexing",
+              "Prompt engineering for code: Context priming, system prompts, role definition, and multi-turn iterative refinement",
+              "Benchmarking coding agent capabilities and selecting the right tool for backend, frontend, and DevOps"
+            ],
+            "labs": [
+              "Lab 1: Setting up Claude Code and CLI agents with repository grounding",
+              "Lab 2: Comparative feature implementation using Cursor vs Claude Code"
+            ]
+          },
+          {
+            "title": "Agentic Architecture & Repo Navigation",
+            "hours": 6,
+            "topics": [
+              "How coding agents read, search, and navigate large multi-package codebases",
+              "Vector embeddings vs symbol graphs for codebase indexing",
+              "Managing token budgets and context boundaries during multi-file refactoring",
+              "Terminal control and sandboxed execution loops for autonomous agent problem solving"
+            ],
+            "labs": [
+              "Lab 3: Indexing a 50k+ LOC repository and performing semantic code search",
+              "Lab 4: Automated dependency upgrades and breaking-change mitigation using CLI agents"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spec-Driven Development & Agentic Workflows",
+        "hours": 10,
+        "tools": "GitHub Spec Kit, Markdown PRD, Vibe Coding, OpenAPI",
+        "modules": [
+          {
+            "title": "Spec-Driven Engineering: Eliminating Trial-and-Error Prompting",
+            "hours": 5,
+            "topics": [
+              "The Spec-Driven Development lifecycle: From product requirements document (PRD) to technical spec",
+              "Using GitHub Spec Kit and structured markdown templates for unambiguous code generation",
+              "Architectural constraints, invariant definitions, and type contracts in agent prompts",
+              "Converting design mockups and Figma frames into production React and Tailwind components"
+            ],
+            "labs": [
+              "Lab 5: Generating end-to-end CRUD APIs from OpenAPI specifications using agents",
+              "Lab 6: Full-stack feature implementation from a spec using Claude Code"
+            ]
+          },
+          {
+            "title": "Multi-File Refactoring & Complex Architecture Transitions",
+            "hours": 5,
+            "topics": [
+              "Strategies for safely performing large-scale codebase refactoring with agents",
+              "Decoupling monoliths into modular architectures with guided agent plans",
+              "State management modernization and framework migration playbooks",
+              "Error recovery patterns: Handling agent hallucinatory imports and deprecated API usages"
+            ],
+            "labs": [
+              "Lab 7: Migrating legacy JavaScript codebases to strict TypeScript with agents",
+              "Lab 8: Modularizing API layers with automated unit test verification"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Open Standards: MCP, Agent Skills & AGENTS.md",
+        "hours": 10,
+        "tools": "Model Context Protocol (MCP), Agent Skills, AGENTS.md, JSON-RPC",
+        "modules": [
+          {
+            "title": "Model Context Protocol (MCP) Deep Dive",
+            "hours": 5,
+            "topics": [
+              "MCP Architecture: Host, Client, and Server specifications",
+              "Connecting IDEs and coding agents to external databases, documentation, and internal microservices",
+              "Building custom MCP servers in TypeScript and Python",
+              "Securing MCP tool execution, authentication tokens, and sandbox boundaries"
+            ],
+            "labs": [
+              "Lab 9: Building a custom PostgreSQL MCP server for schema introspection and safe querying",
+              "Lab 10: Connecting Cursor and Claude Code to custom MCP tools"
+            ]
+          },
+          {
+            "title": "Agent Skills & Repository-Level Governance with AGENTS.md",
+            "hours": 5,
+            "topics": [
+              "Designing reusable Agent Skills for common engineering tasks (debugging, migrations, code reviews)",
+              "Structuring `AGENTS.md` and repository instructions for predictable team-wide agent behaviors",
+              "Skill composition and dynamic skill discovery",
+              "Team-level agent configuration sharing and standard operating procedures (SOPs)"
+            ],
+            "labs": [
+              "Lab 11: Authoring custom Agent Skills for domain-specific linting and validation",
+              "Lab 12: Creating and enforcing an enterprise AGENTS.md standard across project teams"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality, Testing, Security & Agentic CI/CD",
+        "hours": 10,
+        "tools": "Playwright, Jest/Vitest, GitHub Actions, LangSmith, Snyk",
+        "modules": [
+          {
+            "title": "Automated Testing, Verification & Bug Hunting",
+            "hours": 5,
+            "topics": [
+              "Agentic test generation: Unit tests, edge-case generation, and regression coverage",
+              "End-to-End browser test automation using Playwright and AI testing agents",
+              "Automated bug triage, reproduction script creation, and patch generation",
+              "Property-based testing and fuzzing driven by reasoning LLMs"
+            ],
+            "labs": [
+              "Lab 13: Generating 90%+ code coverage unit test suites for an existing repository",
+              "Lab 14: Automated bug finding and fixing workflow in a continuous testing sandbox"
+            ]
+          },
+          {
+            "title": "Agentic Code Reviews, Security Audits & CI/CD Pipelines",
+            "hours": 5,
+            "topics": [
+              "Setting up automated AI PR reviewers in GitHub Actions and GitLab CI",
+              "Security vulnerability detection: OWASP Top 10, prompt injection, and secret leakage audits",
+              "Human-in-the-loop review guidelines: What humans must verify vs what agents can approve",
+              "Measuring engineering team velocity, code quality metrics, and adoption ROI"
+            ],
+            "labs": [
+              "Lab 15: Configuring an automated GitHub Action PR reviewer with customized rule checks",
+              "Lab 16: Capstone Project: End-to-end AI-native feature delivery from spec to CI/CD release"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

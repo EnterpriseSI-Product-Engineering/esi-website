@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Linkedin } from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { Reveal } from "@/components/common/ScrollEffects";
 
 
 
@@ -57,7 +58,7 @@ const Footer = () => {
     <footer className="footer border-t border-neutral-300/80 bg-[#f9f7ef]">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-6 md:px-6 md:pt-14 md:pb-8 lg:px-8 lg:pt-16 lg:pb-8">
         <div className="grid gap-8 md:grid-cols-[1.25fr_2fr] lg:grid-cols-[1.25fr_2fr] lg:gap-12">
-          <div>
+          <Reveal y={30}>
             <a
               href="/"
               className="flex items-center gap-2"
@@ -85,10 +86,10 @@ const Footer = () => {
             >
               <Linkedin size={18} />
             </a>
-          </div>
+          </Reveal>
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:gap-8">
-            {GROUPS.map((group) => (
-              <div key={group.title}>
+            {GROUPS.map((group, index) => (
+              <Reveal y={30} delay={(index + 1) * 0.1} key={group.title}>
                 <h3 className="text-sm font-semibold">{group.title}</h3>
                 <ul className="mt-4 space-y-3 md:mt-5">
                   {group.links.map(([label, href]) => (
@@ -102,7 +103,7 @@ const Footer = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
