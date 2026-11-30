@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={spaceGrotesk.variable} suppressHydrationWarning>
       <body className="font-sans antialiased bg-[#f9f7ef]" suppressHydrationWarning>
         <Navbar />
-        <main>{children}</main>
+        <main className="w-full min-h-screen bg-[#f9f7ef]">{children}</main>
         <CTA />
         <Footer />
         <ClientProviders />

@@ -198,28 +198,22 @@ export default function TestimonialsSlider() {
         {/* Top Header Row */}
         <div className="flex flex-col justify-between gap-4 pb-6 sm:pb-8 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-2.5 sm:mb-3 flex items-center gap-2.5 sm:gap-3">
-              <span className="h-[1px] w-6 sm:w-7 bg-[#047857]" />
-              <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.2em] text-[#047857] uppercase">
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-50/80 px-3 sm:px-3.5 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
+              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#047857] uppercase">
                 Testimonials
-              </span>
-              <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.12em] text-[#475B55]/70">
-                / 3D Auto-Scroll Voices
               </span>
             </div>
 
             <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] font-extrabold tracking-[-0.028em] text-[#0A221C]">
-              Trusted by Teams Who{" "}
-              <span
-                className="bg-gradient-to-r from-[#047857] via-[#2563EB] to-[#047857] bg-[length:220%_auto] bg-clip-text text-transparent animate-pulse"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(100deg, #047857 0%, #059669 32%, #2563EB 52%, #047857 74%, #0A221C 100%)",
-                }}
-              >
+              What Teams Say — Trusted by Leaders Who{" "}
+              <span className="text-[#047857]">
                 Ship in Production
               </span>
             </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-[#475B55] max-w-xl">
+              Real feedback and measured outcomes from engineering leaders, product executives, and AI practitioners.
+            </p>
           </div>
 
           {/* Prev / Next Controls */}

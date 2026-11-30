@@ -2,7 +2,7 @@ import VideoPlayer from "@/components/common/VideoPlayer";
 
 const Feature108 = ({ heading, description }) => {
   return (
-    <section className="py-32">
+    <section className="py-32 bg-[#f9f7ef]">
       <div className="container mx-auto">
         <div className="flex flex-col items-center gap-4 text-center">
           <h1 className="max-w-2xl text-3xl font-semibold md:text-4xl">

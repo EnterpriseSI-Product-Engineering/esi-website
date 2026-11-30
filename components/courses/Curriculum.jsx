@@ -45,7 +45,7 @@ export default function Curriculum({ curriculum }) {
   const moduleCount = stages.reduce((n, s) => n + s.modules.length, 0);
 
   return (
-    <section id="syllabus" className="mt-10 scroll-mt-28">
+    <section id="syllabus" className="mt-10 scroll-mt-28 bg-[#f9f7ef]">
       <h2 className="text-2xl font-bold text-neutral-900">Curriculum</h2>
       <p className="mt-1 text-neutral-600">
         {totalHours} hours · {stages.length > 1 && `${stages.length} stages · `}

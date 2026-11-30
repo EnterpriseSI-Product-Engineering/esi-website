@@ -57,7 +57,7 @@ export const GradientBarHeroSection: React.FC<
   GradientBarHeroSectionProps
 > = () => {
   return (
-    <section className="relative min-h-screen flex flex-col items-center px-4 sm:px-6 md:px-12 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center px-4 sm:px-6 md:px-12 overflow-hidden bg-[#f9f7ef]">
       <div className="absolute inset-0 bg-gray-950" />
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#34D399]/20 blur-[140px] pointer-events-none rounded-full" />
       <GradientBars />

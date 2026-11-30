@@ -82,16 +82,16 @@ const ProgramDetail = ({ slug }) => {
   ];
 
   return (
-    <>
+    <div className="w-full bg-[#f9f7ef] min-h-screen">
       <CourseHero program={program} />
 
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_22rem] bg-[#f9f7ef]">
         {/* Main Left Column: 1. Role -> 2. Program -> 3. Curriculum -> 4. Why Choose Us */}
         <div className="space-y-16">
           {/* ========================================================= */}
           {/* 1. EXPLAINING THE ROLE FOR WHOM IT IS BUILT */}
           {/* ========================================================= */}
-          <section id="role" className="scroll-mt-28">
+          <section id="role" className="scroll-mt-28 bg-[#f9f7ef]">
             <SectionBadge icon={Target}>Step 1 · Target Role & Audience</SectionBadge>
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               The Role: {role.title}
@@ -119,7 +119,7 @@ const ProgramDetail = ({ slug }) => {
                 {role.builtFor.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-white p-5 shadow-xs hover:border-[#047857]/40 hover:shadow-md transition-all duration-200"
+                    className="flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-[#f9f7ef] p-5 shadow-xs hover:border-[#047857]/40 hover:shadow-md transition-all duration-200"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-2">
@@ -146,7 +146,7 @@ const ProgramDetail = ({ slug }) => {
                   <Briefcase className="w-5 h-5 text-[#047857]" />
                   Key Responsibilities You Will Master
                 </h3>
-                <div className="rounded-xl border border-neutral-200/80 bg-white p-5 shadow-xs">
+                <div className="rounded-xl border border-neutral-200/80 bg-[#f9f7ef] p-5 shadow-xs">
                   <ul className="space-y-3">
                     {role.responsibilities.map((resp, idx) => (
                       <li
@@ -166,7 +166,7 @@ const ProgramDetail = ({ slug }) => {
           {/* ========================================================= */}
           {/* 2. EXPLAINING THE PROGRAM */}
           {/* ========================================================= */}
-          <section id="program" className="scroll-mt-28 border-t border-neutral-200 pt-12">
+          <section id="program" className="scroll-mt-28 border-t border-neutral-200 pt-12 bg-[#f9f7ef]">
             <SectionBadge icon={BookOpen}>Step 2 · Program Architecture</SectionBadge>
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               About the Program
@@ -211,7 +211,7 @@ const ProgramDetail = ({ slug }) => {
                   {programDetails.methodology.map((m, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs"
+                      className="rounded-xl border border-neutral-200 bg-[#f9f7ef] p-5 shadow-xs"
                     >
                       <h4 className="font-semibold text-neutral-900 text-sm sm:text-base mb-1">
                         {m.title}
@@ -229,7 +229,7 @@ const ProgramDetail = ({ slug }) => {
                 <Sparkles className="w-5 h-5 text-[#047857]" />
                 What You Will Be Able to Do
               </h3>
-              <div className="rounded-xl border border-neutral-200/80 bg-white p-5 shadow-xs">
+              <div className="rounded-xl border border-neutral-200/80 bg-[#f9f7ef] p-5 shadow-xs">
                 <ul className="space-y-3">
                   {(program.curriculum?.outcomes ?? programDetails.keyOutcomes).map(
                     (outcome, idx) => (
@@ -250,12 +250,12 @@ const ProgramDetail = ({ slug }) => {
           {/* ========================================================= */}
           {/* 3. CURRICULUM */}
           {/* ========================================================= */}
-          <section id="curriculum" className="scroll-mt-28 border-t border-neutral-200 pt-12">
+          <section id="curriculum" className="scroll-mt-28 border-t border-neutral-200 pt-12 bg-[#f9f7ef]">
             <SectionBadge icon={Layers}>Step 3 · Detailed Curriculum</SectionBadge>
             {program.curriculum ? (
               <Curriculum curriculum={program.curriculum} />
             ) : (
-              <div id="syllabus" className="scroll-mt-28">
+              <div id="syllabus" className="scroll-mt-28 bg-[#f9f7ef]">
                 <h2 className="text-2xl font-bold text-neutral-900">Curriculum Topics</h2>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-base sm:text-lg text-neutral-700">
                   {program.topics.map((topic) => (
@@ -269,7 +269,7 @@ const ProgramDetail = ({ slug }) => {
           {/* ========================================================= */}
           {/* 4. WHY CHOOSE US */}
           {/* ========================================================= */}
-          <section id="why-choose-us" className="scroll-mt-28 border-t border-neutral-200 pt-12">
+          <section id="why-choose-us" className="scroll-mt-28 border-t border-neutral-200 pt-12 bg-[#f9f7ef]">
             <SectionBadge icon={ShieldCheck}>Step 4 · Enterprise Advantage</SectionBadge>
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               Why Choose EnterpriseSI
@@ -400,7 +400,7 @@ const ProgramDetail = ({ slug }) => {
           </div>
         </aside>
       </div>
-    </>
+    </div>
   );
 };
 

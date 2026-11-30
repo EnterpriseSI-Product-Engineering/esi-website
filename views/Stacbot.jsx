@@ -7,7 +7,7 @@ import StacbotUses from "../components/stacbot/StacbotUses";
 import StacbotWorkingProcess from "../components/stacbot/StacbotWorkingProcess";
 const Stacbot = () => {
   return (
-    <div>
+    <div className="w-full bg-[#f9f7ef] min-h-screen">
       <StacbotHero />
       <StacbotDifference />
       <StacbotInAction />

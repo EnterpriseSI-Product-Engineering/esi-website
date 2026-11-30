@@ -119,7 +119,7 @@ const Masterclass = () => (
     </div>
 
     {/* Topics */}
-    <section id="syllabus" className={`scroll-mt-28 py-16 md:py-24 ${container}`}>
+    <section id="syllabus" className={`scroll-mt-28 py-16 md:py-24 bg-[#f9f7ef] ${container}`}>
       <div className="text-center">
         <h2 className={heading}>Featured topics</h2>
         <p className="mt-3 text-neutral-600">

@@ -107,7 +107,7 @@ const BlogPost = ({ slug: propSlug }) => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-32">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
       <div className="max-w-3xl mx-auto mt-20">
         <Link
           href="/thought-leadership/blogs"

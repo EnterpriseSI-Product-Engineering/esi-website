@@ -5,7 +5,7 @@ import { blogs } from "@/data/blogs";
 
 const Blogs = () => {
   return (
-    <div className="container mx-auto px-4 py-32">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
       <div className="max-w-5xl mx-auto text-center mb-16 mt-20">
         <div className="inline-flex items-center gap-2 px-5 py-2 mb-8 rounded-full bg-[#047857]/5 border border-[#047857]/20">
           <Sparkles className="w-4 h-4 text-[#047857]" />

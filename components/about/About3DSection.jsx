@@ -1,34 +1,14 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React from "react";
 import {
   Bot,
   GraduationCap,
   ShieldCheck,
-  Pause,
-  Play,
 } from "lucide-react";
-import About3DProgressionCanvas, { STAGES } from "./About3DProgressionCanvas";
+import About3DSphereCanvas from "./About3DSphereCanvas";
 
 export default function About3DSection({ className = "" }) {
-  const [activeStageIndex, setActiveStageIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(true);
-
-  const handleStageChange = useCallback((idx) => {
-    setActiveStageIndex(idx);
-  }, []);
-
-  const handleSelectStage = (idx) => {
-    setActiveStageIndex(idx);
-  };
-
-  const toggleAnimation = () => {
-    setIsAnimating((prev) => !prev);
-  };
-
-  const currentStage = STAGES[activeStageIndex] || STAGES[0];
-  const stageNum = String(activeStageIndex + 1).padStart(2, "0");
-
   return (
     <section
       id="about"
@@ -42,100 +22,9 @@ export default function About3DSection({ className = "" }) {
       <div className="container mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           
-          {/* LEFT COLUMN: 3D PROGRESSION ANIMATION (LEARNING -> AI FDE) */}
-          <div className="lg:col-span-5 w-full">
-            <div
-              className="relative overflow-hidden rounded-[20px] sm:rounded-[24px] p-4 sm:p-5 border border-[#DDE7E1] transition-shadow duration-300 w-full"
-              style={{
-                background:
-                  "linear-gradient(160deg, #FFFFFF 0%, #F4F9F6 55%, #ECFDF5 100%)",
-                boxShadow:
-                  "0 20px 50px -18px rgba(10, 34, 28, 0.08), 0 2px 8px -2px rgba(10, 34, 28, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
-              }}
-            >
-              {/* Subtle background stage grid */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-80"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(4, 120, 87, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(4, 120, 87, 0.045) 1px, transparent 1px)",
-                  backgroundSize: "28px 28px",
-                }}
-              />
-
-              {/* Top Telemetry Bar */}
-              <div className="relative z-10 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-800/15 bg-white/90 px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
-                  </span>
-                  <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-wider text-[#0A221C] uppercase">
-                    {stageNum}/07 • {currentStage.short}
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={toggleAnimation}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7E2] bg-white/90 px-2.5 sm:px-3 py-1 sm:py-1.5 font-mono text-[10px] sm:text-[11px] font-medium text-[#475B55] transition hover:border-emerald-600/40 hover:text-[#0A221C] cursor-pointer"
-                  title="Pause or resume 3D transition animation"
-                >
-                  {isAnimating ? (
-                    <Pause className="w-3 h-3 text-[#475B55]" />
-                  ) : (
-                    <Play className="w-3 h-3 text-[#047857]" />
-                  )}
-                  <span>{isAnimating ? "ANIMATING" : "PAUSED"}</span>
-                </button>
-              </div>
-
-              {/* 3D Canvas Stage */}
-              <div className="relative z-10 my-1 sm:my-2 flex items-center justify-center">
-                <About3DProgressionCanvas
-                  activeStageIndex={activeStageIndex}
-                  onStageChange={handleStageChange}
-                  isAnimating={isAnimating}
-                  onToggleAnimation={toggleAnimation}
-                />
-              </div>
-
-              {/* Active Transition Caption Card */}
-              <div className="relative z-10 mb-3 flex items-center justify-between rounded-xl border border-emerald-950/10 bg-white/80 px-3 sm:px-3.5 py-2 backdrop-blur-sm shadow-xs">
-                <div>
-                  <div className="font-bold text-[12.5px] sm:text-[13.5px] text-[#0A221C]">
-                    {currentStage.title}
-                  </div>
-                  <div className="text-[10.5px] sm:text-[11.5px] text-[#475B55]">
-                    {currentStage.desc}
-                  </div>
-                </div>
-                <span className="rounded-full bg-emerald-50 px-2 sm:px-2.5 py-0.5 font-mono text-[9.5px] sm:text-[10px] font-semibold text-[#047857] uppercase tracking-wide border border-emerald-500/15 shrink-0 ml-2">
-                  Stage {activeStageIndex + 1}
-                </span>
-              </div>
-
-              {/* Bottom 7-Stage Interactive Rail */}
-              <div className="relative z-10 flex flex-wrap items-center gap-1 sm:gap-1.5 border-t border-emerald-950/10 pt-2.5 sm:pt-3">
-                {STAGES.map((s, idx) => {
-                  const isActive = idx === activeStageIndex;
-                  return (
-                    <button
-                      key={s.short}
-                      type="button"
-                      onClick={() => handleSelectStage(idx)}
-                      className={`rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 font-mono text-[9px] sm:text-[10px] font-medium transition-all duration-180 cursor-pointer ${
-                        isActive
-                          ? "bg-[#0A221C] text-white border border-[#0A221C] shadow-xs"
-                          : "bg-white text-[#475B55] border border-[#E5E7E2] hover:border-emerald-600/40 hover:text-[#0A221C]"
-                      }`}
-                    >
-                      {s.short}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* LEFT COLUMN: FREE-FLOATING 3D SPHERE WITH REVOLVING DOMAIN TEXT */}
+          <div className="flex items-center justify-center lg:col-span-5 w-full">
+            <About3DSphereCanvas />
           </div>
 
           {/* RIGHT COLUMN: REDESIGNED ABOUT US CONTENT */}
@@ -144,7 +33,7 @@ export default function About3DSection({ className = "" }) {
             <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-50/80 px-3 sm:px-3.5 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
               <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#047857] uppercase">
-                About Us • AI • EdTech • AI FDE
+                About Us
               </span>
             </div>
 

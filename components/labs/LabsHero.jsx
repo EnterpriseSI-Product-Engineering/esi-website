@@ -3,7 +3,7 @@ import { LabsVector } from "@/assets";
 export default function LabsHero() {
   return (
     <div className="bg-[#f2efe4]">
-      <section className="relative lg:pb-40">
+      <section className="relative lg:pb-40 bg-[#f9f7ef]">
         <div className="absolute bottom-0 right-0 overflow-hidden">
           <img
             className="w-full h-auto origin-bottom-right transform scale-150 lg:w-auto lg:mx-auto lg:object-cover lg:scale-75"
