@@ -91,7 +91,7 @@ export default function ExplorePlatform() {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 text-[#047857] text-xs font-semibold tracking-wider uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 text-[#1569a9] text-xs font-semibold tracking-wider uppercase mb-4">
             <Layers className="w-3.5 h-3.5" />
             The Acceleration Platform
           </div>
@@ -114,11 +114,11 @@ export default function ExplorePlatform() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer border ${
                   isActive
-                    ? "bg-[#047857] text-white border-[#047857] shadow-md shadow-[#047857]/20"
+                    ? "bg-[#1569a9] text-white border-[#1569a9] shadow-md shadow-[#1569a9]/20"
                     : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                 }`}
               >
-                <Icon className={`w-5 h-5 ${isActive ? "text-white" : "text-[#047857]"}`} />
+                <Icon className={`w-5 h-5 ${isActive ? "text-white" : "text-[#1569a9]"}`} />
                 <span>{tab.title}</span>
               </button>
             );
@@ -132,7 +132,7 @@ export default function ExplorePlatform() {
               {/* Left Content Column */}
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#047857] bg-[#047857]/10 px-3 py-1 rounded-full mb-3">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#1569a9] bg-[#1569a9]/10 px-3 py-1 rounded-full mb-3">
                     {current.badge}
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
@@ -151,7 +151,7 @@ export default function ExplorePlatform() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {current.points.map((pt, idx) => (
                       <div key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#1569a9] shrink-0 mt-0.5" />
                         <span className="text-sm text-neutral-700 leading-snug">{pt}</span>
                       </div>
                     ))}
@@ -162,14 +162,14 @@ export default function ExplorePlatform() {
                 <div className="pt-4 flex flex-wrap items-center gap-4">
                   <Link
                     href={current.href}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-medium text-sm transition-all duration-200 shadow-md shadow-[#047857]/25 hover:shadow-lg hover:shadow-[#047857]/35 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1569a9] hover:bg-[#0d5a8f] text-white font-medium text-sm transition-all duration-200 shadow-md shadow-[#1569a9]/25 hover:shadow-lg hover:shadow-[#1569a9]/35 cursor-pointer"
                   >
                     <span>{current.buttonText}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/product"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-[#047857] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-[#1569a9] transition-colors"
                   >
                     View complete platform architecture
                   </Link>
@@ -182,14 +182,14 @@ export default function ExplorePlatform() {
                   <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
                     Feature Highlights
                   </span>
-                  <span className="text-xs text-[#047857] font-medium">EnterpriseSI Platform</span>
+                  <span className="text-xs text-[#1569a9] font-medium">EnterpriseSI Platform</span>
                 </div>
 
                 <div className="space-y-3">
                   {current.features.map((f, i) => (
                     <div
                       key={i}
-                      className="p-4 rounded-xl bg-[#f9f7ef] border border-neutral-300/80 shadow-xs hover:border-[#047857]/40 transition-colors"
+                      className="p-4 rounded-xl bg-[#f9f7ef] border border-neutral-300/80 shadow-xs hover:border-[#1569a9]/40 transition-colors"
                     >
                       <div className="font-semibold text-sm text-neutral-900 mb-1">{f.name}</div>
                       <div className="text-xs text-neutral-500 leading-relaxed">{f.desc}</div>
@@ -197,8 +197,8 @@ export default function ExplorePlatform() {
                   ))}
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#047857]/5 border border-[#047857]/20 text-xs text-neutral-700 flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-[#1569a9]/5 border border-[#1569a9]/20 text-xs text-neutral-700 flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#1569a9] shrink-0 mt-0.5" />
                   <span>
                     All environments adhere to SOC2, ISO27001, and human-in-the-loop enterprise governance protocols.
                   </span>

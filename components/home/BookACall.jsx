@@ -50,21 +50,21 @@ export default function BookACall() {
   return (
     <section id="book-a-call" className="relative py-20 md:py-28 bg-[#f9f7ef] border-b border-neutral-300/60 overflow-hidden">
       {/* Background Accent Gradients */}
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 rounded-full bg-emerald-100/30 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 rounded-full bg-blue-100/30 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-amber-100/30 blur-3xl pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Value Prop & Contact Info */}
           <Reveal x={-80} className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 text-[#047857] text-xs font-semibold tracking-wider uppercase">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 text-[#1569a9] text-xs font-semibold tracking-wider uppercase">
               <Calendar className="w-3.5 h-3.5" />
               Schedule a Consultation
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
               Book a Strategy Call with Our{" "}
-              <span className="bg-gradient-to-r from-[#047857] to-[#065f46] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#1569a9] to-[#0d5a8f] bg-clip-text text-transparent">
                 AI Architects
               </span>
             </h2>
@@ -81,8 +81,8 @@ export default function BookACall() {
 
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#047857]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock className="w-4 h-4 text-[#047857]" />
+                  <div className="w-7 h-7 rounded-lg bg-[#1569a9]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Clock className="w-4 h-4 text-[#1569a9]" />
                   </div>
                   <div>
                     <h5 className="text-sm font-semibold text-neutral-900">
@@ -95,8 +95,8 @@ export default function BookACall() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#047857]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Sparkles className="w-4 h-4 text-[#047857]" />
+                  <div className="w-7 h-7 rounded-lg bg-[#1569a9]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles className="w-4 h-4 text-[#1569a9]" />
                   </div>
                   <div>
                     <h5 className="text-sm font-semibold text-neutral-900">
@@ -109,8 +109,8 @@ export default function BookACall() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-[#047857]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Shield className="w-4 h-4 text-[#047857]" />
+                  <div className="w-7 h-7 rounded-lg bg-[#1569a9]/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Shield className="w-4 h-4 text-[#1569a9]" />
                   </div>
                   <div>
                     <h5 className="text-sm font-semibold text-neutral-900">
@@ -127,7 +127,7 @@ export default function BookACall() {
             {/* Direct Email Contacts */}
             <div className="pt-4 border-t border-neutral-300">
               <p className="text-xs font-medium text-neutral-500 mb-2">Prefer direct email?</p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[#047857]">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-[#1569a9]">
                 <a href="mailto:abhiroop@enterprisesi.co" className="hover:underline flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5" /> abhiroop@enterprisesi.co
                 </a>
@@ -154,7 +154,7 @@ export default function BookACall() {
 
               {isSubmitted ? (
                 <div className="py-12 px-6 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+                  <div className="w-16 h-16 rounded-full bg-blue-100 text-[#1569a9] flex items-center justify-center mx-auto shadow-xs">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h4 className="text-2xl font-bold text-neutral-900">
@@ -184,7 +184,7 @@ export default function BookACall() {
                         type="text"
                         placeholder="e.g. John"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -197,7 +197,7 @@ export default function BookACall() {
                         type="text"
                         placeholder="e.g. Doe"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
                   </div>
@@ -214,7 +214,7 @@ export default function BookACall() {
                         type="email"
                         placeholder="john.doe@company.com"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -228,7 +228,7 @@ export default function BookACall() {
                         type="url"
                         placeholder="https://linkedin.com/in/username"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
                   </div>
@@ -244,7 +244,7 @@ export default function BookACall() {
                         onClick={() => setStatus("employee")}
                         className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                           status === "employee"
-                            ? "bg-[#047857] text-white border-[#047857] shadow-sm"
+                            ? "bg-[#1569a9] text-white border-[#1569a9] shadow-sm"
                             : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                         }`}
                       >
@@ -257,7 +257,7 @@ export default function BookACall() {
                         onClick={() => setStatus("student")}
                         className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                           status === "student"
-                            ? "bg-[#047857] text-white border-[#047857] shadow-sm"
+                            ? "bg-[#1569a9] text-white border-[#1569a9] shadow-sm"
                             : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                         }`}
                       >
@@ -280,7 +280,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. Microsoft, Deloitte, Acme Corp"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -293,7 +293,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. Lead AI Architect, VP Engineering"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
                     </div>
@@ -309,7 +309,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. Stanford University, IIT, BITS"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -322,7 +322,7 @@ export default function BookACall() {
                           type="text"
                           placeholder="e.g. B.Tech Computer Science, MS AI"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857]"
+                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
                     </div>
@@ -338,7 +338,7 @@ export default function BookACall() {
                       name="message"
                       rows={3}
                       placeholder="Share any specific AI topics, pilot initiatives, or questions you would like to discuss..."
-                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] resize-none"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] resize-none"
                     />
                   </div>
 
@@ -347,7 +347,7 @@ export default function BookACall() {
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-medium text-sm sm:text-base transition-all duration-200 shadow-md shadow-[#047857]/25 hover:shadow-lg hover:shadow-[#047857]/35 cursor-pointer disabled:opacity-60"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1569a9] hover:bg-[#0d5a8f] text-white font-medium text-sm sm:text-base transition-all duration-200 shadow-md shadow-[#1569a9]/25 hover:shadow-lg hover:shadow-[#1569a9]/35 cursor-pointer disabled:opacity-60"
                     >
                       {isLoading ? (
                         <span>Submitting Request...</span>

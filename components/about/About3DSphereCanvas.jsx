@@ -128,7 +128,7 @@ export default function About3DSphereCanvas({ className = "" }) {
       { text: "SDE", r: 164, lat: 0.45, lon: 2.35, speed: 1.0, color: "#0051D5", bg: "#EFF6FF" },
       { text: "Testing", r: 168, lat: -0.42, lon: 3.45, speed: 1.0, color: "#0051D5", bg: "#EFF6FF" },
       { text: "EdTech", r: 172, lat: 0.22, lon: 4.45, speed: 1.0, color: "#005D42", bg: "#ECFDF5" },
-      { text: "Agents", r: 162, lat: -0.1, lon: 5.35, speed: 1.0, color: "#047857", bg: "#F0FDFA" },
+      { text: "Agents", r: 162, lat: -0.1, lon: 5.35, speed: 1.0, color: "#1569a9", bg: "#EFF6FF" },
       { text: "Evals", r: 158, lat: 0.65, lon: 0.85, speed: 1.2, color: "#0B1F1A", bg: "#FFFFFF" },
       { text: "LLMs", r: 158, lat: -0.65, lon: 2.85, speed: 1.2, color: "#005D42", bg: "#FFFFFF" },
     ];

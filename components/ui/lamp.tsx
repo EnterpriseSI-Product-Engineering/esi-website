@@ -100,23 +100,23 @@ export const LampContainer = ({
               initial={{ opacity: 0.5, width: "15rem" }}
               whileInView={{ opacity: 1, width: "30rem" }}
               transition={transition}
-              className="absolute right-1/2 top-0 h-56 bg-[conic-gradient(from_70deg_at_center_top,var(--color-emerald-500),transparent,transparent)] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,white_4rem,transparent),linear-gradient(to_right,transparent,white_10rem)]"
+              className="absolute right-1/2 top-0 h-56 bg-[conic-gradient(from_70deg_at_center_top,var(--color-cyan-500),transparent,transparent)] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,white_4rem,transparent),linear-gradient(to_right,transparent,white_10rem)]"
             />
             <motion.div
               initial={{ opacity: 0.5, width: "15rem" }}
               whileInView={{ opacity: 1, width: "30rem" }}
               transition={transition}
-              className="absolute left-1/2 top-0 h-56 bg-[conic-gradient(from_290deg_at_center_top,transparent,transparent,var(--color-emerald-500))] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,white_4rem,transparent),linear-gradient(to_left,transparent,white_10rem)]"
+              className="absolute left-1/2 top-0 h-56 bg-[conic-gradient(from_290deg_at_center_top,transparent,transparent,var(--color-cyan-500))] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,white_4rem,transparent),linear-gradient(to_left,transparent,white_10rem)]"
             />
 
             {/* Glow: clipped at the lamp line so it only shines downwards */}
             <div className="absolute inset-x-0 top-0 flex h-72 justify-center [clip-path:inset(0_-100%_-100%_-100%)]">
-              <div className="absolute -top-8 h-36 w-[28rem] max-w-full rounded-full bg-emerald-500 opacity-30 blur-3xl" />
+              <div className="absolute -top-8 h-36 w-[28rem] max-w-full rounded-full bg-cyan-500 opacity-30 blur-3xl" />
               <motion.div
                 initial={{ width: "8rem" }}
                 whileInView={{ width: "16rem" }}
                 transition={transition}
-                className="absolute -top-24 h-36 rounded-full bg-emerald-400 opacity-60 blur-2xl"
+                className="absolute -top-24 h-36 rounded-full bg-cyan-400 opacity-60 blur-2xl"
               />
             </div>
 
@@ -124,7 +124,7 @@ export const LampContainer = ({
               initial={{ width: "15rem" }}
               whileInView={{ width: "30rem" }}
               transition={transition}
-              className="absolute top-0 h-0.5 max-w-[90%] bg-emerald-400 shadow-[0_0_16px_var(--color-emerald-400)]"
+              className="absolute top-0 h-0.5 max-w-[90%] bg-cyan-400 shadow-[0_0_16px_var(--color-cyan-400)]"
             />
           </motion.div>
         </div>

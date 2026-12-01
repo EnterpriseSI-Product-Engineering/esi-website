@@ -26,7 +26,7 @@ const PILLARS = [
 ];
 
 const IconBox = ({ icon: Icon }) => (
-  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#047857]/10 text-[#047857]">
+  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9]">
     <Icon className="h-5 w-5" aria-hidden="true" />
   </span>
 );
@@ -79,7 +79,7 @@ const BuildCard = ({ delay, className = "", children }) => (
         height="100%"
         rx="24"
         fill="none"
-        stroke="#047857"
+        stroke="#1569a9"
         strokeWidth="2"
       />
     </svg>
@@ -100,19 +100,19 @@ export default function AboutShortDesc() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="max-w-3xl mx-auto text-center mb-12 md:mb-16 motion-reduce:!opacity-100 motion-reduce:!transform-none"
         >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#047857]">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#1569a9]">
             About EnterpriseSI
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
             Turn AI Ambition into{" "}
-            <span className="text-[#047857]">Operating Advantage</span>
+            <span className="text-[#1569a9]">Operating Advantage</span>
           </h2>
         </motion.div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* Featured card */}
           <BuildCard delay={0} className="md:col-span-2 lg:col-span-1 lg:row-span-2">
-            <article className="relative flex flex-col justify-between gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] p-8 text-emerald-950">
+            <article className="relative flex flex-col justify-between gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] p-8 text-slate-900">
               <Zap
                 className="absolute -right-10 -top-10 h-56 w-56 text-white/60"
                 aria-hidden="true"
@@ -121,13 +121,13 @@ export default function AboutShortDesc() {
                 <span className="block text-7xl lg:text-8xl font-bold tracking-tighter leading-none">
                   50%+
                 </span>
-                <span className="mt-3 block text-lg text-emerald-900">
+                <span className="mt-3 block text-lg text-[#1e3a5f]">
                   shorter AI pilot cycles
                 </span>
               </p>
               <div className="relative">
                 <h3 className="text-2xl font-bold">Ready-to-Deploy Accelerators</h3>
-                <p className="mt-2 leading-relaxed text-emerald-900">
+                <p className="mt-2 leading-relaxed text-[#1e3a5f]">
                   Proven copilots for Finance, Auditing, Risk and Operations,
                   built to reach production fast.
                 </p>
@@ -142,7 +142,7 @@ export default function AboutShortDesc() {
               className={wide ? "md:col-span-2" : ""}
             >
               <article
-                className={`rounded-3xl border border-neutral-300/80 bg-[#f9f7ef] p-7 transition-colors hover:border-[#047857]/50 ${
+                className={`rounded-3xl border border-neutral-300/80 bg-[#f9f7ef] p-7 transition-colors hover:border-[#1569a9]/50 ${
                   wide ? "flex flex-col sm:flex-row sm:items-center gap-5" : ""
                 }`}
               >

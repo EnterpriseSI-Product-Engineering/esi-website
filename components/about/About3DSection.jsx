@@ -14,7 +14,7 @@ export default function About3DSection({ className = "" }) {
       id="about"
       className={`w-full py-12 lg:py-16 bg-[#f9f7ef] text-[#0A221C] border-b border-neutral-300/60 relative overflow-hidden ${className}`}
       style={{
-        background: `radial-gradient(640px 480px at 18% 50%, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 70%),
+        background: `radial-gradient(640px 480px at 18% 50%, rgba(21, 105, 169, 0.08) 0%, rgba(21, 105, 169, 0) 70%),
           radial-gradient(520px 420px at 30% 25%, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0) 70%),
           #f9f7ef`,
       }}
@@ -30,9 +30,9 @@ export default function About3DSection({ className = "" }) {
           {/* RIGHT COLUMN: REDESIGNED ABOUT US CONTENT */}
           <div className="lg:col-span-7 w-full">
             {/* Eyebrow */}
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-50/80 px-3 sm:px-3.5 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
-              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#047857] uppercase">
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#1569a9]/15 bg-blue-50/80 px-3 sm:px-3.5 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1569a9]" />
+              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#1569a9] uppercase">
                 About Us
               </span>
             </div>
@@ -40,7 +40,7 @@ export default function About3DSection({ className = "" }) {
             {/* Headline */}
             <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.12] font-bold tracking-[-0.02em] text-[#0A221C]">
               Turn AI Ambition into{" "}
-              <span className="text-[#047857]">Operating Advantage</span>
+              <span className="text-[#1569a9]">Operating Advantage</span>
             </h2>
 
             {/* About Us Narrative */}
@@ -63,9 +63,9 @@ export default function About3DSection({ className = "" }) {
                 className="relative overflow-hidden rounded-[18px] p-4.5 sm:p-5 sm:col-span-5 flex flex-col justify-between"
                 style={{
                   background:
-                    "linear-gradient(135deg, #E2FDF0 0%, #C4F9E2 58%, #A7F3D0 100%)",
-                  border: "1px solid rgba(4, 120, 87, 0.14)",
-                  boxShadow: "0 12px 30px -14px rgba(4, 120, 87, 0.25)",
+                    "linear-gradient(135deg, #eff6ff 0%, #dbeafe 58%, #bfdbfe 100%)",
+                  border: "1px solid rgba(21, 105, 169, 0.14)",
+                  boxShadow: "0 12px 30px -14px rgba(21, 105, 169, 0.25)",
                 }}
               >
                 {/* Subtle Lightning Watermark */}
@@ -87,7 +87,7 @@ export default function About3DSection({ className = "" }) {
                     <div className="text-[38px] sm:text-[44px] leading-none font-extrabold tracking-tight text-[#0A221C]">
                       50%+
                     </div>
-                    <div className="mt-1.5 text-[12.5px] sm:text-[13px] font-medium text-[#047857]">
+                    <div className="mt-1.5 text-[12.5px] sm:text-[13px] font-medium text-[#1569a9]">
                       shorter AI pilot cycles
                     </div>
                   </div>
@@ -108,8 +108,8 @@ export default function About3DSection({ className = "" }) {
               <div className="grid grid-cols-1 gap-3.5 sm:gap-4 sm:col-span-7 sm:grid-cols-2">
                 
                 {/* Card 1: Agentic Systems */}
-                <div className="rounded-[16px] p-3.5 sm:p-4 bg-white/88 border border-[#E5E7E2] backdrop-blur-md transition-all duration-220 hover:-translate-y-0.5 hover:border-[#B7E4CE] hover:shadow-[0_12px_28px_-14px_rgba(10,34,28,0.1)]">
-                  <div className="mb-2.5 sm:mb-3 inline-flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#047857]">
+                <div className="rounded-[16px] p-3.5 sm:p-4 bg-white/88 border border-[#E5E7E2] backdrop-blur-md transition-all duration-220 hover:-translate-y-0.5 hover:border-[#93c5fd] hover:shadow-[0_12px_28px_-14px_rgba(10,34,28,0.1)]">
+                  <div className="mb-2.5 sm:mb-3 inline-flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1569a9]">
                     <Bot className="h-4.5 sm:h-5 w-4.5 sm:w-5" />
                   </div>
                   <h3 className="text-[14.5px] sm:text-[15.5px] font-bold text-[#0A221C]">
@@ -122,7 +122,7 @@ export default function About3DSection({ className = "" }) {
                 </div>
 
                 {/* Card 2: AI-Native EdTech */}
-                <div className="rounded-[16px] p-3.5 sm:p-4 bg-white/88 border border-[#E5E7E2] backdrop-blur-md transition-all duration-220 hover:-translate-y-0.5 hover:border-[#B7E4CE] hover:shadow-[0_12px_28px_-14px_rgba(10,34,28,0.1)]">
+                <div className="rounded-[16px] p-3.5 sm:p-4 bg-white/88 border border-[#E5E7E2] backdrop-blur-md transition-all duration-220 hover:-translate-y-0.5 hover:border-[#93c5fd] hover:shadow-[0_12px_28px_-14px_rgba(10,34,28,0.1)]">
                   <div className="mb-2.5 sm:mb-3 inline-flex h-8 sm:h-9 w-8 sm:w-9 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
                     <GraduationCap className="h-4.5 sm:h-5 w-4.5 sm:w-5" />
                   </div>
@@ -136,8 +136,8 @@ export default function About3DSection({ className = "" }) {
                 </div>
 
                 {/* Card 3: Governed & Audit-Ready (Span 2) */}
-                <div className="rounded-[16px] p-3.5 sm:p-4 bg-white/88 border border-[#E5E7E2] backdrop-blur-md transition-all duration-220 hover:-translate-y-0.5 hover:border-[#B7E4CE] hover:shadow-[0_12px_28px_-14px_rgba(10,34,28,0.1)] flex items-start gap-3 sm:gap-3.5 sm:col-span-2">
-                  <div className="inline-flex h-8 sm:h-9 w-8 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#047857]">
+                <div className="rounded-[16px] p-3.5 sm:p-4 bg-white/88 border border-[#E5E7E2] backdrop-blur-md transition-all duration-220 hover:-translate-y-0.5 hover:border-[#93c5fd] hover:shadow-[0_12px_28px_-14px_rgba(10,34,28,0.1)] flex items-start gap-3 sm:gap-3.5 sm:col-span-2">
+                  <div className="inline-flex h-8 sm:h-9 w-8 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1569a9]">
                     <ShieldCheck className="h-4.5 sm:h-5 w-4.5 sm:w-5" />
                   </div>
                   <div>

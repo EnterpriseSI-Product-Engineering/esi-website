@@ -11,7 +11,7 @@ const TESTIMONIALS = [
     author: "Ananya Rao",
     role: "VP of Engineering, FinScale Labs",
     initials: "AR",
-    accent: "#047857",
+    accent: "#1569a9",
   },
   {
     tag: "SDE → AI FDE",
@@ -29,7 +29,7 @@ const TESTIMONIALS = [
     author: "Priya Nair",
     role: "Head of Curriculum, Apex Academy",
     initials: "PN",
-    accent: "#047857",
+    accent: "#1569a9",
   },
   {
     tag: "GOVERNANCE",
@@ -47,7 +47,7 @@ const TESTIMONIALS = [
     author: "Sofia Alvarez",
     role: "Director of AI Platform, LatticeFlow",
     initials: "SA",
-    accent: "#047857",
+    accent: "#1569a9",
   },
 ];
 
@@ -148,9 +148,9 @@ export default function TestimonialsSlider() {
         card.style.pointerEvents = absD < 1.6 ? "auto" : "none";
 
         if (absD < 0.35) {
-          card.classList.add("border-[#047857]/40", "shadow-[0_28px_60px_-18px_rgba(4,120,87,0.18)]");
+          card.classList.add("border-[#1569a9]/40", "shadow-[0_28px_60px_-18px_rgba(21,105,169,0.18)]");
         } else {
-          card.classList.remove("border-[#047857]/40", "shadow-[0_28px_60px_-18px_rgba(4,120,87,0.18)]");
+          card.classList.remove("border-[#1569a9]/40", "shadow-[0_28px_60px_-18px_rgba(21,105,169,0.18)]");
         }
       });
 
@@ -189,7 +189,7 @@ export default function TestimonialsSlider() {
       id="testimonials"
       className="w-full py-12 sm:py-16 lg:py-20 bg-[#f9f7ef] text-[#0A221C] border-b border-neutral-300/60 relative overflow-hidden select-none"
       style={{
-        background: `radial-gradient(660px 440px at 50% 58%, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 70%),
+        background: `radial-gradient(660px 440px at 50% 58%, rgba(21, 105, 169, 0.08) 0%, rgba(21, 105, 169, 0) 70%),
           radial-gradient(520px 380px at 18% 30%, rgba(37, 99, 235, 0.045) 0%, rgba(37, 99, 235, 0) 70%),
           #f9f7ef`,
       }}
@@ -198,16 +198,16 @@ export default function TestimonialsSlider() {
         {/* Top Header Row */}
         <div className="flex flex-col justify-between gap-4 pb-6 sm:pb-8 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-50/80 px-3 sm:px-3.5 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
-              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#047857] uppercase">
+            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#1569a9]/15 bg-blue-50/80 px-3 sm:px-3.5 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#1569a9]" />
+              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#1569a9] uppercase">
                 Testimonials
               </span>
             </div>
 
             <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] font-extrabold tracking-[-0.028em] text-[#0A221C]">
               What Teams Say — Trusted by Leaders Who{" "}
-              <span className="text-[#047857]">
+              <span className="text-[#1569a9]">
                 Ship in Production
               </span>
             </h2>
@@ -222,7 +222,7 @@ export default function TestimonialsSlider() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E5DF] bg-white/90 text-[#0A221C] transition hover:border-[#047857] hover:text-[#047857] shadow-xs cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E5DF] bg-white/90 text-[#0A221C] transition hover:border-[#1569a9] hover:text-[#1569a9] shadow-xs cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -230,7 +230,7 @@ export default function TestimonialsSlider() {
               type="button"
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E5DF] bg-white/90 text-[#0A221C] transition hover:border-[#047857] hover:text-[#047857] shadow-xs cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E2E5DF] bg-white/90 text-[#0A221C] transition hover:border-[#1569a9] hover:text-[#1569a9] shadow-xs cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -300,7 +300,7 @@ export default function TestimonialsSlider() {
                   >
                     {item.tag}
                   </span>
-                  <span className="font-mono text-[9.5px] sm:text-[10px] font-semibold text-[#047857] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-500/15">
+                  <span className="font-mono text-[9.5px] sm:text-[10px] font-semibold text-[#1569a9] bg-blue-50 px-2 py-0.5 rounded-full border border-[#1569a9]/15">
                     {item.outcome}
                   </span>
                 </div>
@@ -343,7 +343,7 @@ export default function TestimonialsSlider() {
                 className="h-2 rounded-full transition-all duration-300 cursor-pointer"
                 style={{
                   width: isAct ? "24px" : "8px",
-                  backgroundColor: isAct ? "#047857" : "rgba(71, 91, 85, 0.25)",
+                  backgroundColor: isAct ? "#1569a9" : "rgba(71, 91, 85, 0.25)",
                 }}
               />
             );

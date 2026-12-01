@@ -20,10 +20,10 @@ import Curriculum from "@/components/courses/Curriculum";
 import CourseUpdatesForm from "@/components/courses/CourseUpdatesForm";
 
 const linkClass =
-  "font-semibold text-[#047857] underline underline-offset-4 hover:text-[#065f46] inline-flex items-center gap-1";
+  "font-semibold text-[#1569a9] underline underline-offset-4 hover:text-[#0d5a8f] inline-flex items-center gap-1";
 
 const SectionBadge = ({ icon: Icon, children }) => (
-  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 border border-[#047857]/20 text-[#047857] text-xs font-semibold tracking-wide uppercase mb-3">
+  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 border border-[#1569a9]/20 text-[#1569a9] text-xs font-semibold tracking-wide uppercase mb-3">
     <Icon className="w-3.5 h-3.5" />
     <span>{children}</span>
   </div>
@@ -39,7 +39,7 @@ const ProgramDetail = ({ slug }) => {
         <p className="mt-2 text-neutral-600">The requested program could not be located.</p>
         <Link
           href="/courses"
-          className="mt-6 inline-flex items-center gap-2 text-[#047857] font-semibold underline"
+          className="mt-6 inline-flex items-center gap-2 text-[#1569a9] font-semibold underline"
         >
           &larr; Back to all courses
         </Link>
@@ -96,7 +96,7 @@ const ProgramDetail = ({ slug }) => {
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               The Role: {role.title}
             </h2>
-            <p className="mt-1 text-base sm:text-lg font-medium text-[#047857]">
+            <p className="mt-1 text-base sm:text-lg font-medium text-[#1569a9]">
               {role.subtitle}
             </p>
 
@@ -112,18 +112,18 @@ const ProgramDetail = ({ slug }) => {
             {/* Who It Is Built For Grid */}
             <div className="mt-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-4 flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#047857]" />
+                <Users className="w-5 h-5 text-[#1569a9]" />
                 Who This Program Is Built For
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {role.builtFor.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-[#f9f7ef] p-5 shadow-xs hover:border-[#047857]/40 hover:shadow-md transition-all duration-200"
+                    className="flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-[#f9f7ef] p-5 shadow-xs hover:border-[#1569a9]/40 hover:shadow-md transition-all duration-200"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#047857]/10 text-xs font-bold text-[#047857]">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1569a9]/10 text-xs font-bold text-[#1569a9]">
                           {idx + 1}
                         </span>
                         <h4 className="font-semibold text-neutral-900 text-sm sm:text-base">
@@ -143,7 +143,7 @@ const ProgramDetail = ({ slug }) => {
             {role.responsibilities?.length > 0 && (
               <div className="mt-8">
                 <h3 className="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                  <Briefcase className="w-5 h-5 text-[#047857]" />
+                  <Briefcase className="w-5 h-5 text-[#1569a9]" />
                   Key Responsibilities You Will Master
                 </h3>
                 <div className="rounded-xl border border-neutral-200/80 bg-[#f9f7ef] p-5 shadow-xs">
@@ -153,7 +153,7 @@ const ProgramDetail = ({ slug }) => {
                         key={idx}
                         className="flex items-start gap-3 text-neutral-700 text-sm sm:text-base leading-relaxed"
                       >
-                        <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#1569a9] shrink-0 mt-0.5" />
                         <span>{resp}</span>
                       </li>
                     ))}
@@ -171,7 +171,7 @@ const ProgramDetail = ({ slug }) => {
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               About the Program
             </h2>
-            <p className="mt-1 text-base sm:text-lg font-medium text-[#047857]">
+            <p className="mt-1 text-base sm:text-lg font-medium text-[#1569a9]">
               {programDetails.tagline}
             </p>
 
@@ -182,7 +182,7 @@ const ProgramDetail = ({ slug }) => {
             {/* Questions Solved / Burning Challenges */}
             <div className="mt-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-[#047857]" />
+                <HelpCircle className="w-5 h-5 text-[#1569a9]" />
                 Do you catch yourself asking any of these?
               </h3>
               <div className="space-y-2.5">
@@ -191,7 +191,7 @@ const ProgramDetail = ({ slug }) => {
                     key={question}
                     className="flex items-start gap-3 rounded-xl border border-neutral-200 bg-[#f9f7ef] p-4 text-sm sm:text-base text-neutral-800"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#047857]/15 text-xs font-bold text-[#047857]">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1569a9]/15 text-xs font-bold text-[#1569a9]">
                       Q{i + 1}
                     </span>
                     <span className="font-medium">{question}</span>
@@ -204,7 +204,7 @@ const ProgramDetail = ({ slug }) => {
             {programDetails.methodology?.length > 0 && (
               <div className="mt-8">
                 <h3 className="text-lg font-bold text-neutral-900 mb-4 flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#047857]" />
+                  <Layers className="w-5 h-5 text-[#1569a9]" />
                   How the Program Works
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -226,7 +226,7 @@ const ProgramDetail = ({ slug }) => {
             {/* What you will be able to do / Key outcomes */}
             <div className="mt-8">
               <h3 className="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#047857]" />
+                <Sparkles className="w-5 h-5 text-[#1569a9]" />
                 What You Will Be Able to Do
               </h3>
               <div className="rounded-xl border border-neutral-200/80 bg-[#f9f7ef] p-5 shadow-xs">
@@ -237,7 +237,7 @@ const ProgramDetail = ({ slug }) => {
                         key={idx}
                         className="flex items-start gap-3 text-neutral-700 text-sm sm:text-base leading-relaxed"
                       >
-                        <CheckCircle2 className="w-5 h-5 text-[#047857] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#1569a9] shrink-0 mt-0.5" />
                         <span>{outcome}</span>
                       </li>
                     )
@@ -283,10 +283,10 @@ const ProgramDetail = ({ slug }) => {
               {whyChooseUs.map((usp, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 shadow-xs hover:border-[#047857]/50 hover:shadow-md transition-all duration-200"
+                  className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 shadow-xs hover:border-[#1569a9]/50 hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#047857]/10 text-[#047857]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9]">
                       <Award className="w-5 h-5" />
                     </span>
                     <h3 className="font-bold text-neutral-900 text-base sm:text-lg">
@@ -302,9 +302,9 @@ const ProgramDetail = ({ slug }) => {
 
             {/* Related Workshops or Tracks */}
             {program.related && (
-              <div className="mt-8 rounded-xl border border-[#047857]/20 bg-[#ecfdf5]/50 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="mt-8 rounded-xl border border-[#1569a9]/20 bg-[#eff6ff]/50 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#047857]">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#1569a9]">
                     Complementary Track
                   </p>
                   <h4 className="font-semibold text-neutral-900 text-base">
@@ -335,7 +335,7 @@ const ProgramDetail = ({ slug }) => {
 
               {program.curriculum && (
                 <div className="mt-4 flex items-center gap-2 text-sm font-medium text-neutral-700 bg-white/70 rounded-lg p-2.5 border border-neutral-200">
-                  <Clock className="w-4 h-4 text-[#047857]" />
+                  <Clock className="w-4 h-4 text-[#1569a9]" />
                   <span>{program.curriculum.totalHours} hours of comprehensive training</span>
                 </div>
               )}
@@ -346,14 +346,14 @@ const ProgramDetail = ({ slug }) => {
 
               <Link
                 href="/demo"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#047857] py-3.5 text-center font-semibold text-white shadow-sm transition-colors hover:bg-[#065f46]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1569a9] py-3.5 text-center font-semibold text-white shadow-sm transition-colors hover:bg-[#0d5a8f]"
               >
                 Enroll in Program
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="mt-4 rounded-lg bg-emerald-50/80 p-3 text-center text-xs text-neutral-600">
-                <Link href="/demo" className="font-semibold text-[#047857] underline">
+              <div className="mt-4 rounded-lg bg-blue-50/80 p-3 text-center text-xs text-neutral-600">
+                <Link href="/demo" className="font-semibold text-[#1569a9] underline">
                   Enrolling a team or enterprise? Talk to an advisor &rarr;
                 </Link>
               </div>
@@ -366,28 +366,28 @@ const ProgramDetail = ({ slug }) => {
                 <nav className="space-y-2 text-sm">
                   <a
                     href="#role"
-                    className="flex items-center justify-between text-neutral-600 hover:text-[#047857] transition-colors"
+                    className="flex items-center justify-between text-neutral-600 hover:text-[#1569a9] transition-colors"
                   >
                     <span>1. The Role</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </a>
                   <a
                     href="#program"
-                    className="flex items-center justify-between text-neutral-600 hover:text-[#047857] transition-colors"
+                    className="flex items-center justify-between text-neutral-600 hover:text-[#1569a9] transition-colors"
                   >
                     <span>2. The Program</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </a>
                   <a
                     href="#syllabus"
-                    className="flex items-center justify-between text-neutral-600 hover:text-[#047857] transition-colors"
+                    className="flex items-center justify-between text-neutral-600 hover:text-[#1569a9] transition-colors"
                   >
                     <span>3. Curriculum</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </a>
                   <a
                     href="#why-choose-us"
-                    className="flex items-center justify-between text-neutral-600 hover:text-[#047857] transition-colors"
+                    className="flex items-center justify-between text-neutral-600 hover:text-[#1569a9] transition-colors"
                   >
                     <span>4. Why Choose Us</span>
                     <ChevronRight className="w-3.5 h-3.5" />

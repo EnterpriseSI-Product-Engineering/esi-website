@@ -18,7 +18,7 @@ const Module = ({ module, open }) => (
       <span className="flex-1 font-semibold text-neutral-900">
         {module.title}
       </span>
-      <span className="shrink-0 rounded-full bg-[#047857]/10 px-3 py-1 text-xs font-semibold text-[#047857]">
+      <span className="shrink-0 rounded-full bg-[#1569a9]/10 px-3 py-1 text-xs font-semibold text-[#1569a9]">
         {module.hours} hrs
       </span>
       <ChevronDown
@@ -60,7 +60,7 @@ export default function Curriculum({ curriculum }) {
         <div key={stage.title ?? i} className="mt-6">
           {stage.title && (
             <div className="mb-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#047857]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1569a9]">
                 Stage {i + 1} · {stage.hours} hrs
               </p>
               <h3 className="mt-1 text-lg font-bold text-neutral-900">

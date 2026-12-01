@@ -48,15 +48,15 @@ const CourseCard = ({ slug, title, summary, topics, audience }) => {
   return (
     <Link
       href={`/courses/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-[#f9f7ef] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#047857]/50 hover:shadow-xl hover:shadow-[#047857]/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-[#f9f7ef] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1569a9]/50 hover:shadow-xl hover:shadow-[#1569a9]/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] p-6 sm:p-7 text-emerald-950">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] p-6 sm:p-7 text-slate-900">
         <Icon
           className="absolute -right-6 -bottom-8 h-36 w-36 text-white/60 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none"
           aria-hidden="true"
         />
         <div className="relative flex items-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-[#047857]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-[#1569a9]">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
         </div>
@@ -78,7 +78,7 @@ const CourseCard = ({ slug, title, summary, topics, audience }) => {
               className="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-700"
             >
               <Check
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#1569a9]"
                 aria-hidden="true"
               />
               <span>{topic}</span>
@@ -87,13 +87,13 @@ const CourseCard = ({ slug, title, summary, topics, audience }) => {
         </ul>
 
         <p className="mt-auto flex items-start gap-2.5 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
-          <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#047857]" aria-hidden="true" />
+          <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#1569a9]" aria-hidden="true" />
           <span>
             <strong>For:</strong> {audience.slice(0, 2).join(" · ")}
           </span>
         </p>
 
-        <span className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#047857]/10 py-3 text-sm font-semibold text-[#047857] transition-colors group-hover:bg-[#047857] group-hover:text-white">
+        <span className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#1569a9]/10 py-3 text-sm font-semibold text-[#1569a9] transition-colors group-hover:bg-[#1569a9] group-hover:text-white">
           Explore Program Details
           <ArrowRight
             className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -147,10 +147,10 @@ const Courses = () => {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 sm:p-7 shadow-xs hover:border-[#047857]/50 hover:shadow-md transition-all duration-200"
+                  className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 sm:p-7 shadow-xs hover:border-[#1569a9]/50 hover:shadow-md transition-all duration-200"
                 >
                   <div className="flex items-center gap-3.5 mb-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#047857]/10 text-[#047857]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9]">
                       <Icon className="w-5 h-5" />
                     </span>
                     <h3 className="font-bold text-neutral-900 text-lg">{pillar.title}</h3>
@@ -164,18 +164,18 @@ const Courses = () => {
           </div>
 
           {/* Bottom Call to Action Card */}
-          <div className="mt-12 rounded-3xl bg-gradient-to-br from-[#047857] via-[#065f46] to-[#064e3b] p-8 sm:p-12 text-white text-center shadow-xl">
+          <div className="mt-12 rounded-3xl bg-gradient-to-br from-[#1569a9] via-[#0d5a8f] to-[#083e66] p-8 sm:p-12 text-white text-center shadow-xl">
             <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Ready to upskill your team or launch your AI career?
             </h3>
-            <p className="mt-3 max-w-2xl mx-auto text-emerald-100 text-base sm:text-lg">
+            <p className="mt-3 max-w-2xl mx-auto text-blue-100 text-base sm:text-lg">
               Explore upcoming cohort dates or speak with an enterprise transformation advisor to
               customize a program for your organization.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/demo"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3.5 font-semibold text-[#047857] shadow-sm hover:bg-emerald-50 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-3.5 font-semibold text-[#1569a9] shadow-sm hover:bg-blue-50 transition-colors"
               >
                 Enroll in Next Cohort
                 <ArrowRight className="w-4 h-4" />

@@ -28,7 +28,7 @@ const GradientBars = () => {
                 maxWidth: "calc(100% / 15)",
                 height: "100%",
                 background:
-                  "linear-gradient(to top, #34D399, transparent)",
+                  "linear-gradient(to top, rgb(6, 182, 212), transparent)",
                 transform: `scaleY(${height / 100})`,
                 transformOrigin: "bottom",
                 animation: "pulseBar 2s ease-in-out infinite alternate",
@@ -59,7 +59,7 @@ export const GradientBarHeroSection: React.FC<
   return (
     <section className="relative min-h-screen flex flex-col items-center px-4 sm:px-6 md:px-12 overflow-hidden bg-[#f9f7ef]">
       <div className="absolute inset-0 bg-gray-950" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-[#34D399]/20 blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[450px] bg-cyan-500/20 blur-[140px] pointer-events-none rounded-full" />
       <GradientBars />
 
       <div className="relative z-10 text-center w-full max-w-5xl mx-auto flex flex-col items-center justify-center min-h-screen py-24 sm:py-28">
@@ -69,7 +69,7 @@ export const GradientBarHeroSection: React.FC<
               <span className="block font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[45px] leading-tight sm:leading-tight md:leading-tight lg:leading-[52px]">
                 Scale Enterprise AI,
               </span>
-              <span className="block font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[45px] leading-tight sm:leading-tight md:leading-tight lg:leading-[52px] bg-gradient-to-r from-white via-[#d1fae5] to-[#6ee7b7] bg-clip-text text-transparent">
+              <span className="block font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[45px] leading-tight sm:leading-tight md:leading-tight lg:leading-[52px] bg-gradient-to-r from-white via-[#bae6fd] to-[#3BC4F2] bg-clip-text text-transparent">
                 From Pilot to Production
               </span>
             </h1>

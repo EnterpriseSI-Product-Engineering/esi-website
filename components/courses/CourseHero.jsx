@@ -33,10 +33,10 @@ export default function CourseHero({ program }) {
   const stats = getStats(program);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] pt-28 pb-14 md:pt-40 md:pb-20 text-emerald-950">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] pt-28 pb-14 md:pt-40 md:pb-20 text-slate-900">
       {/* Decorative grid and glow */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(4,120,87,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(4,120,87,0.08)_1px,transparent_1px)] bg-[size:48px_48px]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(21,105,169,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(21,105,169,0.08)_1px,transparent_1px)] bg-[size:48px_48px]"
         aria-hidden="true"
       />
       <div
@@ -47,7 +47,7 @@ export default function CourseHero({ program }) {
       <div className="relative container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/courses"
-          className="text-sm font-medium text-emerald-800 transition-colors hover:text-emerald-950"
+          className="text-sm font-medium text-[#1569a9] transition-colors hover:text-slate-900"
         >
           &larr; Back to Courses
         </Link>
@@ -57,14 +57,14 @@ export default function CourseHero({ program }) {
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
               {program.title}
             </h1>
-            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-emerald-900">
+            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#1e3a5f]">
               {program.summary}
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/demo"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#047857] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#065f46]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
               >
                 Enroll
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ export default function CourseHero({ program }) {
               {/* Smooth scrolling comes from `scroll-behavior` on html */}
               <a
                 href="#syllabus"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#047857]/40 bg-white/40 px-8 py-3.5 font-semibold transition-colors hover:bg-white/80"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#1569a9]/40 bg-white/40 px-8 py-3.5 font-semibold transition-colors hover:bg-white/80"
               >
                 View Syllabus
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -89,8 +89,8 @@ export default function CourseHero({ program }) {
                   stats.length % 2 && i === stats.length - 1 ? "col-span-2" : ""
                 }`}
               >
-                <Icon className="h-5 w-5 text-[#047857]" aria-hidden="true" />
-                <dt className="order-last mt-1 text-sm text-emerald-800">
+                <Icon className="h-5 w-5 text-[#1569a9]" aria-hidden="true" />
+                <dt className="order-last mt-1 text-sm text-[#1e3a5f]">
                   {label}
                 </dt>
                 <dd className="mt-4 text-3xl font-bold leading-none">{value}</dd>

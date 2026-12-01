@@ -42,7 +42,7 @@ export default function CourseUpdatesForm({ course }) {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="flex gap-2 rounded-xl border border-neutral-200 p-1 focus-within:border-[#047857]"
+          className="flex gap-2 rounded-xl border border-neutral-200 p-1 focus-within:border-[#1569a9]"
         >
           <input
             type="email"
@@ -56,7 +56,7 @@ export default function CourseUpdatesForm({ course }) {
             type="submit"
             disabled={status === "sending"}
             aria-label="Sign up for course updates"
-            className="rounded-lg bg-[#047857] px-6 py-4 text-white transition-colors hover:bg-[#065f46] cursor-pointer disabled:opacity-60"
+            className="rounded-lg bg-[#1569a9] px-6 py-4 text-white transition-colors hover:bg-[#0d5a8f] cursor-pointer disabled:opacity-60"
           >
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </button>
