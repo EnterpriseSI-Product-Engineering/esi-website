@@ -55,41 +55,41 @@ const heading =
 const Masterclass = () => (
   <>
     {/* Hero */}
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] pt-32 pb-28 md:pt-44 md:pb-36 text-center text-emerald-950">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] pt-32 pb-28 md:pt-44 md:pb-36 text-center text-slate-900">
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.8),transparent_65%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(4,120,87,0.15)_1px,transparent_1px)] bg-[size:24px_24px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(21,105,169,0.15)_1px,transparent_1px)] bg-[size:24px_24px]"
         aria-hidden="true"
       />
       <div className={`relative ${container}`}>
-        <p className="inline-flex items-center gap-2 rounded-full border border-[#047857]/25 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
-          <span className="h-2 w-2 rounded-full bg-emerald-600 motion-safe:animate-pulse" />
+        <p className="inline-flex items-center gap-2 rounded-full border border-[#1569a9]/25 bg-white/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
+          <span className="h-2 w-2 rounded-full bg-[#1569a9] motion-safe:animate-pulse" />
           Live sessions · Nov – Dec 2026
         </p>
         <h1 className="mx-auto mt-6 max-w-3xl text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
           AI Masterclass for{" "}
-          <span className="bg-gradient-to-r from-[#047857] to-[#0f766e] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#1569a9] to-[#0d5a8f] bg-clip-text text-transparent">
             Enterprise Teams
           </span>
         </h1>
-        <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-emerald-900">
+        <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#1e3a5f]">
           Focused 2-hour sessions on cutting-edge AI, from agent architecture to
           governance.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             href="/demo"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#047857] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#065f46]"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
           >
             Enroll
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a
             href="#syllabus"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#047857]/40 bg-white/40 px-8 py-3.5 font-semibold transition-colors hover:bg-white/80"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#1569a9]/40 bg-white/40 px-8 py-3.5 font-semibold transition-colors hover:bg-white/80"
           >
             View Syllabus
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -106,7 +106,7 @@ const Masterclass = () => (
             key={label}
             className="flex flex-col items-center bg-[#f9f7ef] p-6 text-center"
           >
-            <Icon className="h-5 w-5 text-[#047857]" aria-hidden="true" />
+            <Icon className="h-5 w-5 text-[#1569a9]" aria-hidden="true" />
             <dt className="order-last mt-1 text-sm text-neutral-600">
               {label}
             </dt>
@@ -128,7 +128,7 @@ const Masterclass = () => (
       </div>
 
       {/* Roadmap: line on the left on mobile, centred with alternating steps from md */}
-      <ol className="relative mt-12 before:absolute before:inset-y-0 before:left-5 before:w-0.5 before:-translate-x-1/2 before:bg-gradient-to-b before:from-[#047857] before:to-emerald-400 md:before:left-1/2">
+      <ol className="relative mt-12 before:absolute before:inset-y-0 before:left-5 before:w-0.5 before:-translate-x-1/2 before:bg-gradient-to-b before:from-[#1569a9] before:to-cyan-400 md:before:left-1/2">
         {topics.map(({ title, deepDive, twoPart }, i) => {
           const onLeft = i % 2 === 0;
           return (
@@ -137,14 +137,14 @@ const Masterclass = () => (
               className="group relative pb-10 pl-16 last:pb-0 md:grid md:grid-cols-2 md:gap-x-24 md:pl-0"
             >
               <span
-                className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#047857] bg-[#f9f7ef] text-sm font-bold text-[#047857] ring-4 ring-[#f9f7ef] transition-colors group-hover:bg-[#047857] group-hover:text-white md:left-1/2 md:-translate-x-1/2"
+                className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#1569a9] bg-[#f9f7ef] text-sm font-bold text-[#1569a9] ring-4 ring-[#f9f7ef] transition-colors group-hover:bg-[#1569a9] group-hover:text-white md:left-1/2 md:-translate-x-1/2"
                 aria-hidden="true"
               >
                 {i + 1}
               </span>
               {/* Short connector between the step and the line */}
               <span
-                className={`absolute top-5 hidden h-0.5 w-6 bg-[#047857]/30 md:block ${
+                className={`absolute top-5 hidden h-0.5 w-6 bg-[#1569a9]/30 md:block ${
                   onLeft
                     ? "right-[calc(50%+1.5rem)]"
                     : "left-[calc(50%+1.5rem)]"
@@ -154,13 +154,13 @@ const Masterclass = () => (
               <div
                 className={`pt-1.5 ${onLeft ? "md:text-right" : "md:col-start-2"}`}
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#047857]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#1569a9]">
                   {deepDive ? "Deep dive workshop" : "Masterclass"}
                   {twoPart && (
-                    <span className="text-emerald-700"> · 2-part series</span>
+                    <span className="text-[#1569a9]"> · 2-part series</span>
                   )}
                 </p>
-                <h3 className="mt-1.5 text-lg font-bold leading-snug text-neutral-900 transition-colors group-hover:text-[#047857]">
+                <h3 className="mt-1.5 text-lg font-bold leading-snug text-neutral-900 transition-colors group-hover:text-[#1569a9]">
                   {title}
                 </h3>
               </div>
@@ -177,10 +177,10 @@ const Masterclass = () => (
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
             <li key={title} className="text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] text-[#047857] shadow-lg shadow-[#047857]/15">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] text-[#1569a9] shadow-lg shadow-[#1569a9]/15">
                 <Icon className="h-7 w-7" aria-hidden="true" />
               </span>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#047857]">
+              <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#1569a9]">
                 Step {i + 1}
               </p>
               <h3 className="mt-1 text-xl font-bold text-neutral-900">
@@ -204,7 +204,7 @@ const Masterclass = () => (
         <ul className="mt-8 space-y-4">
           {targetRoles.map((role) => (
             <li key={role} className="flex items-center gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#047857]/10 text-[#047857]">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1569a9]/10 text-[#1569a9]">
                 <Check className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="text-lg text-neutral-700">{role}</span>
@@ -212,16 +212,16 @@ const Masterclass = () => (
           ))}
         </ul>
       </div>
-      <div className="rounded-3xl bg-gradient-to-br from-[#ecfdf5] via-[#d1fae5] to-[#a7f3d0] p-8 sm:p-10 text-emerald-950">
+      <div className="rounded-3xl bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] p-8 sm:p-10 text-slate-900">
         <h2 className="text-2xl sm:text-3xl font-bold">
           Bring your whole team
         </h2>
-        <p className="mt-3 leading-relaxed text-emerald-900">
+        <p className="mt-3 leading-relaxed text-[#1e3a5f]">
           Tell us which topics matter to you and we will take it from there.
         </p>
         <Link
           href="/demo"
-          className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#047857] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#065f46]"
+          className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
         >
           Talk to us
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

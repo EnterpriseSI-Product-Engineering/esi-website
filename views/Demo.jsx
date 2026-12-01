@@ -50,13 +50,13 @@ const Demo = () => {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 text-[#047857] text-xs font-semibold tracking-wider uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 text-[#1569a9] text-xs font-semibold tracking-wider uppercase mb-4">
             <Calendar className="w-3.5 h-3.5" />
             Book a Strategy Call
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
             Schedule a Consultation with Our{" "}
-            <span className="bg-gradient-to-r from-[#047857] to-[#065f46] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#1569a9] to-[#0d5a8f] bg-clip-text text-transparent">
               AI Architects
             </span>
           </h1>
@@ -69,7 +69,7 @@ const Demo = () => {
         <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
           {isSubmitted ? (
             <div className="py-16 px-6 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
+              <div className="w-16 h-16 rounded-full bg-blue-100 text-[#1569a9] flex items-center justify-center mx-auto shadow-xs">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900">
@@ -99,7 +99,7 @@ const Demo = () => {
                     type="text"
                     placeholder="Enter your first name"
                     required
-                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                   />
                 </div>
                 <div className="space-y-2">
@@ -112,7 +112,7 @@ const Demo = () => {
                     type="text"
                     placeholder="Enter your last name"
                     required
-                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                   />
                 </div>
               </div>
@@ -129,7 +129,7 @@ const Demo = () => {
                     type="email"
                     placeholder="name@company.com"
                     required
-                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                   />
                 </div>
                 <div className="space-y-2">
@@ -143,7 +143,7 @@ const Demo = () => {
                     type="url"
                     placeholder="https://linkedin.com/in/username"
                     required
-                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                    className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                   />
                 </div>
               </div>
@@ -159,7 +159,7 @@ const Demo = () => {
                     onClick={() => setStatus("employee")}
                     className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border text-sm sm:text-base font-semibold transition-all cursor-pointer ${
                       status === "employee"
-                        ? "bg-[#047857] text-white border-[#047857] shadow-sm"
+                        ? "bg-[#1569a9] text-white border-[#1569a9] shadow-sm"
                         : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                     }`}
                   >
@@ -172,7 +172,7 @@ const Demo = () => {
                     onClick={() => setStatus("student")}
                     className={`flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border text-sm sm:text-base font-semibold transition-all cursor-pointer ${
                       status === "student"
-                        ? "bg-[#047857] text-white border-[#047857] shadow-sm"
+                        ? "bg-[#1569a9] text-white border-[#1569a9] shadow-sm"
                         : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                     }`}
                   >
@@ -195,7 +195,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. Microsoft, Deloitte, Acme Corp"
                       required
-                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                     />
                   </div>
                   <div className="space-y-2">
@@ -208,7 +208,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. Head of Engineering, AI Architect"
                       required
-                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                     />
                   </div>
                 </div>
@@ -224,7 +224,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. Stanford University, IIT, BITS"
                       required
-                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                     />
                   </div>
                   <div className="space-y-2">
@@ -237,7 +237,7 @@ const Demo = () => {
                       type="text"
                       placeholder="e.g. B.Tech Computer Science, MS AI"
                       required
-                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] h-11"
+                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] h-11"
                     />
                   </div>
                 </div>
@@ -253,7 +253,7 @@ const Demo = () => {
                   name="purpose"
                   rows={4}
                   placeholder="Tell us about the AI use case, architecture goals, or questions you would like to explore..."
-                  className="bg-[#f9f7ef] border-neutral-300 focus:border-[#047857] resize-none"
+                  className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] resize-none"
                 />
               </div>
 
@@ -262,7 +262,7 @@ const Demo = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#047857] hover:bg-[#065f46] text-white font-semibold text-base transition-all duration-200 shadow-md shadow-[#047857]/25 hover:shadow-lg hover:shadow-[#047857]/35 cursor-pointer disabled:opacity-60"
+                  className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#1569a9] hover:bg-[#0d5a8f] text-white font-semibold text-base transition-all duration-200 shadow-md shadow-[#1569a9]/25 hover:shadow-lg hover:shadow-[#1569a9]/35 cursor-pointer disabled:opacity-60"
                 >
                   {isLoading ? (
                     <span>Submitting Request...</span>
@@ -277,7 +277,7 @@ const Demo = () => {
 
               <div className="pt-4 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-2 text-center sm:text-left">
                 <span>By submitting, you agree to EnterpriseSI privacy and confidentiality policies.</span>
-                <span className="font-medium text-[#047857]">
+                <span className="font-medium text-[#1569a9]">
                   Direct inquiries: abhiroop@enterprisesi.co
                 </span>
               </div>

@@ -15,8 +15,8 @@ export const STAGES = [
     short: "Implementing",
     title: "Implementing in Sandboxes",
     desc: "Building real projects in instant cloud GPU environments",
-    color: "#059669",
-    bg: "#ECFDF5",
+    color: "#1569a9",
+    bg: "#EFF6FF",
     pos: { x: -32, y: 92, z: -55 },
   },
   {
@@ -39,15 +39,15 @@ export const STAGES = [
     short: "AI",
     title: "Applied AI Builder",
     desc: "Integrating LLMs, RAG pipelines & eval benchmarks",
-    color: "#047857",
-    bg: "#ECFDF5",
+    color: "#1569a9",
+    bg: "#EFF6FF",
     pos: { x: 35, y: -38, z: 78 },
   },
   {
     short: "AI Engg",
     title: "AI Systems Engineer",
     desc: "Orchestrating multi-agent workflows & guardrails",
-    color: "#065F46",
+    color: "#0d5a8f",
     bg: "#D1FAE5",
     pos: { x: -82, y: -82, z: 20 },
   },
@@ -346,7 +346,7 @@ export default function About3DProgressionCanvas({
           ctx.arc(pr.x, pr.y, 22 * pr.scale * pulse * factor, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = "#047857";
+          ctx.fillStyle = "#1569a9";
           ctx.beginPath();
           ctx.arc(pr.x, pr.y, 6.5 * pr.scale * factor, 0, Math.PI * 2);
           ctx.fill();

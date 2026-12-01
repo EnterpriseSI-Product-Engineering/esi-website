@@ -186,7 +186,7 @@ const ThreeEdTechCanvas = ({ activeModel = "neural", wireframe = false }) => {
 
       {/* Floating 3D status badge */}
       <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-slate-900/80 border border-slate-700/60 backdrop-blur-md px-3 py-1.5 rounded-full text-xs text-slate-300">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
         <span className="font-mono text-[11px] tracking-wide">
           WebGL 2.0 • 60 FPS • {activeModel.toUpperCase()}
         </span>

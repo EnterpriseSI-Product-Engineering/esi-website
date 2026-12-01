@@ -59,10 +59,10 @@ const Navbar = () => {
       active
         ? onDark
           ? "bg-white/25 text-white"
-          : "bg-[#047857] text-white shadow-sm"
+          : "bg-[#1569a9] text-white shadow-sm"
         : onDark
           ? "hover:bg-white/15 data-[state=open]:bg-white/15"
-          : "hover:bg-[#047857]/10 hover:text-[#047857] data-[state=open]:bg-[#047857]/10 data-[state=open]:text-[#047857]"
+          : "hover:bg-[#1569a9]/10 hover:text-[#1569a9] data-[state=open]:bg-[#1569a9]/10 data-[state=open]:text-[#1569a9]"
     }`;
 
   useEffect(() => {
@@ -121,13 +121,13 @@ const Navbar = () => {
                 >
                   <div className="space-y-3">
                     <Link href="/product">
-                      <DropdownMenuItem className="group text-md p-5 rounded-xl hover:bg-gradient-to-r hover:from-[#047857]/5 hover:to-[#047857]/10 transition-all duration-300 cursor-pointer border border-neutral-100 hover:border-[#047857]/30 hover:shadow-md">
+                      <DropdownMenuItem className="group text-md p-5 rounded-xl hover:bg-gradient-to-r hover:from-[#1569a9]/5 hover:to-[#1569a9]/10 transition-all duration-300 cursor-pointer border border-neutral-100 hover:border-[#1569a9]/30 hover:shadow-md">
                         <div className="flex items-start gap-4 w-full">
-                          <div className="p-2 rounded-lg bg-[#047857]/10 group-hover:bg-[#047857]/20 transition-colors">
-                            <Rocket className="w-5 h-5 text-[#047857]" />
+                          <div className="p-2 rounded-lg bg-[#1569a9]/10 group-hover:bg-[#1569a9]/20 transition-colors">
+                            <Rocket className="w-5 h-5 text-[#1569a9]" />
                           </div>
                           <div className="flex flex-col flex-1">
-                            <span className="text-[#047857] font-semibold text-base mb-1">
+                            <span className="text-[#1569a9] font-semibold text-base mb-1">
                               Agentic AI Acceleration Platform
                             </span>
                             <span className="text-xs text-neutral-500 leading-relaxed">
@@ -142,9 +142,9 @@ const Navbar = () => {
                       <Link href="/product/agentic-ai-builder-playground">
                         <div className="relative">
                           <div className="absolute left-[-16px] top-[20px] w-4 h-0.5 bg-neutral-200" />
-                          <DropdownMenuItem className="group text-md p-4 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
+                          <DropdownMenuItem className="group text-md p-4 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
                             <div className="flex items-start gap-3 w-full">
-                              <Gamepad2 className="w-4 h-4 text-[#047857] mt-0.5" />
+                              <Gamepad2 className="w-4 h-4 text-[#1569a9] mt-0.5" />
                               <div className="flex flex-col flex-1">
                                 <span className="text-neutral-900 font-medium text-sm mb-0.5">
                                   Agentic AI Builder Playground
@@ -160,9 +160,9 @@ const Navbar = () => {
                       <Link href="/product/agentic-ai-business-pilot-accelerators">
                         <div className="relative">
                           <div className="absolute left-[-16px] top-[20px] w-4 h-0.5 bg-neutral-200" />
-                          <DropdownMenuItem className="group text-md p-4 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
+                          <DropdownMenuItem className="group text-md p-4 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
                             <div className="flex items-start gap-3 w-full">
-                              <Zap className="w-4 h-4 text-[#047857] mt-0.5" />
+                              <Zap className="w-4 h-4 text-[#1569a9] mt-0.5" />
                               <div className="flex flex-col flex-1">
                                 <span className="text-neutral-900 font-medium text-sm mb-0.5">
                                   Agentic AI Business Pilot Accelerators
@@ -200,22 +200,22 @@ const Navbar = () => {
                   onMouseLeave={solutionsMenu.closeMenu}
                   className="w-[400px] p-6 shadow-xl border-neutral-200"
                 >
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#047857] mb-3">
-                    <Sparkles className="w-4 h-4 text-[#047857]" />
+                  <div className="flex items-center gap-2 text-sm font-medium text-[#1569a9] mb-3">
+                    <Sparkles className="w-4 h-4 text-[#1569a9]" />
                     AI Enablement for your Employees
                   </div>
                   <div className="space-y-2">
                     <Link href="/solutions/ai-talent-transformation-strategy">
-                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
-                        <Users className="mr-3 w-4 h-4 text-[#047857]" />
+                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
+                        <Users className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           AI Talent Transformation Strategy
                         </span>
                       </DropdownMenuItem>
                     </Link>
                     <Link href="/solutions/business-ai-programs">
-                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
-                        <Briefcase className="mr-3 w-4 h-4 text-[#047857]" />
+                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
+                        <Briefcase className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           Business AI Programs
                         </span>
@@ -223,8 +223,8 @@ const Navbar = () => {
                     </Link>
 
                     <Link href="/solutions/ai-technical-programs">
-                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
-                        <BookOpen className="mr-3 w-4 h-4 text-[#047857]" />
+                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
+                        <BookOpen className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           AI Technical Programs
                         </span>
@@ -261,14 +261,14 @@ const Navbar = () => {
                       className="p-3 rounded-lg cursor-pointer font-medium text-neutral-900"
                     >
                       <Link href={`/courses/${program.slug}`}>
-                        <BookOpen className="mr-1 w-4 h-4 text-[#047857]" />
+                        <BookOpen className="mr-1 w-4 h-4 text-[#1569a9]" />
                         {program.title}
                       </Link>
                     </DropdownMenuItem>
                   ))}
                   <DropdownMenuItem
                     asChild
-                    className="mt-1 justify-center p-3 rounded-lg cursor-pointer font-semibold text-[#047857] border-t border-neutral-200"
+                    className="mt-1 justify-center p-3 rounded-lg cursor-pointer font-semibold text-[#1569a9] border-t border-neutral-200"
                   >
                     <Link href="/courses">View all courses &rarr;</Link>
                   </DropdownMenuItem>
@@ -306,16 +306,16 @@ const Navbar = () => {
                 >
                   <div className="space-y-2">
                     <Link href="/thought-leadership/blogs">
-                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
-                        <BookOpen className="mr-3 w-4 h-4 text-[#047857]" />
+                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
+                        <BookOpen className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           Blogs
                         </span>
                       </DropdownMenuItem>
                     </Link>
                     <Link href="/thought-leadership/product-innovation">
-                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#047857]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#047857]/20">
-                        <Lightbulb className="mr-3 w-4 h-4 text-[#047857]" />
+                      <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
+                        <Lightbulb className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           Product Innovations
                         </span>
