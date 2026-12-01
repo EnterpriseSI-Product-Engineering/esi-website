@@ -9,7 +9,6 @@ import {
   ArrowRight,
   CheckCircle2,
   ShieldCheck,
-  Layers,
 } from "lucide-react";
 import { TiltUp } from "@/components/common/ScrollEffects";
 
@@ -91,10 +90,6 @@ export default function ExplorePlatform() {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 text-[#1569a9] text-xs font-semibold tracking-wider uppercase mb-4">
-            <Layers className="w-3.5 h-3.5" />
-            The Acceleration Platform
-          </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
             Explore the EnterpriseSI Platform
           </h2>

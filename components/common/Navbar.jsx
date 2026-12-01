@@ -53,7 +53,7 @@ const Navbar = () => {
   const isHomePage = pathname === "/";
 
   // Active page: filled pill. Hover and open menu: a lighter version of it.
-  const onDark = isHomePage && !scrolled;
+  const onDark = false;
   const navClass = (active) =>
     `flex h-9 items-center gap-1 rounded-full px-3.5 outline-none cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-current [&_svg]:transition-transform data-[state=open]:[&_svg]:rotate-180 ${
       active
@@ -75,7 +75,7 @@ const Navbar = () => {
 
   return (
     <div
-      className={`fixed top-0 left-0 right-0 z-50 ${isHomePage && !scrolled ? "bg-white/20 " : "bg-[#f9f7ef]/95 lg:backdrop-blur-md border border-neutral-300/80 shadow-xs"} mx-4 px-0 sm:px-2 lg:px-6 lg:mx-auto lg:w-[calc(100%-2rem)] lg:max-w-7xl mt-2 sm:mt-4 md:mt-5 rounded-full`}
+      className="fixed top-0 left-0 right-0 z-50 bg-[#f9f7ef]/95 lg:backdrop-blur-md border border-neutral-300/80 shadow-xs mx-4 px-0 sm:px-2 lg:px-6 lg:mx-auto lg:w-[calc(100%-2rem)] lg:max-w-7xl mt-2 sm:mt-4 md:mt-5 rounded-full"
     >
       <div className="flex items-center justify-between gap-6 py-2.5 lg:py-3 px-4 lg:px-0">
         {/* logo */}
@@ -350,7 +350,7 @@ const Navbar = () => {
           <Link href="/demo">
             <LiquidButton
               size={"default"}
-              className={isHomePage && !scrolled ? "text-white" : "text-neutral-900"}
+              className="text-neutral-900"
             >
               Book a demo
             </LiquidButton>

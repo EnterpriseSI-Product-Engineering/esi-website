@@ -29,14 +29,6 @@ export default function About3DSection({ className = "" }) {
 
           {/* RIGHT COLUMN: REDESIGNED ABOUT US CONTENT */}
           <div className="lg:col-span-7 w-full">
-            {/* Eyebrow */}
-            <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#1569a9]/15 bg-blue-50/80 px-3 sm:px-3.5 py-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#1569a9]" />
-              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-[#1569a9] uppercase">
-                About Us
-              </span>
-            </div>
-
             {/* Headline */}
             <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.12] font-bold tracking-[-0.02em] text-[#0A221C]">
               Turn AI Ambition into{" "}

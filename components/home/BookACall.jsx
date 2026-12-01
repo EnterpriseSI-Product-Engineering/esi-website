@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Calendar,
   CheckCircle2,
   Clock,
   Mail,
@@ -57,11 +56,6 @@ export default function BookACall() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Value Prop & Contact Info */}
           <Reveal x={-80} className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 text-[#1569a9] text-xs font-semibold tracking-wider uppercase">
-              <Calendar className="w-3.5 h-3.5" />
-              Schedule a Consultation
-            </div>
-
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
               Book a Strategy Call with Our{" "}
               <span className="bg-gradient-to-r from-[#1569a9] to-[#0d5a8f] bg-clip-text text-transparent">
