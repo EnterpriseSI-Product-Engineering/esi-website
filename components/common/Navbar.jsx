@@ -3,17 +3,8 @@
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import {
   Menu,
-  Rocket,
-  Gamepad2,
-  Zap,
   ChevronDown,
-  Sparkles,
-  Users,
-  Briefcase,
-  Code,
   X,
-  BookOpen,
-  Lightbulb,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -122,18 +113,13 @@ const Navbar = () => {
                   <div className="space-y-3">
                     <Link href="/product">
                       <DropdownMenuItem className="group text-md p-5 rounded-xl hover:bg-gradient-to-r hover:from-[#1569a9]/5 hover:to-[#1569a9]/10 transition-all duration-300 cursor-pointer border border-neutral-100 hover:border-[#1569a9]/30 hover:shadow-md">
-                        <div className="flex items-start gap-4 w-full">
-                          <div className="p-2 rounded-lg bg-[#1569a9]/10 group-hover:bg-[#1569a9]/20 transition-colors">
-                            <Rocket className="w-5 h-5 text-[#1569a9]" />
-                          </div>
-                          <div className="flex flex-col flex-1">
-                            <span className="text-[#1569a9] font-semibold text-base mb-1">
-                              Agentic AI Acceleration Platform
-                            </span>
-                            <span className="text-xs text-neutral-500 leading-relaxed">
-                              Comprehensive AI Development Platform
-                            </span>
-                          </div>
+                        <div className="flex flex-col flex-1">
+                          <span className="text-[#1569a9] font-semibold text-base mb-1">
+                            Agentic AI Acceleration Platform
+                          </span>
+                          <span className="text-xs text-neutral-500 leading-relaxed">
+                            Comprehensive AI Development Platform
+                          </span>
                         </div>
                       </DropdownMenuItem>
                     </Link>
@@ -143,16 +129,13 @@ const Navbar = () => {
                         <div className="relative">
                           <div className="absolute left-[-16px] top-[20px] w-4 h-0.5 bg-neutral-200" />
                           <DropdownMenuItem className="group text-md p-4 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                            <div className="flex items-start gap-3 w-full">
-                              <Gamepad2 className="w-4 h-4 text-[#1569a9] mt-0.5" />
-                              <div className="flex flex-col flex-1">
-                                <span className="text-neutral-900 font-medium text-sm mb-0.5">
-                                  Agentic AI Builder Playground
-                                </span>
-                                <span className="text-xs text-neutral-500">
-                                  Interactive Development Environment
-                                </span>
-                              </div>
+                            <div className="flex flex-col flex-1">
+                              <span className="text-neutral-900 font-medium text-sm mb-0.5">
+                                Agentic AI Builder Playground
+                              </span>
+                              <span className="text-xs text-neutral-500">
+                                Interactive Development Environment
+                              </span>
                             </div>
                           </DropdownMenuItem>
                         </div>
@@ -161,16 +144,13 @@ const Navbar = () => {
                         <div className="relative">
                           <div className="absolute left-[-16px] top-[20px] w-4 h-0.5 bg-neutral-200" />
                           <DropdownMenuItem className="group text-md p-4 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                            <div className="flex items-start gap-3 w-full">
-                              <Zap className="w-4 h-4 text-[#1569a9] mt-0.5" />
-                              <div className="flex flex-col flex-1">
-                                <span className="text-neutral-900 font-medium text-sm mb-0.5">
-                                  Agentic AI Business Pilot Accelerators
-                                </span>
-                                <span className="text-xs text-neutral-500">
-                                  Ready-to-Deploy Business Solutions
-                                </span>
-                              </div>
+                            <div className="flex flex-col flex-1">
+                              <span className="text-neutral-900 font-medium text-sm mb-0.5">
+                                Agentic AI Business Pilot Accelerators
+                              </span>
+                              <span className="text-xs text-neutral-500">
+                                Ready-to-Deploy Business Solutions
+                              </span>
                             </div>
                           </DropdownMenuItem>
                         </div>
@@ -200,14 +180,12 @@ const Navbar = () => {
                   onMouseLeave={solutionsMenu.closeMenu}
                   className="w-[400px] p-6 shadow-xl border-neutral-200"
                 >
-                  <div className="flex items-center gap-2 text-sm font-medium text-[#1569a9] mb-3">
-                    <Sparkles className="w-4 h-4 text-[#1569a9]" />
+                  <div className="text-sm font-medium text-[#1569a9] mb-3">
                     AI Enablement for your Employees
                   </div>
                   <div className="space-y-2">
                     <Link href="/solutions/ai-talent-transformation-strategy">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                        <Users className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           AI Talent Transformation Strategy
                         </span>
@@ -215,7 +193,6 @@ const Navbar = () => {
                     </Link>
                     <Link href="/solutions/business-ai-programs">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                        <Briefcase className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           Business AI Programs
                         </span>
@@ -224,7 +201,6 @@ const Navbar = () => {
 
                     <Link href="/solutions/ai-technical-programs">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                        <BookOpen className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           AI Technical Programs
                         </span>
@@ -261,7 +237,6 @@ const Navbar = () => {
                       className="p-3 rounded-lg cursor-pointer font-medium text-neutral-900"
                     >
                       <Link href={`/courses/${program.slug}`}>
-                        <BookOpen className="mr-1 w-4 h-4 text-[#1569a9]" />
                         {program.title}
                       </Link>
                     </DropdownMenuItem>
@@ -275,7 +250,7 @@ const Navbar = () => {
                 </DropdownMenuContent>
               </DropdownMenu>
             </li>
-            <li>
+            {/* <li>
               <Link
                 href="/masterclass"
                 aria-current={pathname === "/masterclass" ? "page" : undefined}
@@ -283,7 +258,7 @@ const Navbar = () => {
               >
                 Masterclass
               </Link>
-            </li>
+            </li> */}
             <li
               onMouseEnter={thoughtLeadershipMenu.openMenu}
               onMouseLeave={thoughtLeadershipMenu.closeMenu}
@@ -307,7 +282,6 @@ const Navbar = () => {
                   <div className="space-y-2">
                     <Link href="/thought-leadership/blogs">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                        <BookOpen className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           Blogs
                         </span>
@@ -315,7 +289,6 @@ const Navbar = () => {
                     </Link>
                     <Link href="/thought-leadership/product-innovation">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
-                        <Lightbulb className="mr-3 w-4 h-4 text-[#1569a9]" />
                         <span className="text-neutral-900 font-medium">
                           Product Innovations
                         </span>
@@ -461,13 +434,13 @@ const Navbar = () => {
                 </Link>
               ))}
             </div>
-            <Link
+            {/* <Link
               href="/masterclass"
               onClick={() => setIsMobileMenuOpen(false)}
               className="block py-3 text-xl font-medium border-b border-neutral-100"
             >
               Masterclass
-            </Link>
+            </Link> */}
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
                 Resources

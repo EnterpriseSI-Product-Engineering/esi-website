@@ -1,4 +1,5 @@
-import Masterclass from "@/views/Masterclass";
+import { notFound } from "next/navigation";
+// import Masterclass from "@/views/Masterclass";
 
 export const metadata = {
   title: "Masterclass | EnterpriseSI",
@@ -7,5 +8,7 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <Masterclass />;
+  // Hidden for now — uncomment Masterclass import and return below when ready to launch
+  notFound();
+  // return <Masterclass />;
 }
