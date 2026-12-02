@@ -3,6 +3,7 @@
 import Hero from "@/components/home/Hero";
 import { About3DSection } from "@/components/about";
 import ExplorePlatform from "@/components/home/ExplorePlatform";
+import PricingSection from "@/components/pricing/PricingSection";
 import TestimonialsSlider from "@/components/home/TestimonialsSlider";
 import BookACall from "@/components/home/BookACall";
 
@@ -18,10 +19,13 @@ export default function Home() {
       {/* 3. Explore Platform */}
       <ExplorePlatform />
 
-      {/* 4. Testimonials Auto Slider */}
+      {/* 4. Pricing Plans */}
+      <PricingSection isHomePage />
+
+      {/* 5. Testimonials Auto Slider */}
       <TestimonialsSlider />
 
-      {/* 5. Book a Call Section */}
+      {/* 6. Book a Call Section */}
       <BookACall />
     </div>
   );

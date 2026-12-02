@@ -2,6 +2,7 @@
 
 const useFluidCursor = () => {
   const canvas = document.getElementById("fluid");
+  if (!canvas) return;
   resizeCanvas();
   let config = {
     SIM_RESOLUTION: 128,
@@ -34,7 +35,9 @@ const useFluidCursor = () => {
   }
   const pointers = [];
   pointers.push(new pointerPrototype());
-  const { gl, ext } = getWebGLContext(canvas);
+  const webglCtx = getWebGLContext(canvas);
+  if (!webglCtx) return;
+  const { gl, ext } = webglCtx;
   if (!ext.supportLinearFiltering) {
     config.DYE_RESOLUTION = 256;
     config.SHADING = false;
@@ -53,6 +56,7 @@ const useFluidCursor = () => {
       gl =
         canvas.getContext("webgl", params) ||
         canvas.getContext("experimental-webgl", params);
+    if (!gl) return null;
     let halfFloat;
     let supportLinearFiltering;
     if (isWebGL2) {
@@ -61,6 +65,7 @@ const useFluidCursor = () => {
     } else {
       halfFloat = gl.getExtension("OES_texture_half_float");
       supportLinearFiltering = gl.getExtension("OES_texture_half_float_linear");
+      if (!halfFloat) return null;
     }
     gl.clearColor(0.0, 0.0, 0.0, 1.0);
     const halfFloatTexType = isWebGL2

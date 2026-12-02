@@ -327,6 +327,15 @@ const Navbar = () => {
             </li>
             <li>
               <Link
+                href="/pricing"
+                aria-current={pathname === "/pricing" ? "page" : undefined}
+                className={navClass(pathname === "/pricing")}
+              >
+                Pricing
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/about-us"
                 aria-current={pathname === "/about-us" ? "page" : undefined}
                 className={navClass(pathname === "/about-us")}
@@ -478,6 +487,13 @@ const Navbar = () => {
                 Product Innovations
               </Link>
             </div>
+            <Link
+              href="/pricing"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block py-3 text-xl font-medium border-b border-neutral-100"
+            >
+              Pricing
+            </Link>
             <Link
               href="/about-us"
               onClick={() => setIsMobileMenuOpen(false)}
