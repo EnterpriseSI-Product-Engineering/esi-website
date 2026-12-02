@@ -115,10 +115,10 @@ const Navbar = () => {
                       <DropdownMenuItem className="group text-md p-5 rounded-xl hover:bg-gradient-to-r hover:from-[#1569a9]/5 hover:to-[#1569a9]/10 transition-all duration-300 cursor-pointer border border-neutral-100 hover:border-[#1569a9]/30 hover:shadow-md">
                         <div className="flex flex-col flex-1">
                           <span className="text-[#1569a9] font-semibold text-base mb-1">
-                            Agentic AI Acceleration Platform
+                            Agentic Business Acceleration Platform
                           </span>
                           <span className="text-xs text-neutral-500 leading-relaxed">
-                            Comprehensive AI Development Platform
+                            AI Native Workforce | Vertical AI Deployments
                           </span>
                         </div>
                       </DropdownMenuItem>
@@ -172,7 +172,7 @@ const Navbar = () => {
                 <DropdownMenuTrigger
                   className={navClass(pathname.startsWith("/solutions"))}
                 >
-                  Solutions
+                  AI Native Talent
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -271,7 +271,7 @@ const Navbar = () => {
                 <DropdownMenuTrigger
                   className={navClass(pathname.startsWith("/thought-leadership"))}
                 >
-                  Resources
+                  Thought Leadership
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -372,7 +372,7 @@ const Navbar = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block pl-4 py-3 text-base"
               >
-                Agentic AI Acceleration Platform
+                Agentic Business Acceleration Platform
               </Link>
               <Link
                 href="/product/agentic-ai-builder-playground"
@@ -391,7 +391,7 @@ const Navbar = () => {
             </div>
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
-                Solutions
+                AI Native Talent
               </div>
               <Link
                 href="/solutions/ai-talent-transformation-strategy"
@@ -443,7 +443,7 @@ const Navbar = () => {
             </Link> */}
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
-                Resources
+                Thought Leadership
               </div>
               <Link
                 href="/thought-leadership/blogs"
