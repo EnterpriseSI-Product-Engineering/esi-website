@@ -2,15 +2,25 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Globe, Lock, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, Lock, Sparkles, X } from "lucide-react";
 
 const PLANS = [
   {
     id: "foundation",
     name: "Foundation Plan",
-    badge: "Available Now",
+    badge: null,
     tagline:
-      "Core AI & agentic engineering labs powered by API-driven cloud infrastructure.",
+      "Learn to apply latest & in demand AI technologies & modules to work",
+    whoShouldUse: [
+      {
+        title: "1. Students",
+        subtitle: "Undergraduate / Masters level",
+      },
+      {
+        title: "2. Working professionals",
+        subtitle: "Who completed basic AI courses",
+      },
+    ],
     enabled: true,
     toggleEnabled: true,
     popular: true,
@@ -37,7 +47,7 @@ const PLANS = [
     name: "Advanced Plan",
     badge: "Coming Soon",
     tagline:
-      "Adds agent & MCP server cloud deployment labs for production-ready builders.",
+      "How to apply latest & in demand AI technologies & modules to work, business use cases of AI & how to build domain AI agents",
     enabled: false,
     toggleEnabled: false,
     popular: false,
@@ -46,6 +56,9 @@ const PLANS = [
       "3m": { inr: 10000, usd: 119 },
     },
     included: [
+      "Everything you get in Foundation Plan",
+      "Business use cases of AI",
+      "How to build domain AI agents",
       "Up to 10 labs (incl. 1 Industry / business function domain agent lab & 2 agent & MCP server cloud deployment labs)",
       "2 assessments",
       "Up to 10 short videos",
@@ -72,6 +85,9 @@ const PLANS = [
       "3m": { inr: 15000, usd: 179 },
     },
     included: [
+      "Everything you get in Advanced Plan",
+      "Additional technical & use cases for practice",
+      "More capable AI models",
       "Up to 12 labs (incl. 2 Industry / business function domain agent labs & 2 agent & MCP server cloud deployment labs)",
       "3 assessments",
       "Up to 12 short videos",
@@ -87,17 +103,18 @@ const PLANS = [
     name: "Custom",
     badge: "Enterprise",
     tagline:
-      "Custom pricing based on specific requirements that go beyond standard plan features.",
+      "For organizations deploying AI at scale with dedicated infrastructure, security, and custom SLAs.",
     enabled: true,
     toggleEnabled: false,
     isCustom: true,
     popular: false,
     included: [
-      "Dedicated private GPU VMs (A100 / V100)",
-      "Full access to 1T+ parameter frontier reasoning models",
-      "Custom industry & business function domain agent labs",
-      "Custom cloud & MCP server deployment labs",
-      "Custom assessments, team analytics & enterprise SLA",
+      "Unlimited seats & centralized workspace administration",
+      "Custom billing, volume discounts & procurement invoicing",
+      "Private cloud / VPC deployment & zero data retention",
+      "Role-based access control (RBAC) & audit logging",
+      "Tailored AI labs, curricula & model configurations",
+      "Dedicated account manager, onboarding & priority SLA",
     ],
     excluded: [],
     ctaLabel: "Contact Sales",
@@ -131,6 +148,7 @@ function formatPrice(amount, currency) {
 
 export default function PricingSection({ isHomePage = false }) {
   const [currency, setCurrency] = useState("INR");
+  const [profile, setProfile] = useState("technical");
   const [foundationDuration, setFoundationDuration] = useState("6m");
 
   useEffect(() => {
@@ -150,37 +168,34 @@ export default function PricingSection({ isHomePage = false }) {
             <span className="text-[#1569a9]">Plans</span> for Every Builder
           </h2>
           <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Start with hands-on AI &amp; agentic labs on our Foundation Plan, or
-            partner with us for custom enterprise deployments.
+            {profile === "technical"
+              ? "Start with hands-on AI & agentic engineering labs on our Foundation Plan, or partner with us for custom enterprise deployments."
+              : "Empower business analysts, product leaders, and functional teams to apply AI workflows and domain agents at work."}
           </p>
 
-          {/* Currency Switcher (auto-detected by region, manually overridable) */}
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-neutral-300/80 bg-white/80 p-1 shadow-xs">
-            <span className="flex items-center gap-1.5 pl-3 pr-1 text-xs font-medium text-neutral-500">
-              <Globe className="w-3.5 h-3.5 text-[#1569a9]" />
-              Currency:
-            </span>
+          {/* Profile Switcher (Technical Profiles / Business Profiles) */}
+          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-neutral-300/80 bg-white/80 p-1 shadow-xs">
             <button
               type="button"
-              onClick={() => setCurrency("INR")}
-              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                currency === "INR"
-                  ? "bg-[#1569a9] text-white"
+              onClick={() => setProfile("technical")}
+              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                profile === "technical"
+                  ? "bg-[#1569a9] text-white shadow-xs"
                   : "text-neutral-700 hover:bg-neutral-100"
               }`}
             >
-              INR (₹)
+              Technical Profiles
             </button>
             <button
               type="button"
-              onClick={() => setCurrency("USD")}
-              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                currency === "USD"
-                  ? "bg-[#1569a9] text-white"
+              onClick={() => setProfile("business")}
+              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                profile === "business"
+                  ? "bg-[#1569a9] text-white shadow-xs"
                   : "text-neutral-700 hover:bg-neutral-100"
               }`}
             >
-              USD ($)
+              Business Profiles
             </button>
           </div>
         </div>
@@ -214,32 +229,54 @@ export default function PricingSection({ isHomePage = false }) {
                   <h3 className="text-xl font-bold text-neutral-900">
                     {plan.name}
                   </h3>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
-                      plan.popular
-                        ? "bg-[#1569a9]/10 text-[#1569a9]"
-                        : plan.isCustom
-                          ? "bg-blue-50 text-[#1569a9]"
-                          : "bg-neutral-100 text-neutral-500"
-                    }`}
-                  >
-                    {plan.badge}
-                  </span>
+                  {plan.badge && (
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
+                        plan.popular
+                          ? "bg-[#1569a9]/10 text-[#1569a9]"
+                          : plan.isCustom
+                            ? "bg-blue-50 text-[#1569a9]"
+                            : "bg-neutral-100 text-neutral-500"
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  )}
                 </div>
 
                 <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed min-h-[3.75rem]">
                   {plan.tagline}
                 </p>
 
+                {plan.whoShouldUse && (
+                  <div className="mt-3 rounded-xl border border-[#1569a9]/15 bg-[#f4f8fc] p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1569a9] mb-2">
+                      Who should use
+                    </p>
+                    <ol className="space-y-1.5 text-xs text-neutral-700">
+                      {plan.whoShouldUse.map((item) => (
+                        <li key={item.title}>
+                          <span className="font-semibold text-neutral-900">
+                            {item.title}
+                          </span>
+                          <span className="block text-neutral-600 pl-3.5">
+                            {item.subtitle}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+
                 {/* Price Block */}
                 <div className="mt-5 pt-5 border-t border-neutral-200/80">
                   {plan.isCustom ? (
                     <div className="min-h-[4.5rem] flex flex-col justify-center">
                       <div className="text-3xl font-extrabold tracking-tight text-neutral-900">
-                        Custom Pricing
+                        Let&apos;s talk
                       </div>
                       <p className="mt-1 text-xs text-neutral-500">
-                        Tailored to seats, GPUs &amp; enterprise SLA
+                        Volume licensing, annual billing &amp; dedicated support
                       </p>
                     </div>
                   ) : (
@@ -338,7 +375,7 @@ export default function PricingSection({ isHomePage = false }) {
                       </Link>
                     ) : plan.enabled ? (
                       <Link
-                        href={`/demo?plan=${plan.id}&duration=${foundationDuration}&currency=${currency}`}
+                        href={`/demo?plan=${plan.id}&duration=${foundationDuration}&currency=${currency}&profile=${profile}`}
                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1569a9] py-3 text-sm font-semibold text-white shadow-md shadow-[#1569a9]/25 transition-colors hover:bg-[#0d5a8f]"
                       >
                         <span>{plan.ctaLabel}</span>
