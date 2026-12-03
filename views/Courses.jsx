@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { programs } from "@/data/programs";
 
 const whyChooseUsPillars = [
@@ -21,54 +21,75 @@ const whyChooseUsPillars = [
   },
 ];
 
-const CourseCard = ({ slug, title, summary, topics, audience }) => {
-  return (
-    <Link
-      href={`/courses/${slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-[#f9f7ef] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1569a9]/50 hover:shadow-xl hover:shadow-[#1569a9]/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-    >
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] p-6 sm:p-7 text-slate-900">
-        <h3 className="relative text-2xl font-bold leading-snug sm:min-h-[4.125rem]">
-          {title}
-        </h3>
-      </div>
+const CourseCard = ({ slug, title, index, comingSoon }) => {
+  const cardClass = `group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-2xl border border-neutral-300/80 bg-[#fffdf7] p-6 text-center shadow-xs transition-all duration-300 ${
+    comingSoon
+      ? "cursor-not-allowed opacity-80"
+      : "hover:-translate-y-1 hover:border-[#1569a9]/60 hover:shadow-xl hover:shadow-[#1569a9]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f9f7ef] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+  }`;
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="leading-relaxed text-neutral-700">{summary}</p>
-
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-          Core Focus Areas
-        </p>
-        <ul className="mt-3 mb-6 space-y-2.5">
-          {topics.slice(0, 3).map((topic) => (
-            <li
-              key={topic}
-              className="flex items-start gap-2.5 text-sm leading-relaxed text-neutral-700"
-            >
-              <Check
-                className="mt-0.5 h-4 w-4 shrink-0 text-[#1569a9]"
-                aria-hidden="true"
-              />
-              <span>{topic}</span>
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-auto flex items-start gap-2.5 border-t border-neutral-200 pt-4 text-sm text-neutral-600">
-          <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#1569a9]" aria-hidden="true" />
-          <span>
-            <strong>For:</strong> {audience.slice(0, 2).join(" · ")}
-          </span>
-        </p>
-
-        <span className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-[#1569a9]/10 py-3 text-sm font-semibold text-[#1569a9] transition-colors group-hover:bg-[#1569a9] group-hover:text-white">
-          Explore Program Details
-          <ArrowRight
-            className="h-4 w-4 transition-transform group-hover:translate-x-1"
+  const content = (
+    <>
+      {!comingSoon && (
+        <>
+          {/* Subtle architectural dot-grid reveal on hover */}
+          <span
             aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1569a9_1px,transparent_1px)] [background-size:14px_14px] opacity-0 transition-opacity duration-300 group-hover:opacity-[0.08]"
           />
+
+          {/* Soft radial glow */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 -right-10 h-36 w-36 rounded-full bg-[#1569a9]/10 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          />
+        </>
+      )}
+
+      {/* Subtle decorative index */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-4 left-4 font-mono text-2xl font-extrabold tracking-tighter text-neutral-900/[0.06] ${
+          comingSoon ? "" : "transition-colors duration-300 group-hover:text-[#1569a9]/20"
+        }`}
+      >
+        0{index + 1}
+      </span>
+
+      <h3
+        className={`relative z-10 text-base sm:text-lg font-bold text-neutral-900 leading-snug ${
+          comingSoon ? "" : "transition-colors duration-200 group-hover:text-[#1569a9]"
+        }`}
+      >
+        {title}
+      </h3>
+
+      {comingSoon ? (
+        <span className="mt-2 text-xs font-semibold uppercase tracking-wider text-neutral-500">
+          Coming Soon
         </span>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-4 right-4 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-[#f9f7ef] text-neutral-500 transition-all duration-300 group-hover:border-[#1569a9] group-hover:bg-[#1569a9] group-hover:text-white group-hover:scale-105"
+        >
+          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
+      )}
+    </>
+  );
+
+  if (comingSoon) {
+    return (
+      <div aria-disabled="true" className={cardClass}>
+        {content}
       </div>
+    );
+  }
+
+  return (
+    <Link href={`/courses/${slug}`} className={cardClass}>
+      {content}
     </Link>
   );
 };
@@ -92,9 +113,15 @@ const Courses = () => {
 
         {/* COURSES / PROGRAMS */}
         <section id="programs" className="scroll-mt-28 bg-[#f9f7ef]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {programs.map((program) => (
-              <CourseCard key={program.slug} {...program} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+            {programs.map((program, index) => (
+              <CourseCard
+                key={program.slug}
+                slug={program.slug}
+                title={program.title}
+                index={index}
+                comingSoon={program.comingSoon}
+              />
             ))}
           </div>
         </section>

@@ -230,17 +230,30 @@ const Navbar = () => {
                   onMouseLeave={coursesMenu.closeMenu}
                   className="w-[360px] p-3 shadow-xl border-neutral-200"
                 >
-                  {programs.map((program) => (
-                    <DropdownMenuItem
-                      key={program.slug}
-                      asChild
-                      className="p-3 rounded-lg cursor-pointer font-medium text-neutral-900"
-                    >
-                      <Link href={`/courses/${program.slug}`}>
-                        {program.title}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
+                  {programs.map((program) =>
+                    program.comingSoon ? (
+                      <DropdownMenuItem
+                        key={program.slug}
+                        disabled
+                        className="p-3 rounded-lg font-medium text-neutral-400 cursor-not-allowed flex items-center justify-between gap-2"
+                      >
+                        <span>{program.title}</span>
+                        <span className="text-[11px] uppercase tracking-wider">
+                          Coming Soon
+                        </span>
+                      </DropdownMenuItem>
+                    ) : (
+                      <DropdownMenuItem
+                        key={program.slug}
+                        asChild
+                        className="p-3 rounded-lg cursor-pointer font-medium text-neutral-900"
+                      >
+                        <Link href={`/courses/${program.slug}`}>
+                          {program.title}
+                        </Link>
+                      </DropdownMenuItem>
+                    )
+                  )}
                   <DropdownMenuItem
                     asChild
                     className="mt-1 justify-center p-3 rounded-lg cursor-pointer font-semibold text-[#1569a9] border-t border-neutral-200"
@@ -420,19 +433,33 @@ const Navbar = () => {
               <div className="py-2 text-lg font-semibold text-esi-primary">
                 Courses
               </div>
-              {[
-                ...programs.map((p) => [`/courses/${p.slug}`, p.title]),
-                ["/courses", "View all courses"],
-              ].map(([href, label]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block pl-4 py-3 text-base"
-                >
-                  {label}
-                </Link>
-              ))}
+              {programs.map((p) =>
+                p.comingSoon ? (
+                  <div
+                    key={p.slug}
+                    aria-disabled="true"
+                    className="block pl-4 py-3 text-base text-neutral-400 cursor-not-allowed"
+                  >
+                    {p.title} (Coming Soon)
+                  </div>
+                ) : (
+                  <Link
+                    key={p.slug}
+                    href={`/courses/${p.slug}`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 py-3 text-base"
+                  >
+                    {p.title}
+                  </Link>
+                )
+              )}
+              <Link
+                href="/courses"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block pl-4 py-3 text-base"
+              >
+                View all courses
+              </Link>
             </div>
             {/* <Link
               href="/masterclass"

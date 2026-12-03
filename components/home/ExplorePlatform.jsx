@@ -2,79 +2,67 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
-  Gamepad2,
-  Zap,
+  Terminal,
+  Briefcase,
   Users,
   ArrowRight,
-  CheckCircle2,
+  Check,
   ShieldCheck,
 } from "lucide-react";
-import { TiltUp } from "@/components/common/ScrollEffects";
 
-const PLATFORM_TABS = [
+const PILLARS = [
   {
     id: "playground",
+    step: "01",
     title: "AI Builder Playground",
-    badge: "For Engineers & Architects",
-    icon: Gamepad2,
-    heading: "Agentic AI Builder Playground",
+    shortDesc: "Cloud GPU sandboxes for engineers to prototype and test agents.",
+    icon: Terminal,
+    heading: "Cloud sandboxes built for agent engineering",
     summary:
-      "Interactive cloud development environment for AI developers, forward deployed engineers, and product teams to prototype, test, and benchmark agentic workflows.",
+      "Give developers pre-configured GPU environments with LangGraph, LangFlow, Jupyter, and major model APIs already wired up, so they spend time building workflows instead of fighting local setup.",
     points: [
-      "Zero-setup sandboxes equipped with A100/V100 GPUs and fine-tuning infra",
-      "Native integrations with LangGraph, LangFlow, Jupyter, Claude, OpenAI & Bedrock",
-      "StacBot AI companion for 1-on-1, interactive, live coding guidance",
-      "CASH model (Continuous, Accelerated, Scalable & Holistic) talent scoring",
-    ],
-    features: [
-      { name: "Cloud Sandboxes", desc: "Instant containerized dev environments" },
-      { name: "Model Benchmarking", desc: "Multi-LLM evaluation & prompt tuning" },
-      { name: "Digital Twins", desc: "Simulated enterprise datasets & environments" },
+      "Instant A100/V100 sandboxes with zero local DevOps setup",
+      "Pre-wired LangGraph, LangFlow, Claude, OpenAI, and Bedrock",
+      "StacBot companion for 1-on-1 live debugging and code guidance",
+      "Practical skill scoring across real implementation tasks",
     ],
     href: "/product/agentic-ai-builder-playground",
     buttonText: "Explore Builder Playground",
   },
   {
     id: "accelerators",
+    step: "02",
     title: "Business Pilot Accelerators",
-    badge: "For Enterprise Business Units",
-    icon: Zap,
-    heading: "Agentic AI Business Pilot Accelerators",
+    shortDesc: "Pre-built domain copilots that cut pilot timelines in half.",
+    icon: Briefcase,
+    heading: "Working domain copilots for finance, audit, and risk",
     summary:
-      "Production-grade, pre-built domain copilots that cut pilot lead times and costs by 50%+ with enterprise governance and human-in-the-loop oversight.",
+      "Start from tested enterprise workflows instead of blank notebooks. Each accelerator includes human-in-the-loop approval steps and audit trails so pilots can move safely into production.",
     points: [
-      "Finance & Accounting: Automated 3-way matching, reconciliation & invoice generation",
-      "Internal Auditing: Risk-based audit planning, automated evidence gathering & DB queries",
-      "Risk & Compliance: Real-time vendor risk assessment, VAT agent & policy enforcement",
-      "Reduces pilot failure rate and accelerates pilot-to-production journeys",
-    ],
-    features: [
-      { name: "Finance Copilots", desc: "Automate invoice, reconciliations & timesheets" },
-      { name: "Audit Copilots", desc: "Evidence collection & findings management" },
-      { name: "Risk & VAT Agents", desc: "Vendor due diligence & continuous compliance" },
+      "Finance: 3-way invoice matching, reconciliation, and reporting",
+      "Internal audit: evidence gathering and database query checks",
+      "Risk & compliance: vendor due diligence and policy checks",
+      "Built-in approval gates and traceable execution logs",
     ],
     href: "/product/agentic-ai-business-pilot-accelerators",
     buttonText: "Explore Pilot Accelerators",
   },
   {
     id: "enablement",
+    step: "03",
     title: "Workforce & Talent Strategy",
-    badge: "For Leadership & Teams",
+    shortDesc: "Role-based training and advisory for engineering and ops teams.",
     icon: Users,
-    heading: "AI Talent Transformation & Advisory",
+    heading: "Practical upskilling for builders and business teams",
     summary:
-      "Scalable skilling programs and advisory services that empower enterprise teams to master agentic AI without trainer bottlenecks.",
+      "Move teams past slide decks with role-specific learning paths, hands-on labs, and Forward Deployed Architect coaching tailored to your stack and governance rules.",
     points: [
-      "Role-specific pathways for Business Leaders, Engineers, and Domain Experts",
-      "AI Forward Deployed Architect coaching and advisory series",
-      "Autonomous skilling at scale with interactive practical lab assessments",
-      "Adoption frameworks designed for enterprise governance, risk, and safety",
-    ],
-    features: [
-      { name: "AI Skilling at Scale", desc: "Practical hands-on lab learning" },
-      { name: "AI Architect Advisory", desc: "Forward Deployed coaching & design" },
-      { name: "Business AI Programs", desc: "Strategy for C-suite & line-of-business" },
+      "Separate tracks for engineers, architects, and business operators",
+      "Hands-on lab assessments instead of passive video quizzes",
+      "Forward Deployed Architect coaching on live internal use cases",
+      "Rollout frameworks aligned with enterprise risk and compliance",
     ],
     href: "/solutions/ai-talent-transformation-strategy",
     buttonText: "Explore Talent Solutions",
@@ -82,123 +70,177 @@ const PLATFORM_TABS = [
 ];
 
 export default function ExplorePlatform() {
-  const [activeTab, setActiveTab] = useState("playground");
-  const current = PLATFORM_TABS.find((t) => t.id === activeTab) || PLATFORM_TABS[0];
+  const [activeId, setActiveId] = useState("playground");
+  const shouldReduceMotion = useReducedMotion();
+  const current = PILLARS.find((p) => p.id === activeId) || PILLARS[0];
 
   return (
-    <section id="explore-platform" className="py-20 md:py-28 bg-[#f9f7ef] border-b border-neutral-300/60">
+    <section
+      id="explore-platform"
+      aria-labelledby="explore-platform-heading"
+      className="py-16 md:py-24 bg-[#f9f7ef] border-b border-neutral-300/60"
+    >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
-            Explore the EnterpriseSI Platform
+        {/* Section Header */}
+        <div className="max-w-2xl mb-10 md:mb-12">
+          <h2
+            id="explore-platform-heading"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight"
+          >
+            The EnterpriseSI Platform
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-            A cohesive ecosystem architected for enterprise speed, security, and measurable ROI across every phase of your AI transformation.
+          <p className="mt-3 text-base sm:text-lg text-neutral-600 leading-relaxed">
+            One place to train your teams, test agent workflows in cloud
+            sandboxes, and move working pilots into production.
           </p>
         </div>
 
-        {/* Tab Selection */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {PLATFORM_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const isActive = tab.id === activeTab;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 px-5 py-3.5 rounded-xl font-medium text-sm sm:text-base transition-all duration-200 cursor-pointer border ${
-                  isActive
-                    ? "bg-[#1569a9] text-white border-[#1569a9] shadow-md shadow-[#1569a9]/20"
-                    : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
-                }`}
-              >
-                <Icon className={`w-5 h-5 ${isActive ? "text-white" : "text-[#1569a9]"}`} />
-                <span>{tab.title}</span>
-              </button>
-            );
-          })}
-        </div>
+        {/* 2-Column Interactive Overview */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left: 3-Pillar Selector */}
+          <div
+            role="tablist"
+            aria-label="Platform pillars"
+            className="lg:col-span-5 flex flex-col gap-3"
+          >
+            {PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              const isActive = pillar.id === activeId;
 
-        {/* Active Tab Content Card */}
-        <TiltUp>
-          <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-12 transition-all duration-300">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              {/* Left Content Column */}
-              <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
-                    {current.heading}
-                  </h3>
-                  <p className="mt-3 text-base text-neutral-600 leading-relaxed">
-                    {current.summary}
-                  </p>
-                </div>
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`panel-${pillar.id}`}
+                  id={`tab-${pillar.id}`}
+                  onClick={() => setActiveId(pillar.id)}
+                  className={`group relative text-left rounded-2xl p-5 border transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
+                    isActive
+                      ? "bg-[#fffdf7] border-[#1569a9]/50 shadow-md shadow-[#1569a9]/5"
+                      : "bg-[#f2efe4]/60 border-neutral-300/70 hover:bg-[#fffdf7]/80 hover:border-neutral-400"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="platform-active-bar"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 400, damping: 32 }
+                      }
+                      aria-hidden="true"
+                      className="absolute left-0 top-4 bottom-4 w-1 rounded-r-full bg-[#1569a9]"
+                    />
+                  )}
 
-                {/* Key Capabilities List */}
-                <div className="space-y-3 pt-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-                    Core Capabilities
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {current.points.map((pt, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-5 h-5 text-[#1569a9] shrink-0 mt-0.5" />
-                        <span className="text-sm text-neutral-700 leading-snug">{pt}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* CTA button */}
-                <div className="pt-4 flex flex-wrap items-center gap-4">
-                  <Link
-                    href={current.href}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1569a9] hover:bg-[#0d5a8f] text-white font-medium text-sm transition-all duration-200 shadow-md shadow-[#1569a9]/25 hover:shadow-lg hover:shadow-[#1569a9]/35 cursor-pointer"
-                  >
-                    <span>{current.buttonText}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="/product"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-600 hover:text-[#1569a9] transition-colors"
-                  >
-                    View complete platform architecture
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right Feature Highlights Column */}
-              <div className="lg:col-span-5 bg-[#f9f7ef] rounded-2xl p-6 sm:p-7 border border-neutral-300/80 space-y-4 shadow-sm">
-                <div className="flex items-center justify-between pb-3 border-b border-neutral-300">
-                  <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-                    Feature Highlights
-                  </span>
-                  <span className="text-xs text-[#1569a9] font-medium">EnterpriseSI Platform</span>
-                </div>
-
-                <div className="space-y-3">
-                  {current.features.map((f, i) => (
+                  <div className="flex items-start gap-4">
                     <div
-                      key={i}
-                      className="p-4 rounded-xl bg-[#f9f7ef] border border-neutral-300/80 shadow-xs hover:border-[#1569a9]/40 transition-colors"
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
+                        isActive
+                          ? "bg-[#1569a9] text-white"
+                          : "bg-[#1569a9]/10 text-[#1569a9] group-hover:bg-[#1569a9]/15"
+                      }`}
                     >
-                      <div className="font-semibold text-sm text-neutral-900 mb-1">{f.name}</div>
-                      <div className="text-xs text-neutral-500 leading-relaxed">{f.desc}</div>
+                      <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                  ))}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-base sm:text-lg font-bold text-neutral-900">
+                          {pillar.title}
+                        </h3>
+                        <span className="font-mono text-xs font-semibold text-neutral-400">
+                          {pillar.step}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-neutral-600 leading-snug">
+                        {pillar.shortDesc}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Focused Detail Panel */}
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                role="tabpanel"
+                id={`panel-${current.id}`}
+                aria-labelledby={`tab-${current.id}`}
+                initial={
+                  shouldReduceMotion ? false : { opacity: 0, y: 10 }
+                }
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.22,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="rounded-2xl bg-[#fffdf7] border border-neutral-300/80 shadow-sm p-6 sm:p-8 lg:p-10"
+              >
+                <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#1569a9] mb-2">
+                  {current.step} · {current.title}
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#1569a9]/5 border border-[#1569a9]/20 text-xs text-neutral-700 flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#1569a9] shrink-0 mt-0.5" />
-                  <span>
-                    All environments adhere to SOC2, ISO27001, and human-in-the-loop enterprise governance protocols.
+                <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight leading-snug">
+                  {current.heading}
+                </h3>
+
+                <p className="mt-3 text-base text-neutral-600 leading-relaxed">
+                  {current.summary}
+                </p>
+
+                <ul className="mt-6 pt-6 border-t border-neutral-200/90 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3.5">
+                  {current.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-2.5">
+                      <Check
+                        className="w-4 h-4 text-[#1569a9] shrink-0 mt-1"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm text-neutral-700 leading-snug">
+                        {pt}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 pt-6 border-t border-neutral-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Link
+                      href={current.href}
+                      className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1569a9] hover:bg-[#0f568d] text-white font-semibold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffdf7]"
+                    >
+                      <span>{current.buttonText}</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                    <Link
+                      href="/product"
+                      className="text-sm font-semibold text-neutral-600 hover:text-[#1569a9] transition-colors"
+                    >
+                      Platform architecture
+                    </Link>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-xs text-neutral-500">
+                    <ShieldCheck
+                      className="w-4 h-4 text-[#1569a9] shrink-0"
+                      aria-hidden="true"
+                    />
+                    SOC 2 &amp; ISO 27001 aligned
                   </span>
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
-        </TiltUp>
+        </div>
       </div>
     </section>
   );

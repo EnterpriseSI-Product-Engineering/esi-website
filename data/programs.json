@@ -344,7 +344,8 @@
   },
   {
     "slug": "ai-native-software-development",
-    "title": "AI Native Software Development",
+    "comingSoon": true,
+    "title": "Agentic Software Development Engineer",
     "summary": "Build software with AI coding agents such as Claude Code, Codex and GitHub Copilot.",
     "role": {
       "title": "AI-Native Software Developer",

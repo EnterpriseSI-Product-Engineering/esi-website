@@ -139,6 +139,82 @@ export default function CoursesOverview() {
               };
               const Icon = COURSE_ICONS[program.slug] || Sparkles;
 
+              const isComingSoon = Boolean(program.comingSoon);
+              const cardClassName = `group relative flex h-full flex-col rounded-2xl border border-neutral-300/80 bg-[#fffdf7] p-5 sm:p-6 shadow-xs transition-all duration-300 ${
+                isComingSoon
+                  ? "cursor-not-allowed opacity-85"
+                  : "hover:border-[#1569a9]/50 hover:shadow-lg hover:shadow-[#1569a9]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f9f7ef]"
+              }`;
+
+              const cardContent = (
+                <>
+                  {/* Top Meta Row */}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div
+                      className={`flex h-10 w-10 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9] transition-all duration-300 ${
+                        isComingSoon
+                          ? ""
+                          : "group-hover:bg-[#1569a9] group-hover:text-white group-hover:scale-105"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500">
+                      <Clock className="w-3.5 h-3.5 text-[#1569a9]" aria-hidden="true" />
+                      {meta.duration}
+                    </span>
+                  </div>
+
+                  {/* Track Label + Title */}
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1569a9] mb-1.5">
+                    {meta.trackLabel}
+                  </span>
+                  <h3
+                    className={`text-lg font-bold text-neutral-900 leading-snug ${
+                      isComingSoon
+                        ? ""
+                        : "group-hover:text-[#1569a9] transition-colors duration-200"
+                    }`}
+                  >
+                    {program.title}
+                  </h3>
+
+                  {/* Concise Summary */}
+                  <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed line-clamp-3">
+                    {program.summary}
+                  </p>
+
+                  {/* Highlight Pills */}
+                  {meta.highlights.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {meta.highlights.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs font-medium text-neutral-700 bg-[#f9f7ef] border border-neutral-200 px-2.5 py-0.5 rounded-md"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Bottom CTA */}
+                  <div
+                    className={`mt-auto pt-5 flex items-center justify-between border-t border-neutral-200/80 text-sm font-semibold ${
+                      isComingSoon ? "text-neutral-500" : "text-[#1569a9]"
+                    }`}
+                  >
+                    <span>{isComingSoon ? "Coming Soon" : "Explore overview"}</span>
+                    {!isComingSoon && (
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                </>
+              );
+
               return (
                 <motion.div
                   key={program.slug}
@@ -156,60 +232,20 @@ export default function CoursesOverview() {
                     delay: shouldReduceMotion ? 0 : idx * 0.07,
                     ease: easeCurve,
                   }}
-                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  whileHover={
+                    shouldReduceMotion || isComingSoon ? undefined : { y: -4 }
+                  }
                   className="h-full"
                 >
-                  <Link
-                    href={`/courses/${program.slug}`}
-                    className="group relative flex h-full flex-col rounded-2xl border border-neutral-300/80 bg-[#fffdf7] p-5 sm:p-6 shadow-xs transition-all duration-300 hover:border-[#1569a9]/50 hover:shadow-lg hover:shadow-[#1569a9]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f9f7ef]"
-                  >
-                    {/* Top Meta Row */}
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9] transition-all duration-300 group-hover:bg-[#1569a9] group-hover:text-white group-hover:scale-105">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-neutral-500">
-                        <Clock className="w-3.5 h-3.5 text-[#1569a9]" aria-hidden="true" />
-                        {meta.duration}
-                      </span>
+                  {isComingSoon ? (
+                    <div aria-disabled="true" className={cardClassName}>
+                      {cardContent}
                     </div>
-
-                    {/* Track Label + Title */}
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#1569a9] mb-1.5">
-                      {meta.trackLabel}
-                    </span>
-                    <h3 className="text-lg font-bold text-neutral-900 leading-snug group-hover:text-[#1569a9] transition-colors duration-200">
-                      {program.title}
-                    </h3>
-
-                    {/* Concise Summary */}
-                    <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed line-clamp-3">
-                      {program.summary}
-                    </p>
-
-                    {/* Highlight Pills */}
-                    {meta.highlights.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {meta.highlights.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-xs font-medium text-neutral-700 bg-[#f9f7ef] border border-neutral-200 px-2.5 py-0.5 rounded-md"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Bottom CTA */}
-                    <div className="mt-auto pt-5 flex items-center justify-between border-t border-neutral-200/80 text-sm font-semibold text-[#1569a9]">
-                      <span>Explore overview</span>
-                      <ArrowRight
-                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </Link>
+                  ) : (
+                    <Link href={`/courses/${program.slug}`} className={cardClassName}>
+                      {cardContent}
+                    </Link>
+                  )}
                 </motion.div>
               );
             })}

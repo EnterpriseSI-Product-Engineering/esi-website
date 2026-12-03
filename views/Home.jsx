@@ -2,9 +2,8 @@
 
 import Hero from "@/components/home/Hero";
 import { About3DSection } from "@/components/about";
-import ExplorePlatform from "@/components/home/ExplorePlatform";
+import OurVision from "@/components/home/OurVision";
 import CoursesOverview from "@/components/home/CoursesOverview";
-import FDEGrowthGraph from "@/components/home/FDEGrowthGraph";
 import PricingSection from "@/components/pricing/PricingSection";
 import TestimonialsSlider from "@/components/home/TestimonialsSlider";
 import BookACall from "@/components/home/BookACall";
@@ -18,22 +17,19 @@ export default function Home() {
       {/* 2. About Us — AI, EdTech & AI FDE 3D Progression Section */}
       <About3DSection />
 
-      {/* 3. Explore Platform */}
-      <ExplorePlatform />
+      {/* 3. Our Vision */}
+      <OurVision />
 
       {/* 4. Courses Overview */}
       <CoursesOverview />
 
-      {/* 5. FDE 3D Growth Bar Graph */}
-      <FDEGrowthGraph />
-
-      {/* 6. Pricing Plans */}
+      {/* 5. Pricing Plans */}
       <PricingSection isHomePage />
 
-      {/* 7. Testimonials Auto Slider */}
+      {/* 6. Testimonials Auto Slider */}
       <TestimonialsSlider />
 
-      {/* 8. Book a Call Section */}
+      {/* 7. Book a Call Section */}
       <BookACall />
     </div>
   );
