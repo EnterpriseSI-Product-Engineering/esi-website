@@ -49,11 +49,6 @@ const PLANS = [
       "Everything you get in Foundation Plan",
       "Business use cases of AI",
       "How to build domain AI agents",
-      "Up to 10 labs (incl. 1 Industry / business function domain agent lab & 2 agent & MCP server cloud deployment labs)",
-      "2 assessments",
-      "Up to 10 short videos",
-      "Up to 5 illustrated study notes",
-      "All AI & cloud infra for labs is API-driven",
     ],
     excluded: [
       "No access to 1T+ parameter / largest frontier reasoning models",
@@ -78,12 +73,6 @@ const PLANS = [
       "Everything you get in Advanced Plan",
       "Additional technical & use cases for practice",
       "More capable AI models",
-      "Up to 12 labs (incl. 2 Industry / business function domain agent labs & 2 agent & MCP server cloud deployment labs)",
-      "3 assessments",
-      "Up to 12 short videos",
-      "Up to 10 illustrated study notes",
-      "Limited access to 1T+ parameter / largest frontier reasoning models",
-      "All AI & cloud infra for labs is API-driven",
     ],
     excluded: ["No access to private GPU VM"],
     ctaLabel: "Coming Soon",
@@ -138,7 +127,6 @@ function formatPrice(amount, currency) {
 
 export default function PricingSection({ isHomePage = false }) {
   const [currency, setCurrency] = useState("INR");
-  const [profile, setProfile] = useState("technical");
   const [foundationDuration, setFoundationDuration] = useState("6m");
 
   useEffect(() => {
@@ -158,36 +146,8 @@ export default function PricingSection({ isHomePage = false }) {
             <span className="text-[#1569a9]">Plans</span> for Every Builder
           </h2>
           <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
-            {profile === "technical"
-              ? "Start with hands-on AI & agentic engineering labs on our Foundation Plan, or partner with us for custom enterprise deployments."
-              : "Empower business analysts, product leaders, and functional teams to apply AI workflows and domain agents at work."}
+            Start with hands-on AI &amp; agentic engineering labs on our Foundation Plan, or partner with us for custom enterprise deployments.
           </p>
-
-          {/* Profile Switcher (Technical Profiles / Business Profiles) */}
-          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-neutral-300/80 bg-white/80 p-1 shadow-xs">
-            <button
-              type="button"
-              onClick={() => setProfile("technical")}
-              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                profile === "technical"
-                  ? "bg-[#1569a9] text-white shadow-xs"
-                  : "text-neutral-700 hover:bg-neutral-100"
-              }`}
-            >
-              Technical Profiles
-            </button>
-            <button
-              type="button"
-              onClick={() => setProfile("business")}
-              className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                profile === "business"
-                  ? "bg-[#1569a9] text-white shadow-xs"
-                  : "text-neutral-700 hover:bg-neutral-100"
-              }`}
-            >
-              Business Profiles
-            </button>
-          </div>
         </div>
 
         {/* 4-Column Pricing Cards (HubSpot / Claude / Codex layout) */}
@@ -345,7 +305,7 @@ export default function PricingSection({ isHomePage = false }) {
                       </Link>
                     ) : plan.enabled ? (
                       <Link
-                        href={`/demo?plan=${plan.id}&duration=${foundationDuration}&currency=${currency}&profile=${profile}`}
+                        href={`/demo?plan=${plan.id}&duration=${foundationDuration}&currency=${currency}`}
                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1569a9] py-3 text-sm font-semibold text-white shadow-md shadow-[#1569a9]/25 transition-colors hover:bg-[#0d5a8f]"
                       >
                         <span>{plan.ctaLabel}</span>

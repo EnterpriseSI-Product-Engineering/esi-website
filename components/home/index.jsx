@@ -1,4 +1,5 @@
 export { default as Hero } from "./Hero";
+export { default as HeroSlider } from "./HeroSlider";
 export { default as AboutShortDesc } from "./AboutShortDesc";
 export { default as ExplorePlatform } from "./ExplorePlatform";
 export { default as OurVision } from "./OurVision";

@@ -1,6 +1,6 @@
 "use client";
 
-import Hero from "@/components/home/Hero";
+import HeroSlider from "@/components/home/HeroSlider";
 import { About3DSection } from "@/components/about";
 import OurVision from "@/components/home/OurVision";
 import CoursesOverview from "@/components/home/CoursesOverview";
@@ -11,8 +11,8 @@ import BookACall from "@/components/home/BookACall";
 export default function Home() {
   return (
     <div className="flex flex-col w-full bg-[#f9f7ef] overflow-x-hidden">
-      {/* 1. Hero */}
-      <Hero />
+      {/* 1. Hero Image Slider */}
+      <HeroSlider />
 
       {/* 2. About Us — AI, EdTech & AI FDE 3D Progression Section */}
       <About3DSection />
