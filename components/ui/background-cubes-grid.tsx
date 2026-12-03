@@ -86,7 +86,8 @@ const isoFragmentShader = `
 
   void main() {
     bool isTop = vNormal.y > 0.5;
-    vec3 color = isTop ? uTop : ( abs( vNormal.x ) > 0.5 ? uLeft : uRight );
+    float sideMix = smoothstep( -0.6, 0.6, vNormal.x - vNormal.z );
+    vec3 color = isTop ? uTop : mix( uRight, uLeft, sideMix );
     // Tops that sink below the surface pick up a little shade so the trough reads.
     if ( isTop ) color = mix( color, uLeft, clamp( -vHeight, 0.0, 1.0 ) * 0.6 );
 
@@ -164,6 +165,8 @@ function createIsometricScene(
   let glowAttribute: THREE.InstancedBufferAttribute | null = null;
   let mesh: THREE.Mesh | null = null;
 
+  const HEX_ROW_Z = Math.sqrt(3) / 2;
+
   const build = (count: number) => {
     if (mesh) scene.remove(mesh);
     geometry?.dispose();
@@ -173,19 +176,23 @@ function createIsometricScene(
     lastHeight = new Float32Array(size * size);
     glowField = new Float32Array(size * size);
 
-    // Tall columns so deep troughs never expose the bottom of a cube.
-    const box = new THREE.BoxGeometry(1 - gap, 16, 1 - gap).translate(0, -8, 0);
+    // Tall hexagonal columns so deep troughs never expose the bottom of a prism.
+    const hexRadius = (1 - gap) / Math.sqrt(3);
+    const hex = new THREE.CylinderGeometry(hexRadius, hexRadius, 16, 6)
+      .translate(0, -8, 0)
+      .toNonIndexed();
+    hex.computeVertexNormals();
     geometry = new THREE.InstancedBufferGeometry();
-    geometry.index = box.index;
-    geometry.setAttribute("position", box.getAttribute("position"));
-    geometry.setAttribute("normal", box.getAttribute("normal"));
+    geometry.setAttribute("position", hex.getAttribute("position"));
+    geometry.setAttribute("normal", hex.getAttribute("normal"));
 
     const offsets = new Float32Array(size * size * 2);
     const half = (size - 1) / 2;
     for (let i = 0; i < size; i++) {
       for (let j = 0; j < size; j++) {
-        offsets[(i * size + j) * 2] = i - half;
-        offsets[(i * size + j) * 2 + 1] = j - half;
+        const rowShift = (j & 1) * 0.5;
+        offsets[(i * size + j) * 2] = i - half + rowShift;
+        offsets[(i * size + j) * 2 + 1] = (j - half) * HEX_ROW_Z;
       }
     }
     geometry.setAttribute("aOffset", new THREE.InstancedBufferAttribute(offsets, 2));
@@ -217,7 +224,7 @@ function createIsometricScene(
     camera.bottom = -viewHeight / 2 / scale;
     camera.updateProjectionMatrix();
 
-    const needed = Math.ceil(((width + viewHeight * 2) / cellSize) * 1.1) + 4;
+    const needed = Math.ceil(((width + viewHeight * 2) / cellSize) * 1.25) + 6;
     if (needed > size) build(needed);
     awake = true;
   };
@@ -264,7 +271,9 @@ function createIsometricScene(
     raycaster.setFromCamera(pointer, camera);
     if (!raycaster.ray.intersectPlane(ground, hit)) return;
     const half = (size - 1) / 2;
-    target = { x: hit.x + half, z: hit.z + half };
+    const gz = hit.z / HEX_ROW_Z + half;
+    const rowShift = (Math.round(gz) & 1) * 0.5;
+    target = { x: hit.x + half - rowShift, z: gz };
     idleTime = 0;
     quietTime = 0;
     autoMode = false;

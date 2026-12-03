@@ -11,16 +11,6 @@ const PLANS = [
     badge: null,
     tagline:
       "Learn to apply latest & in demand AI technologies & modules to work",
-    whoShouldUse: [
-      {
-        title: "1. Students",
-        subtitle: "Undergraduate / Masters level",
-      },
-      {
-        title: "2. Working professionals",
-        subtitle: "Who completed basic AI courses",
-      },
-    ],
     enabled: true,
     toggleEnabled: true,
     popular: true,
@@ -247,26 +237,6 @@ export default function PricingSection({ isHomePage = false }) {
                 <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed min-h-[3.75rem]">
                   {plan.tagline}
                 </p>
-
-                {plan.whoShouldUse && (
-                  <div className="mt-3 rounded-xl border border-[#1569a9]/15 bg-[#f4f8fc] p-3.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1569a9] mb-2">
-                      Who should use
-                    </p>
-                    <ol className="space-y-1.5 text-xs text-neutral-700">
-                      {plan.whoShouldUse.map((item) => (
-                        <li key={item.title}>
-                          <span className="font-semibold text-neutral-900">
-                            {item.title}
-                          </span>
-                          <span className="block text-neutral-600 pl-3.5">
-                            {item.subtitle}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                )}
 
                 {/* Price Block */}
                 <div className="mt-5 pt-5 border-t border-neutral-200/80">

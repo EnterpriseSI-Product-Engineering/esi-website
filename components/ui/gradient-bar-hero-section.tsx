@@ -35,24 +35,9 @@ export const GradientBarHeroSection: React.FC<
             </span>
           </h1>
 
-          <p className="text-neutral-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-4">
+          <p className="text-neutral-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed px-4">
             Secure sandboxes, ready-to-deploy pilots and an AI-ready workforce, all on our Agentic Business Acceleration Platform.
           </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 px-4">
-            <a
-              href="#explore-platform"
-              className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#1569a9] text-white font-semibold text-sm sm:text-base transition-all duration-300 hover:bg-[#0d5a8f] shadow-md shadow-[#1569a9]/25 cursor-pointer"
-            >
-              Explore platform
-            </a>
-            <a
-              href="#book-a-call"
-              className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border border-[#1569a9]/30 bg-white/80 text-neutral-900 font-semibold text-sm sm:text-base backdrop-blur-sm transition-all duration-300 hover:bg-white hover:border-[#1569a9]/60 cursor-pointer"
-            >
-              Book a call
-            </a>
-          </div>
         </ScrollExit>
       </div>
     </section>
