@@ -1,0 +1,453 @@
+[
+  {
+    "slug": "ai-deployment-strategist",
+    "pathway": "Business + Technology",
+    "title": "AI Deployment Strategist",
+    "summary": "Learn to identify enterprise AI opportunities, design AI adoption strategies and translate business requirements into actionable AI initiatives. Develop the consulting, solutioning and deployment capabilities needed to drive AI transformation.",
+    "role": {
+      "title": "AI Deployment Strategist",
+      "subtitle": "From AI opportunities to enterprise AI implementation.",
+      "overview": "The enterprise AI landscape is moving beyond experimentation towards implementation. The AI Deployment Strategist plays an important role in ensuring that AI initiatives are connected to actual business priorities rather than becoming isolated technology experiments, bridging business stakeholders and technical implementation teams while measuring outcomes and ROI.",
+      "builtFor": [
+        {
+          "title": "Business & Technology Consultants",
+          "desc": "Management, strategy, and technology consultants guiding enterprise AI transformation and advisory engagements."
+        },
+        {
+          "title": "Business Analysts & Functional Consultants",
+          "desc": "Professionals evaluating business processes, identifying AI automation opportunities, and authoring actionable AI initiatives."
+        },
+        {
+          "title": "Solution Architects & Technology Managers",
+          "desc": "Leaders aligning AI solution architecture, technology selection, and pilot execution with measurable business outcomes."
+        },
+        {
+          "title": "Digital Transformation, Project & Delivery Managers",
+          "desc": "Delivery leaders and aspiring AI strategists driving AI adoption roadmaps, governance, and pilot-to-production rollouts."
+        }
+      ],
+      "responsibilities": [
+        "Identify where AI can create measurable business value",
+        "Translate business challenges into AI opportunities",
+        "Evaluate the feasibility and impact of AI solutions",
+        "Develop AI adoption and implementation roadmaps",
+        "Bridge business stakeholders and technical implementation teams",
+        "Measure AI implementation outcomes and ROI"
+      ]
+    },
+    "programDetails": {
+      "tagline": "From AI opportunities to enterprise AI implementation.",
+      "overview": "Artificial Intelligence is rapidly changing how organizations operate, compete and deliver value. However, identifying AI opportunities and successfully translating them into real business outcomes requires more than an understanding of AI tools. The AI Deployment Strategist Program develops professionals who can evaluate business processes, formulate AI adoption strategies, and guide organizations through AI pilots, implementation and value realization by combining AI concepts, business frameworks, enterprise use cases, consulting methodologies and practical exposure to Agentic AI applications.",
+      "methodology": [
+        {
+          "title": "Practitioner-Led Sessions",
+          "desc": "Instructor-led sessions with industry practitioners grounded in real enterprise AI implementations."
+        },
+        {
+          "title": "Enterprise Use Cases & Case Studies",
+          "desc": "Analyze enterprise AI use cases, case studies, and business-focused AI demonstrations."
+        },
+        {
+          "title": "Practical Exercises & Assignments",
+          "desc": "Hands-on exercises in AI opportunity discovery, business case modeling, and adoption roadmapping."
+        },
+        {
+          "title": "Agentic AI & Playground Access",
+          "desc": "Exposure to Agentic AI tools and applications with AI Playground access for experimentation and practice."
+        }
+      ],
+      "keyOutcomes": [
+        "Conduct AI opportunity discovery workshops and identify business processes suitable for AI automation",
+        "Develop AI adoption strategies, business cases, and transformation roadmaps",
+        "Evaluate AI solutions for business applicability, solution architecture, and technology selection",
+        "Collaborate with AI engineering teams on solution design and support AI pilot planning and implementation",
+        "Understand AI governance, risk, responsible AI considerations, and present AI business cases with measurable ROI"
+      ]
+    },
+    "questions": [
+      "Where can AI create measurable business value in our enterprise?",
+      "How do I translate business challenges into actionable AI opportunities?",
+      "How do I evaluate the feasibility, architecture, and ROI of AI solutions?",
+      "How do I bridge business stakeholders and technical implementation teams?"
+    ],
+    "audience": [
+      "AI consultants",
+      "Technology professionals",
+      "Business analysts",
+      "Solution architects",
+      "Aspiring AI strategists"
+    ],
+    "topics": [
+      "Identifying enterprise AI opportunities and assessing business processes",
+      "Designing AI adoption strategies, business cases, and transformation roadmaps",
+      "AI solution architecture, technology selection, and pilot evaluation",
+      "AI governance, risk, responsible AI, and ROI measurement"
+    ],
+    "related": {
+      "label": "Consulting Mindset Workshop (24 hrs)",
+      "href": "/thought-leadership/product-innovation/ai-deployment-strategist-workshop"
+    },
+    "whyChooseUs": [
+      {
+        "title": "Practitioner-Led Enterprise Learning",
+        "desc": "Practitioner-led learning with exposure to real enterprise AI implementations rather than theory alone."
+      },
+      {
+        "title": "Business + Technology Integrated",
+        "desc": "Business and technology perspectives integrated into one cohesive learning pathway."
+      },
+      {
+        "title": "Agentic AI & Enterprise Use Cases",
+        "desc": "Direct exposure to Agentic AI applications, enterprise use cases, and consulting methodologies."
+      },
+      {
+        "title": "Hands-On AI Playground",
+        "desc": "Experiment and practice in our AI Playground designed around practical business outcomes."
+      }
+    ],
+    "curriculumKey": "engineer",
+    "overview": {
+      "track": "strategy",
+      "trackLabel": "Business + Tech",
+      "duration": "Strategy Track",
+      "highlights": [
+        "Opportunity Discovery",
+        "Adoption Roadmaps"
+      ]
+    }
+  },
+  {
+    "slug": "ai-forward-deployed-engineer",
+    "pathway": "Technical / Engineering · 80 Hours · 40 Labs · 2 Capstones",
+    "title": "AI Forward Deployed Engineer (FDE)",
+    "summary": "Develop the technical and consulting capabilities to design, build, integrate and deploy production-oriented AI agents and RAG applications. Learn the complete AI implementation lifecycle through hands-on labs and capstone projects.",
+    "role": {
+      "title": "AI Forward Deployed Engineer (FDE)",
+      "subtitle": "Build. Integrate. Deploy. Become Project-Ready in AI Engineering.",
+      "overview": "Traditional software engineering is evolving with AI-assisted development and autonomous AI systems. The Forward Deployed Engineer combines engineering expertise, problem-solving, and customer-facing implementation capabilities to take AI solutions from prototype to production: building AI agents, multi-agent systems, MCP integrations, and enterprise-grade RAG applications.",
+      "builtFor": [
+        {
+          "title": "Software Developers & Full-Stack Engineers",
+          "desc": "Developers transitioning into agentic AI engineering, AI-assisted coding, and autonomous workflows."
+        },
+        {
+          "title": "Technical & Enterprise Architects",
+          "desc": "Architects designing well-architected, scalable AI systems across cloud and on-premise environments."
+        },
+        {
+          "title": "ML Engineers, Data Scientists & Data Engineers",
+          "desc": "Practitioners building enterprise RAG, Agentic RAG, GraphRAG, and multi-agent pipelines."
+        },
+        {
+          "title": "Cloud, DevOps Engineers & Technical Consultants",
+          "desc": "Specialists deploying, evaluating, securing, and delivering production AI solutions directly with enterprise stakeholders."
+        }
+      ],
+      "responsibilities": [
+        "Build AI agents that interact with enterprise applications and multi-agent intelligent workflows",
+        "Integrate AI solutions with business systems using Model Context Protocol (MCP) and A2A",
+        "Build enterprise-grade RAG, Hybrid RAG, Graph RAG, and Agentic RAG applications",
+        "Deploy, evaluate, secure, and optimize AI systems across AWS, Azure, GCP, and on-premise",
+        "Work directly with business stakeholders to take AI solutions from prototype to production"
+      ]
+    },
+    "programDetails": {
+      "tagline": "80 Hours Instructor-Led | 40 Hands-on Labs | 2 Capstone Projects",
+      "overview": "The AI Forward Deployed Engineer (FDE) Program covers the complete AI Agent Development Lifecycle, from use-case discovery and architecture to development, testing, deployment, governance, and post-production optimization. Participants gain hands-on experience building AI agents, multi-agent systems, and RAG applications while developing the consulting and solution-delivery mindset expected of Forward Deployed Engineers.",
+      "methodology": [
+        {
+          "title": "Instructor-Led Learning (80 Hours)",
+          "desc": "80 hours of structured sessions covering AI engineering, architecture, consulting, and implementation."
+        },
+        {
+          "title": "40 Hands-on AI Labs",
+          "desc": "40 practical labs covering AI agents, MCP servers, RAG, AI SDLC assistants, and cloud deployment."
+        },
+        {
+          "title": "2 Capstone Projects",
+          "desc": "Two capstone projects focused on AI Agent and RAG development with sponsor-grade demo and handover artefacts."
+        },
+        {
+          "title": "Assessment & Evaluation",
+          "desc": "Practical skill evaluation, MCQ assessments, and skills interview to validate production readiness."
+        }
+      ],
+      "keyOutcomes": [
+        "Build single-agent and multi-agent AI applications using Google ADK, LangGraph, Langflow, and n8n",
+        "Develop MCP servers, tool-integrated AI agents, and agent collaboration workflows using A2A",
+        "Architect enterprise RAG, Agentic RAG, Multimodal RAG, and Graph RAG solutions",
+        "Apply autonomous software development with Claude Code, OpenAI Codex, GitHub Copilot, and Spec-Driven Development",
+        "Deploy production-oriented AI solutions with evaluation, observability, security, threat modelling, and governance"
+      ]
+    },
+    "questions": [
+      "How do I take an AI agent or RAG application from prototype to production?",
+      "How do I build MCP servers and multi-agent systems for enterprise workflows?",
+      "How do I handle AI evaluation, observability, security, and governance?",
+      "How do I combine AI engineering with consulting and solution delivery?"
+    ],
+    "audience": [
+      "Software developers & architects",
+      "ML engineers & data scientists",
+      "Cloud engineers & technology professionals"
+    ],
+    "topics": [
+      "Agentic AI engineering, LLM/SLM mechanics, MCP servers & context engineering",
+      "Multi-agent systems with LangGraph, Google ADK, Langflow, n8n & A2A",
+      "Hybrid RAG, Graph RAG, Agentic RAG & vector databases",
+      "Production deployment, governance, security & evaluation across AWS, Azure, GCP",
+      "Autonomous software development (Claude Code, OpenAI Codex, GitHub Spec Kit) & AI consulting"
+    ],
+    "related": {
+      "label": "Industry and tech stack specializations",
+      "href": "/thought-leadership/product-innovation/ai-fde-programs-industry-function-tech-stack"
+    },
+    "whyChooseUs": [
+      {
+        "title": "Practitioner-Led & Implementation-First",
+        "desc": "Delivered by experienced AI practitioners with emphasis on building, integrating, and deploying real AI applications."
+      },
+      {
+        "title": "40 Hands-on Labs & 2 Capstones",
+        "desc": "40 structured labs plus two sponsor-grade capstone projects evaluated through practical assessment and skills interviews."
+      },
+      {
+        "title": "Business + Engineering Perspective",
+        "desc": "Covers engineering alongside AI consulting, use-case discovery, business process redesign, solution delivery, and ROI."
+      },
+      {
+        "title": "Multi-Technology & AI Playground",
+        "desc": "Work across Claude, OpenAI, Gemini, open-weight models, AWS, Azure, and our continuously evolving Enterprise AI Playground."
+      }
+    ],
+    "curriculumKey": "engineer",
+    "overview": {
+      "track": "engineering",
+      "trackLabel": "Engineering",
+      "duration": "80 Hours · 40 Labs",
+      "highlights": [
+        "Production Agents",
+        "Enterprise RAG"
+      ]
+    }
+  },
+  {
+    "slug": "ai-strategist-business-operator",
+    "pathway": "Non-Tech & Low-Tech Roles · 40 Hours",
+    "title": "AI Business Operator | AI Deployment Strategist",
+    "summary": "Learn to put AI Agents to work in real businesses, without writing code. Spot the right use cases, redesign processes around Agents, and take AI from pilot to production.",
+    "role": {
+      "title": "AI Business Operator | AI Deployment Strategist",
+      "subtitle": "Learn to put AI Agents to work in real businesses, without writing code.",
+      "overview": "AI has moved well beyond chatbots. Today's AI Agents can research, reason, use software tools, and complete multi-step business tasks on their own, with people reviewing the important decisions. The AI Business Operator (also called the AI Deployment Strategist) closes the gap between business and technology: finding where AI creates real value, designing TO-BE Agentic processes with humans in the loop, and guiding pilots through to production and measurable ROI.",
+      "builtFor": [
+        {
+          "title": "Sales & Pre-Sales Professionals",
+          "desc": "Commercial teams who want to sell AI products and solutions, shape proposals, and discuss TCO/ROI with confidence."
+        },
+        {
+          "title": "Delivery, Project & Product Managers",
+          "desc": "Leaders running AI implementation projects or building Agent-powered features and products."
+        },
+        {
+          "title": "Operations Professionals",
+          "desc": "Teams automating and redesigning business workflows with human-in-the-loop AI Agents."
+        },
+        {
+          "title": "Business Analysts, Consultants & Career Changers",
+          "desc": "Non-technical and low-technical professionals moving into AI advisory, Deployment Strategist, or Business Operator roles (no coding required)."
+        }
+      ],
+      "responsibilities": [
+        "Understand how LLMs, prompting, RAG, reasoning, and Agents work in plain business language",
+        "Find high-value AI Agent use cases and write clear use-case specifications for delivery teams",
+        "Map AS-IS processes and design TO-BE Agentic processes with humans in the loop",
+        "Apply AI security, governance, guardrails, risk management, and regulations like the EU AI Act",
+        "Shape proposals, estimates, pricing, TCO, pilot plans, evaluation metrics, and post-go-live ROI",
+        "Lead change management as teams move from manual work to Agent-assisted work"
+      ]
+    },
+    "programDetails": {
+      "tagline": "40 Hours of Guided Learning · ~20 Live Demos, Hands-on Labs & Role-Plays · No Coding Required",
+      "overview": "This hands-on 40-hour program is a working program, not a lecture series, designed for sales, pre-sales, delivery, product, and operations professionals. Every module combines short, jargon-free explanations with live tool demos, no-code Agent and RAG labs, realistic role-plays, and 2–3 hours of dedicated mentor Q&A.",
+      "methodology": [
+        {
+          "title": "Learn & See It Live",
+          "desc": "Short, jargon-free explanations paired with ~20 live and video demos of prompting, tools, and AI Agents."
+        },
+        {
+          "title": "Do It Yourself (No Code)",
+          "desc": "Hands-on labs where you prompt, test-drive, and build simple Agents and RAG apps without writing code."
+        },
+        {
+          "title": "Apply It in Role-Plays",
+          "desc": "Case studies and role-plays simulating real AI sales, scoping, pilot planning, and delivery situations."
+        },
+        {
+          "title": "Dedicated Mentor Q&A",
+          "desc": "2 to 3 hours of dedicated Q&A and doubt-clearing time with experienced AI mentors."
+        }
+      ],
+      "keyOutcomes": [
+        "Explain how modern AI and Agents work, and what they can and cannot do, to colleagues, customers, and leadership",
+        "Test-drive and build simple AI Agents and RAG apps without writing code",
+        "Identify high-impact AI opportunities, write structured specifications, and design Agent-driven TO-BE workflows",
+        "Build pilot plans, delivery plans, evaluation approaches, pricing/TCO models, and basic AI governance frameworks",
+        "Position yourself for AI Business Operator, AI Deployment Strategist, and AI Business Consultant roles"
+      ]
+    },
+    "questions": [
+      "Where do AI Agents fit best in our business and how do we specify them?",
+      "How do we redesign AS-IS processes into TO-BE Agentic workflows?",
+      "How do we manage AI governance, guardrails, and EU AI Act compliance?",
+      "How do we scope, price, and measure TCO and ROI for AI implementations?"
+    ],
+    "audience": [
+      "Sales and pre-sales teams",
+      "Delivery, project and product managers",
+      "Operations, business analysts and consultants (no coding required)"
+    ],
+    "topics": [
+      "40 hours of guided learning with no coding background required",
+      "~20 live demos, hands-on no-code Agent/RAG labs, and role-plays",
+      "Process redesign (AS-IS to TO-BE), scoping, TCO, and ROI measurement",
+      "AI security, governance, guardrails, and change management"
+    ],
+    "whyChooseUs": [
+      {
+        "title": "Built by AI Practitioners",
+        "desc": "We build and deploy enterprise AI Agents (finance back-office, audit copilots, document Q&A) and teach from live projects."
+      },
+      {
+        "title": "Proven at Enterprise Scale",
+        "desc": "12,000+ individuals upskilled, 3,000+ employees on our Agentic AI Playground, and 60+ enterprises served."
+      },
+      {
+        "title": "Hands-on by Design, Zero Code",
+        "desc": "Around 20 demos, real no-code labs, and role-plays, continuously refreshed as new AI tools and techniques emerge."
+      },
+      {
+        "title": "Career-Relevant for Hybrid AI Roles",
+        "desc": "Shaped around what AI companies and consulting firms look for in Forward Deployed and Deployment Strategist roles."
+      }
+    ],
+    "curriculumKey": "operator",
+    "overview": {
+      "track": "strategy",
+      "trackLabel": "No-Code Track",
+      "duration": "40 Hours · 20 Demos",
+      "highlights": [
+        "No-Code Agents",
+        "Process Redesign"
+      ]
+    }
+  },
+  {
+    "slug": "ai-native-software-development",
+    "title": "AI Native Software Development",
+    "summary": "Build software with AI coding agents such as Claude Code, Codex and GitHub Copilot.",
+    "role": {
+      "title": "AI-Native Software Developer",
+      "subtitle": "The 10x Engineer Leveraging Autonomous Coding Agents & Open Standards",
+      "overview": "The AI-Native Software Developer represents the modern evolution of software engineering. Rather than manually typing boilerplate, memorizing syntactical edge cases, and hand-crafting unit tests, AI-native engineers operate as software architects. They guide autonomous CLI coding agents (Claude Code, Aider, Codex), conduct Spec-Driven Development, leverage Model Context Protocol (MCP) servers, and automate repository-level workflows through AGENTS.md conventions.",
+      "builtFor": [
+        {
+          "title": "Frontend, Backend & Full-Stack Developers",
+          "desc": "Engineers wanting to multiply code throughput, automate refactoring, and orchestrate terminal-based coding agents."
+        },
+        {
+          "title": "Engineering Managers & Tech Leads",
+          "desc": "Leaders modernizing team software development life cycles (SDLC), code review pipelines, and quality gates."
+        },
+        {
+          "title": "QA & Test Automation Engineers",
+          "desc": "Specialists using reasoning models and browser agents to generate comprehensive test suites and bug reproductions."
+        },
+        {
+          "title": "DevOps & Cloud Engineers",
+          "desc": "Practitioners automating CI/CD scripting, infrastructure-as-code, and agentic PR validation workflows."
+        }
+      ],
+      "responsibilities": [
+        "Directing autonomous CLI coding agents (Claude Code, OpenAI Codex, Aider) for multi-file feature development",
+        "Authoring precise technical specifications using GitHub Spec Kit to eliminate ambiguous prompting",
+        "Developing and configuring custom Model Context Protocol (MCP) servers for database and API context",
+        "Structuring team-wide repository standards using AGENTS.md and custom Agent Skills",
+        "Implementing automated agentic PR reviews, regression testing, and CI/CD validation loops"
+      ]
+    },
+    "programDetails": {
+      "tagline": "40 Hours of Hands-on AI-Native Engineering, MCP Standards & Spec-Driven Coding",
+      "overview": "This 40-hour hands-on masterclass transforms traditional software developers into AI-native engineering powerhouses. Moving far beyond trivial tab-autocomplete suggestions, you will master deterministic, reproducible workflows using state-of-the-art coding agents. Learn how to scaffold entire services from specs, build custom MCP developer tools, and establish automated multi-agent code reviews.",
+      "methodology": [
+        {
+          "title": "Spec-Driven Development (SDD)",
+          "desc": "Learn to write structured PRDs and markdown technical specs with GitHub Spec Kit to achieve zero-hallucination code generation."
+        },
+        {
+          "title": "MCP & Agent Skills Tooling",
+          "desc": "Build custom Model Context Protocol servers in TypeScript/Python to give coding agents access to internal schemas and logs."
+        },
+        {
+          "title": "Enterprise Monorepo Refactoring",
+          "desc": "Safely navigate and refactor complex 50k+ LOC repositories with automated context budgeting and symbol search."
+        },
+        {
+          "title": "Agentic CI/CD & Testing",
+          "desc": "Deploy AI-driven pull request reviewers and automated test generation pipelines in GitHub Actions."
+        }
+      ],
+      "keyOutcomes": [
+        "Achieve 3x-5x development velocity while maintaining high code quality and test coverage",
+        "Eliminate trial-and-error prompting with structured Spec-Driven Development",
+        "Build and distribute custom MCP servers and Agent Skills across your engineering organization",
+        "Standardize team-level agent behavior using repository-grounded AGENTS.md rule engines"
+      ]
+    },
+    "questions": [
+      "Which AI coding agent should I use for which task?",
+      "How do I get consistent results instead of trial-and-error prompting?",
+      "How do I review and test code that an agent wrote?",
+      "How do MCP, Agent Skills and AGENTS.md fit into my workflow?"
+    ],
+    "audience": [
+      "Software developers",
+      "Tech leads and architects",
+      "QA and DevOps engineers"
+    ],
+    "topics": [
+      "Working with Claude Code, OpenAI Codex and GitHub Copilot",
+      "Spec driven development with GitHub Spec Kit",
+      "Code generation, review, testing and deployment with AI agents",
+      "Open standards: MCP, Agent Skills and AGENTS.md"
+    ],
+    "whyChooseUs": [
+      {
+        "title": "Pioneers in Open Standards (MCP & Agent Skills)",
+        "desc": "Learn the official Model Context Protocol (MCP) and Agent Skills frameworks from practitioners actively contributing to the ecosystem."
+      },
+      {
+        "title": "Beyond Simple Autocomplete",
+        "desc": "Focus on multi-file autonomous agents, terminal tooling, and end-to-end SDLC automation rather than basic line completion."
+      },
+      {
+        "title": "Enterprise Codebase Labs",
+        "desc": "All labs run against real, complex monorepos with real dependencies, tests, and CI/CD pipelines."
+      },
+      {
+        "title": "Immediate Developer Productivity Gains",
+        "desc": "Leave the program with customized developer templates, configured MCP servers, and team-ready AGENTS.md standards."
+      }
+    ],
+    "curriculumKey": "nativeDev",
+    "overview": {
+      "track": "engineering",
+      "trackLabel": "AI-Native Dev",
+      "duration": "40 Hours · Hands-on",
+      "highlights": [
+        "Claude Code & Codex",
+        "MCP & Spec-Driven"
+      ]
+    }
+  }
+]

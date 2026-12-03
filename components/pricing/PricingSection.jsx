@@ -10,7 +10,7 @@ const PLANS = [
     name: "Foundation Plan",
     badge: null,
     tagline:
-      "Learn to apply latest & in demand AI technologies & modules to work",
+      "Learn to apply latest & in-demand AI technologies & modules to work",
     enabled: true,
     toggleEnabled: true,
     popular: true,
@@ -37,7 +37,7 @@ const PLANS = [
     name: "Advanced Plan",
     badge: "Coming Soon",
     tagline:
-      "How to apply latest & in demand AI technologies & modules to work, business use cases of AI & how to build domain AI agents",
+      "How to apply latest & in-demand AI technologies & modules to work, business use cases of AI & how to build domain AI agents",
     enabled: false,
     toggleEnabled: false,
     popular: false,
@@ -234,7 +234,7 @@ export default function PricingSection({ isHomePage = false }) {
                   )}
                 </div>
 
-                <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed min-h-[3.75rem]">
+                <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed min-h-[3.75rem] xl:min-h-[5.5rem]">
                   {plan.tagline}
                 </p>
 

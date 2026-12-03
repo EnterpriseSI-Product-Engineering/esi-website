@@ -13,21 +13,21 @@ const cards = [
     bgColor: "bg-[#f2efe4] shadow",
     title: "AI-Powered Learning & Talent Acceleration",
     description:
-      "Empower your team with interactive, on-demand training courses tailored to the latest technologies and business best practices. Our SAAS platform enables seamless skill development through hands-on modules, expert-led sessions, and progress tracking—designed for enterprises aiming to upskill efficiently.",
+      "Train your team with interactive, on-demand courses built around current tools and business practices. Our platform combines hands-on modules, practitioner-led sessions, and progress tracking for teams upskilling at scale.",
     image: TrainingVector,
   },
   {
     bgColor: "bg-[#f2efe4] shadow",
     title: "AI Solutions & Innovation Consulting",
     description:
-      "Accelerate innovation with our Custom Labs feature—build, prototype, and test solutions in a safe, scalable cloud environment. Design unique labs, set parameters, and provide real-world simulations for your workforce. Perfect for companies needing secure, adaptive experimentation without infrastructure overhead.",
+      "Build, prototype, and test solutions in a safe, scalable cloud environment with Custom Labs. Design custom labs, set parameters, and run real-world simulations without infrastructure overhead.",
     image: CustomLabsVector,
   },
   {
     bgColor: "bg-[#f2efe4] shadow",
     title: "Cloud-Native AI Labs & Dev Environments",
     description:
-      "Leverage robust, cloud-based infrastructure to deploy, scale, and manage your enterprise applications effortlessly. Our fully managed SAAS platform delivers high availability, security, and performance—enabling your business to focus on growth rather than IT complexities.",
+      "Use managed cloud infrastructure to deploy, scale, and run your enterprise applications reliably. Our platform handles availability, security, and performance so your team can focus on delivery rather than IT setup.",
     image: InfraVector,
   },
 ];

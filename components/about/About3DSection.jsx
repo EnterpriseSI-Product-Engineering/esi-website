@@ -18,7 +18,7 @@ const SLIDES = [
     headlinePrefix: "Unified ",
     headlineShimmer: "Admin Panel & Analytics",
     summary:
-      "Complete administrative visibility across your organization—track learner progress, manage labs, notes, and course content, and review assessment analytics in real time.",
+      "Complete administrative visibility across your organization: track learner progress, manage labs, notes, and course content, and review assessment analytics in real time.",
     rows: [
       {
         label: "01 · Learners",
@@ -62,7 +62,7 @@ const SLIDES = [
     headlinePrefix: "Mastering ",
     headlineShimmer: "RAG Labs & Study Notes",
     summary:
-      "Pair interactive retrieval-augmented generation labs with curated study notes—covering chunking, embeddings, hybrid vector search, reranking, and grounded evaluation.",
+      "Pair interactive retrieval-augmented generation labs with curated study notes covering chunking, embeddings, hybrid vector search, reranking, and grounded evaluation.",
     rows: [
       {
         label: "01 · Ingestion",
@@ -150,7 +150,7 @@ const SLIDES = [
     headlinePrefix: "Orchestrating ",
     headlineShimmer: "Multi-Agent Hands-On Labs",
     summary:
-      "Build and debug multi-agent systems in live sandboxes—from task decomposition and MCP tool integrations to shared agent memory, tracing, and human-in-the-loop guardrails.",
+      "Build and debug multi-agent systems in live sandboxes, from task decomposition and MCP tool integrations to shared agent memory, tracing, and human-in-the-loop guardrails.",
     rows: [
       {
         label: "01 · Workflows",
@@ -240,7 +240,7 @@ export default function About3DSection({ className = "" }) {
             <strong className="font-semibold text-neutral-900">
               Forward Deployed Engineers (AI FDEs)
             </strong>{" "}
-            embed alongside your teams—combining adaptive learning systems,
+            embed alongside your teams, combining adaptive learning systems,
             governed agentic workflows, and instant cloud sandboxes.
           </p>
         </div>

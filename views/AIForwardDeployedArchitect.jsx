@@ -90,7 +90,7 @@ const stages = [
 const outcomes = [
   {
     icon: Target,
-    text: "Understand the E2E Agent Development Lifecycle — from use case discovery, design, development, testing to deployment and post-production operations & optimization",
+    text: "Understand the E2E Agent Development Lifecycle, from use case discovery, design, development, and testing to deployment and post-production operations & optimization",
     gradient: "from-[#9333ea] to-[#1569a9]",
   },
   {
@@ -229,7 +229,7 @@ const AIForwardDeployedArchitect = () => {
         </h1>
 
         <p className="text-lg md:text-xl text-neutral-600 max-w-4xl mx-auto leading-relaxed mb-10">
-          Build <strong>Project & Deployment-Ready AI Forward Deployed Architects</strong> — the most
+          Build <strong>Project & Deployment-Ready AI Forward Deployed Architects</strong>, the most
           in-demand technical role at OpenAI, Anthropic, Google, AWS, Microsoft, and Palantir. A
           comprehensive <strong>80-hour</strong> program spanning Agentic AI engineering, cloud
           architecture, AI infrastructure, and client delivery.
@@ -373,7 +373,7 @@ const AIForwardDeployedArchitect = () => {
               gradient: "from-[#9333ea] to-[#1569a9]",
               title: "Research-Based, Monthly Updated Content",
               description:
-                "Program content is continuously updated each month to reflect the latest tools, models, and industry practices — ensuring you learn what's relevant today.",
+                "Program content is continuously updated each month to reflect the latest tools, models, and industry practices, ensuring you learn what's relevant today.",
             },
             {
               icon: Rocket,
@@ -387,14 +387,14 @@ const AIForwardDeployedArchitect = () => {
               gradient: "from-[#06b6d4] to-[#ec4899]",
               title: "Seasoned Expert Instructors",
               description:
-                "Learn from professionals with deep expertise in AI, enterprise applications, cloud platforms, and business consulting — the same skills you'll need on the job.",
+                "Learn from professionals with deep expertise in AI, enterprise applications, cloud platforms, and business consulting, the same skills you'll need on the job.",
             },
             {
               icon: Zap,
               gradient: "from-[#ec4899] to-[#9333ea]",
               title: "40+ Hands-on Labs & 2 Capstone Projects",
               description:
-                "Extensive hands-on labs at every stage, culminating in two capstone projects — one on Agent development, one on RAG — to demonstrate sponsor-grade readiness.",
+                "Extensive hands-on labs at every stage, culminating in two capstone projects (one on Agent development, one on RAG) to demonstrate sponsor-grade readiness.",
             },
           ].map((usp, i) => {
             const Icon = usp.icon;

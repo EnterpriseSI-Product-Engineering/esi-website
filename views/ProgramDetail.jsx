@@ -1,17 +1,7 @@
 import Link from "next/link";
 import {
-  Users,
-  Target,
   CheckCircle2,
-  HelpCircle,
-  Sparkles,
-  BookOpen,
-  Award,
-  ShieldCheck,
   ArrowRight,
-  Layers,
-  Clock,
-  Briefcase,
   ChevronRight,
 } from "lucide-react";
 import { getProgram } from "@/data/programs";
@@ -21,13 +11,6 @@ import CourseUpdatesForm from "@/components/courses/CourseUpdatesForm";
 
 const linkClass =
   "font-semibold text-[#1569a9] underline underline-offset-4 hover:text-[#0d5a8f] inline-flex items-center gap-1";
-
-const SectionBadge = ({ icon: Icon, children }) => (
-  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1569a9]/10 border border-[#1569a9]/20 text-[#1569a9] text-xs font-semibold tracking-wide uppercase mb-3">
-    <Icon className="w-3.5 h-3.5" />
-    <span>{children}</span>
-  </div>
-);
 
 const ProgramDetail = ({ slug }) => {
   const program = getProgram(slug);
@@ -92,7 +75,6 @@ const ProgramDetail = ({ slug }) => {
           {/* 1. EXPLAINING THE ROLE FOR WHOM IT IS BUILT */}
           {/* ========================================================= */}
           <section id="role" className="scroll-mt-28 bg-[#f9f7ef]">
-            <SectionBadge icon={Target}>Step 1 · Target Role & Audience</SectionBadge>
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               The Role: {role.title}
             </h2>
@@ -111,8 +93,7 @@ const ProgramDetail = ({ slug }) => {
 
             {/* Who It Is Built For Grid */}
             <div className="mt-8">
-              <h3 className="text-lg font-bold text-neutral-900 mb-4 flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#1569a9]" />
+              <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 Who This Program Is Built For
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -142,8 +123,7 @@ const ProgramDetail = ({ slug }) => {
             {/* Core Responsibilities */}
             {role.responsibilities?.length > 0 && (
               <div className="mt-8">
-                <h3 className="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                  <Briefcase className="w-5 h-5 text-[#1569a9]" />
+                <h3 className="text-lg font-bold text-neutral-900 mb-3">
                   Key Responsibilities You Will Master
                 </h3>
                 <div className="rounded-xl border border-neutral-200/80 bg-[#f9f7ef] p-5 shadow-xs">
@@ -167,7 +147,6 @@ const ProgramDetail = ({ slug }) => {
           {/* 2. EXPLAINING THE PROGRAM */}
           {/* ========================================================= */}
           <section id="program" className="scroll-mt-28 border-t border-neutral-200 pt-12 bg-[#f9f7ef]">
-            <SectionBadge icon={BookOpen}>Step 2 · Program Architecture</SectionBadge>
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               About the Program
             </h2>
@@ -181,8 +160,7 @@ const ProgramDetail = ({ slug }) => {
 
             {/* Questions Solved / Burning Challenges */}
             <div className="mt-8">
-              <h3 className="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-[#1569a9]" />
+              <h3 className="text-lg font-bold text-neutral-900 mb-3">
                 Do you catch yourself asking any of these?
               </h3>
               <div className="space-y-2.5">
@@ -203,8 +181,7 @@ const ProgramDetail = ({ slug }) => {
             {/* Learning Methodology */}
             {programDetails.methodology?.length > 0 && (
               <div className="mt-8">
-                <h3 className="text-lg font-bold text-neutral-900 mb-4 flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#1569a9]" />
+                <h3 className="text-lg font-bold text-neutral-900 mb-4">
                   How the Program Works
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -225,8 +202,7 @@ const ProgramDetail = ({ slug }) => {
 
             {/* What you will be able to do / Key outcomes */}
             <div className="mt-8">
-              <h3 className="text-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#1569a9]" />
+              <h3 className="text-lg font-bold text-neutral-900 mb-3">
                 What You Will Be Able to Do
               </h3>
               <div className="rounded-xl border border-neutral-200/80 bg-[#f9f7ef] p-5 shadow-xs">
@@ -251,7 +227,6 @@ const ProgramDetail = ({ slug }) => {
           {/* 3. CURRICULUM */}
           {/* ========================================================= */}
           <section id="curriculum" className="scroll-mt-28 border-t border-neutral-200 pt-12 bg-[#f9f7ef]">
-            <SectionBadge icon={Layers}>Step 3 · Detailed Curriculum</SectionBadge>
             {program.curriculum ? (
               <Curriculum curriculum={program.curriculum} />
             ) : (
@@ -270,7 +245,6 @@ const ProgramDetail = ({ slug }) => {
           {/* 4. WHY CHOOSE US */}
           {/* ========================================================= */}
           <section id="why-choose-us" className="scroll-mt-28 border-t border-neutral-200 pt-12 bg-[#f9f7ef]">
-            <SectionBadge icon={ShieldCheck}>Step 4 · Enterprise Advantage</SectionBadge>
             <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
               Why Choose EnterpriseSI
             </h2>
@@ -285,10 +259,7 @@ const ProgramDetail = ({ slug }) => {
                   key={idx}
                   className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 shadow-xs hover:border-[#1569a9]/50 hover:shadow-md transition-all duration-200"
                 >
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9]">
-                      <Award className="w-5 h-5" />
-                    </span>
+                  <div className="mb-2">
                     <h3 className="font-bold text-neutral-900 text-base sm:text-lg">
                       {usp.title}
                     </h3>
@@ -334,8 +305,7 @@ const ProgramDetail = ({ slug }) => {
               </p>
 
               {program.curriculum && (
-                <div className="mt-4 flex items-center gap-2 text-sm font-medium text-neutral-700 bg-white/70 rounded-lg p-2.5 border border-neutral-200">
-                  <Clock className="w-4 h-4 text-[#1569a9]" />
+                <div className="mt-4 text-sm font-medium text-neutral-700 bg-white/70 rounded-lg p-2.5 border border-neutral-200">
                   <span>{program.curriculum.totalHours} hours of comprehensive training</span>
                 </div>
               )}

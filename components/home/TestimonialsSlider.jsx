@@ -5,48 +5,38 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const TESTIMONIALS = [
   {
-    tag: "ENTERPRISE AI",
-    outcome: "50% FASTER PILOT-TO-PROD",
-    body: "Our engineers didn’t just watch AI lectures—they went from core SDE patterns to shipping governed multi-agent workflows in live GPU sandboxes within six weeks.",
-    author: "Ananya Rao",
-    role: "VP of Engineering, FinScale Labs",
-    initials: "AR",
+    tag: "TEAM UPSKILLING",
+    body: "Most courses stop at toy notebooks. My team spent six weeks in the sandboxes debugging real agent failures, and we actually got our internal support triage bot into staging before the quarter ended.",
+    role: "AI SDE",
+    initials: "AS",
     accent: "#1569a9",
   },
   {
-    tag: "SDE → AI FDE",
-    outcome: "12-WEEK TRANSITION",
-    body: "Moving from backend SDE to Forward Deployed AI Engineer felt seamless. Implementing real eval pipelines and deploying directly with client teams changed my career.",
-    author: "Marcus Chen",
-    role: "Forward Deployed AI Engineer, Nexus Cloud",
-    initials: "MC",
+    tag: "CAREER TRANSITION",
+    body: "Coming from backend Java, I didn't know how to evaluate LLM outputs beyond eyeballing them. Building proper eval sets and sitting in on mock client scoping calls is what helped me land my FDE role.",
+    role: "AI FDE",
+    initials: "AF",
     accent: "#2563EB",
   },
   {
-    tag: "EDTECH LABS",
-    outcome: "3.4X LAB COMPLETION",
-    body: "Replacing static notebooks with adaptive AI-native EdTech sandboxes transformed how our builders learn. Every concept immediately turns into a working system.",
-    author: "Priya Nair",
-    role: "Head of Curriculum, Apex Academy",
-    initials: "PN",
+    tag: "HANDS-ON LABS",
+    body: "Our engineers used to drop off halfway through video-heavy AI trainings. Having pre-wired cloud labs meant people spent their time fixing prompts and tool calls instead of fighting local Python installs.",
+    role: "AI Engineering Lead",
+    initials: "EL",
     accent: "#1569a9",
   },
   {
-    tag: "GOVERNANCE",
-    outcome: "100% AUDIT-READY",
-    body: "Their embedded AI FDEs brought built-in guardrails and chain-of-custody tracking from day one—our compliance team signed off in record time.",
-    author: "David Lindqvist",
-    role: "CTO, ClearOps",
-    initials: "DL",
+    tag: "BUSINESS & OPS",
+    body: "I don't write code, so I was worried this would go over my head. The operator track showed me how to map our messy invoice process and spot where human sign-off actually needs to stay.",
+    role: "AI Business Operator",
+    initials: "BO",
     accent: "#2563EB",
   },
   {
-    tag: "AGENTIC OPS",
-    outcome: "4.2X DEPLOY VELOCITY",
-    body: "Having Forward Deployed Engineers pair with our product squad cut our RAG evaluation and production rollout timeline from quarters to weeks.",
-    author: "Sofia Alvarez",
-    role: "Director of AI Platform, LatticeFlow",
-    initials: "SA",
+    tag: "PILOT DELIVERY",
+    body: "Our first two RAG pilots stalled because security couldn't trace where answers came from. Having audit logs and source citations baked into the architecture got legal comfortable enough to approve the rollout.",
+    role: "AI Deployment Strategist",
+    initials: "DS",
     accent: "#1569a9",
   },
 ];
@@ -199,13 +189,13 @@ export default function TestimonialsSlider() {
         <div className="flex flex-col justify-between gap-4 pb-6 sm:pb-8 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.1] font-extrabold tracking-[-0.028em] text-[#0A221C]">
-              What Teams Say — Trusted by Leaders Who{" "}
+              Stories from People Who{" "}
               <span className="text-[#1569a9]">
-                Ship in Production
+                Build &amp; Ship
               </span>
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#475B55] max-w-xl">
-              Real feedback and measured outcomes from engineering leaders, product executives, and AI practitioners.
+              Honest feedback from engineers, strategists, and operators putting these workflows into practice.
             </p>
           </div>
 
@@ -293,9 +283,6 @@ export default function TestimonialsSlider() {
                   >
                     {item.tag}
                   </span>
-                  <span className="font-mono text-[9.5px] sm:text-[10px] font-semibold text-[#1569a9] bg-blue-50 px-2 py-0.5 rounded-full border border-[#1569a9]/15">
-                    {item.outcome}
-                  </span>
                 </div>
 
                 <blockquote className="mt-3.5 sm:mt-4 font-semibold text-[15px] sm:text-[17px] leading-[1.46] tracking-[-0.01em] text-[#0A221C]">
@@ -303,13 +290,8 @@ export default function TestimonialsSlider() {
                 </blockquote>
 
                 <div className="mt-4 sm:mt-5 border-t border-[#E2E5DF] pt-3.5 sm:pt-4 flex items-center justify-between">
-                  <div>
-                    <div className="font-bold text-[13.5px] sm:text-[14px] text-[#0A221C]">
-                      {item.author}
-                    </div>
-                    <div className="text-[11.5px] sm:text-[12px] text-[#475B55]">
-                      {item.role}
-                    </div>
+                  <div className="font-bold text-[13.5px] sm:text-[14px] text-[#0A221C]">
+                    {item.role}
                   </div>
                   <div
                     className="w-8 h-8 rounded-full flex items-center justify-center font-mono text-xs font-bold text-white shadow-xs shrink-0"

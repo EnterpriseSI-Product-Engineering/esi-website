@@ -127,9 +127,6 @@ export default function ExplorePlatform() {
               {/* Left Content Column */}
               <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#1569a9] bg-[#1569a9]/10 px-3 py-1 rounded-full mb-3">
-                    {current.badge}
-                  </span>
                   <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
                     {current.heading}
                   </h3>

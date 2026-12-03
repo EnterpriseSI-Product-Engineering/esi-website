@@ -1,6 +1,8 @@
 export { default as Hero } from "./Hero";
 export { default as AboutShortDesc } from "./AboutShortDesc";
 export { default as ExplorePlatform } from "./ExplorePlatform";
+export { default as CoursesOverview } from "./CoursesOverview";
+export { default as FDEGrowthGraph } from "./FDEGrowthGraph";
 export { default as TestimonialsSlider } from "./TestimonialsSlider";
 export { default as BookACall } from "./BookACall";
 export { default as Vision } from "./Vision";

@@ -1,66 +1,34 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Briefcase,
-  Check,
-  Code2,
-  Compass,
-  Rocket,
-  Users,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Check, Users } from "lucide-react";
 import { programs } from "@/data/programs";
-
-const icons = {
-  "ai-deployment-strategist": Briefcase,
-  "ai-forward-deployed-engineer": Rocket,
-  "ai-strategist-business-operator": Compass,
-  "ai-native-software-development": Code2,
-};
 
 const whyChooseUsPillars = [
   {
     title: "Enterprise Consulting Provenance",
     desc: "Derived directly from real Fortune 2000 client pilot turnarounds, not theoretical slides or toy examples.",
-    icon: ShieldCheck,
   },
   {
     title: "Monthly Updated Research & Stacks",
     desc: "Curricula refreshed monthly to integrate state-of-the-art models (Claude 3.7, DeepSeek, o3) and evolving agent runtimes.",
-    icon: Sparkles,
   },
   {
     title: "Practitioner-Led Live Cohorts",
     desc: "Learn directly from active Forward Deployed Engineers and AI transformation practitioners with live interactive Q&A.",
-    icon: Users,
   },
   {
     title: "Measurable ROI & Career Acceleration",
     desc: "Equip your teams with the exact technical and operational capabilities required to lead enterprise AI transformation.",
-    icon: ShieldCheck,
   },
 ];
 
 const CourseCard = ({ slug, title, summary, topics, audience }) => {
-  const Icon = icons[slug] ?? Compass;
-
   return (
     <Link
       href={`/courses/${slug}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-neutral-300/80 bg-[#f9f7ef] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1569a9]/50 hover:shadow-xl hover:shadow-[#1569a9]/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="relative overflow-hidden bg-gradient-to-br from-[#eff6ff] via-[#dbeafe] to-[#bfdbfe] p-6 sm:p-7 text-slate-900">
-        <Icon
-          className="absolute -right-6 -bottom-8 h-36 w-36 text-white/60 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transition-none"
-          aria-hidden="true"
-        />
-        <div className="relative flex items-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/70 text-[#1569a9]">
-            <Icon className="h-5 w-5" aria-hidden="true" />
-          </span>
-        </div>
-        <h3 className="relative mt-5 text-2xl font-bold leading-snug sm:min-h-[4.125rem]">
+        <h3 className="relative text-2xl font-bold leading-snug sm:min-h-[4.125rem]">
           {title}
         </h3>
       </div>
@@ -112,11 +80,13 @@ const Courses = () => {
         {/* Main Header */}
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
-            Courses & Enterprise Programs
+            Advance Your Career in{" "}
+            <span className="text-[#1569a9]">Applied Agentic AI</span>
           </h1>
           <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Role-specific, practitioner-led AI programs designed to transform enterprise teams
-            into elite AI builders, deployment strategists, and operational leaders.
+            Learn directly from practitioners through structured modules, live
+            AI labs, and real-world use cases, building the skills to design
+            workflows, ship intelligent agents, and deploy enterprise AI.
           </p>
         </div>
 
@@ -142,25 +112,17 @@ const Courses = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {whyChooseUsPillars.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 sm:p-7 shadow-xs hover:border-[#1569a9]/50 hover:shadow-md transition-all duration-200"
-                >
-                  <div className="flex items-center gap-3.5 mb-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1569a9]/10 text-[#1569a9]">
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    <h3 className="font-bold text-neutral-900 text-lg">{pillar.title}</h3>
-                  </div>
-                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </div>
-              );
-            })}
+            {whyChooseUsPillars.map((pillar, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl border border-neutral-200 bg-[#f9f7ef] p-6 sm:p-7 shadow-xs hover:border-[#1569a9]/50 hover:shadow-md transition-all duration-200"
+              >
+                <h3 className="font-bold text-neutral-900 text-lg mb-2">{pillar.title}</h3>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  {pillar.desc}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Bottom Call to Action Card */}
