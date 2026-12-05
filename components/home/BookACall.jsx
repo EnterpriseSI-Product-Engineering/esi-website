@@ -214,14 +214,13 @@ export default function BookACall() {
                     <div className="space-y-1.5">
                       <Label htmlFor="call-linkedin" className="text-xs font-semibold text-neutral-700 flex items-center gap-1.5">
                         <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-                        LinkedIn Profile *
+                        LinkedIn Profile (Optional)
                       </Label>
                       <Input
                         id="call-linkedin"
                         name="linkedin"
                         type="url"
                         placeholder="https://linkedin.com/in/username"
-                        required
                         className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>

@@ -9,9 +9,6 @@ import CourseHero from "@/components/courses/CourseHero";
 import Curriculum from "@/components/courses/Curriculum";
 import CourseUpdatesForm from "@/components/courses/CourseUpdatesForm";
 
-const linkClass =
-  "font-semibold text-[#1569a9] underline underline-offset-4 hover:text-[#0d5a8f] inline-flex items-center gap-1";
-
 const ProgramDetail = ({ slug }) => {
   const program = getProgram(slug);
 
@@ -270,23 +267,6 @@ const ProgramDetail = ({ slug }) => {
                 </div>
               ))}
             </div>
-
-            {/* Related Workshops or Tracks */}
-            {program.related && (
-              <div className="mt-8 rounded-xl border border-[#1569a9]/20 bg-[#eff6ff]/50 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#1569a9]">
-                    Complementary Track
-                  </p>
-                  <h4 className="font-semibold text-neutral-900 text-base">
-                    {program.related.label}
-                  </h4>
-                </div>
-                <Link href={program.related.href} className={linkClass}>
-                  Explore specialization <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            )}
           </section>
         </div>
 
@@ -321,12 +301,6 @@ const ProgramDetail = ({ slug }) => {
                 Enroll in Program
                 <ArrowRight className="w-4 h-4" />
               </Link>
-
-              <div className="mt-4 rounded-lg bg-blue-50/80 p-3 text-center text-xs text-neutral-600">
-                <Link href="/demo" className="font-semibold text-[#1569a9] underline">
-                  Enrolling a team or enterprise? Talk to an advisor &rarr;
-                </Link>
-              </div>
 
               {/* Quick Navigation Anchor Links */}
               <div className="mt-6 pt-5 border-t border-neutral-200">

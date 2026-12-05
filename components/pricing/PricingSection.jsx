@@ -79,7 +79,7 @@ const PLANS = [
   },
   {
     id: "custom",
-    name: "Custom",
+    name: "Enterprise Plan",
     badge: "Enterprise",
     tagline:
       "For organizations deploying AI at scale with dedicated infrastructure, security, and custom SLAs.",

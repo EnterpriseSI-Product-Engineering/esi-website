@@ -11,7 +11,7 @@ import { ArrowRight } from "lucide-react";
 export default function CTA() {
   const pathname = usePathname();
 
-  if (pathname === "/demo" || pathname === "/" || pathname?.startsWith("/courses")) {
+  if (pathname === "/demo" || pathname === "/" || pathname?.startsWith("/courses/")) {
     return null;
   }
 

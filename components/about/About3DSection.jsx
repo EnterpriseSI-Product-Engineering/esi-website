@@ -14,39 +14,39 @@ const SLIDES = [
     icon: LayoutDashboard,
     deckTitle: "Admin Panel & Analytics",
     deckDesc:
-      "Manage learners, content, labs, notes, assessments, and progress analysis.",
+      "Manage learners, labs, study notes, assessments, and batch progress.",
     headlinePrefix: "Unified ",
     headlineShimmer: "Admin Panel & Analytics",
     summary:
-      "Complete administrative visibility across your organization: track learner progress, manage labs, notes, and course content, and review assessment analytics in real time.",
+      "See what is happening across every batch: track who finished which lab, update notes and coursework, and review assessment scores in one place.",
     rows: [
       {
         label: "01 · Learners",
         tag: "Live Tracking",
         tagTone: "primary",
         title: "Progress & Analytics",
-        desc: "Monitor completion rates, cohort velocity, and individual learner milestones in real time.",
+        desc: "Check completion rates, cohort pace, and individual learner milestones.",
       },
       {
         label: "02 · Content",
         tag: "Labs & Notes",
         tagTone: "secondary",
         title: "Content, Labs & Notes",
-        desc: "Organize, publish, and update interactive labs, study notes, and curriculum modules.",
+        desc: "Organize, publish, and update hands-on labs, study notes, and modules.",
       },
       {
         label: "03 · Assessments",
         tag: "Evaluations",
         tagTone: "primary",
         title: "Assessment View",
-        desc: "Review learner submissions, automated rubric scores, and skill readiness benchmarks.",
+        desc: "Review learner submissions, rubric scores, and skill readiness.",
       },
       {
         label: "04 · Insights",
         tag: "Reports",
         tagTone: "secondary",
         title: "Progress Analysis",
-        desc: "Drill down into cohort-wide performance trends, engagement metrics, and skill gaps.",
+        desc: "Spot cohort-wide performance trends and where learners get stuck.",
       },
     ],
   },
@@ -58,39 +58,39 @@ const SLIDES = [
     icon: BookOpen,
     deckTitle: "RAG Hands-On Labs & Notes",
     deckDesc:
-      "Build hybrid retrieval pipelines alongside structured study notes.",
+      "Build search and retrieval pipelines alongside clear study notes.",
     headlinePrefix: "Mastering ",
     headlineShimmer: "RAG Labs & Study Notes",
     summary:
-      "Pair interactive retrieval-augmented generation labs with curated study notes covering chunking, embeddings, hybrid vector search, reranking, and grounded evaluation.",
+      "Pair hands-on retrieval labs with concise study notes covering document chunking, embeddings, hybrid search, reranking, and answer evaluation.",
     rows: [
       {
         label: "01 · Ingestion",
         tag: "Chunking",
         tagTone: "primary",
         title: "Document Pipelines",
-        desc: "Parse, chunk, and index enterprise PDFs, tables, and live knowledge bases.",
+        desc: "Parse, chunk, and index company PDFs, tables, and knowledge bases.",
       },
       {
         label: "02 · Retrieval",
         tag: "Hybrid RAG",
         tagTone: "secondary",
-        title: "Vector & Sparse Search",
-        desc: "Combine dense embeddings, BM25, and cross-encoder rerankers for high recall.",
+        title: "Vector & Keyword Search",
+        desc: "Combine vector embeddings, BM25, and rerankers for better recall.",
       },
       {
         label: "03 · Study Notes",
         tag: "Reference",
         tagTone: "primary",
         title: "Structured Study Notes",
-        desc: "Concise architectural guides, pattern breakdowns, and quick-reference sheets.",
+        desc: "Short architecture guides, pattern breakdowns, and quick-reference sheets.",
       },
       {
         label: "04 · Evaluation",
         tag: "Metrics",
         tagTone: "secondary",
         title: "Groundedness & Recall",
-        desc: "Measure faithfulness, context precision, and citation accuracy on real datasets.",
+        desc: "Check citation accuracy, context precision, and faithfulness on real data.",
       },
     ],
   },
@@ -102,83 +102,83 @@ const SLIDES = [
     icon: Network,
     deckTitle: "Ontologies & Playground",
     deckDesc:
-      "Design domain ontologies and test graph queries in an interactive playground.",
+      "Model business entities and test graph queries in a live playground.",
     headlinePrefix: "Building with ",
     headlineShimmer: "Ontologies & Playground",
     summary:
-      "Model enterprise entities, relationships, and semantic schemas through hands-on ontology labs and a live ontology playground for testing GraphRAG and reasoning.",
+      "Map out business entities, relationships, and rules through ontology labs and an interactive playground for testing GraphRAG.",
     rows: [
       {
         label: "01 · Modeling",
         tag: "Schemas",
         tagTone: "primary",
         title: "Domain Ontologies",
-        desc: "Define classes, relationships, constraints, and enterprise knowledge taxonomies.",
+        desc: "Define entities, relationships, constraints, and business taxonomies.",
       },
       {
         label: "02 · Playground",
         tag: "Interactive",
         tagTone: "secondary",
         title: "Ontology Playground",
-        desc: "Visually explore, query, and validate knowledge graphs in a live sandbox.",
+        desc: "Explore, query, and test knowledge graphs in a live sandbox.",
       },
       {
         label: "03 · GraphRAG",
         tag: "Context",
         tagTone: "primary",
-        title: "Graph-Grounded AI",
-        desc: "Connect structured ontologies with LLMs for deterministic, explainable reasoning.",
+        title: "Graph-Backed Answers",
+        desc: "Pair structured graphs with LLMs for repeatable, traceable answers.",
       },
       {
         label: "04 · Labs",
         tag: "Hands-On",
         tagTone: "secondary",
         title: "Applied Graph Labs",
-        desc: "Build end-to-end semantic search and entity resolution workflows in cloud labs.",
+        desc: "Build semantic search and entity-matching workflows in cloud labs.",
       },
     ],
   },
   {
     id: "multiagent-labs",
     eyebrow: "04 · Multi-Agent",
-    category: "/ Autonomous Systems",
+    category: "/ Agent Systems",
     duration: "Production",
     icon: Bot,
     deckTitle: "Multi-Agent Hands-On Labs",
     deckDesc:
-      "Orchestrate planners, tool-calling agents, memory, and guardrails.",
+      "Wire up planners, tool calls, shared state, and approval checks.",
     headlinePrefix: "Orchestrating ",
     headlineShimmer: "Multi-Agent Hands-On Labs",
     summary:
-      "Build and debug multi-agent systems in live sandboxes, from task decomposition and MCP tool integrations to shared agent memory, tracing, and human-in-the-loop guardrails.",
+      "Build and debug multi-agent workflows in live sandboxes—from splitting tasks and connecting MCP tools to tracing runs and adding human approvals.",
     rows: [
       {
         label: "01 · Workflows",
         tag: "DAGs",
         tagTone: "primary",
         title: "Agent Orchestration",
-        desc: "Design supervisor, router, and collaborative multi-agent execution graphs.",
+        desc: "Build supervisor, router, and multi-step execution flows.",
       },
       {
         label: "02 · Tooling",
         tag: "MCP",
         tagTone: "secondary",
         title: "Typed Tool Calling",
-        desc: "Wire deterministic APIs, sandboxed code execution, and automatic retry policies.",
+        desc: "Connect real APIs, sandboxed code execution, and retry handling.",
       },
       {
         label: "03 · Memory",
         tag: "State",
         tagTone: "primary",
         title: "Shared Agent Context",
-        desc: "Persist short-term state and long-horizon memory across collaborating agents.",
+        desc: "Keep short-term state and prior context across collaborating agents.",
       },
       {
         label: "04 · Governance",
         tag: "Traces",
         tagTone: "secondary",
         title: "Evals & Guardrails",
-        desc: "Inspect execution traces, enforce approval gates, and validate reliability at scale.",
+        desc: "Inspect run traces, add human sign-off gates, and test reliability.",
       },
     ],
   },
@@ -240,8 +240,8 @@ export default function About3DSection({ className = "" }) {
             <strong className="font-semibold text-neutral-900">
               Forward Deployed Engineers (AI FDEs)
             </strong>{" "}
-            embed alongside your teams, combining adaptive learning systems,
-            governed agentic workflows, and instant cloud sandboxes.
+            work directly with your teams—pairing practical labs, clear study
+            notes, and cloud sandboxes to ship working AI systems.
           </p>
         </div>
 

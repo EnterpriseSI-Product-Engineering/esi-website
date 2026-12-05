@@ -3,85 +3,107 @@
     "slug": "ai-deployment-strategist",
     "pathway": "Business + Technology",
     "title": "AI Deployment Strategist",
-    "summary": "Learn to identify enterprise AI opportunities, design AI adoption strategies and translate business requirements into actionable AI initiatives. Develop the consulting, solutioning and deployment capabilities needed to drive AI transformation.",
+    "summary": "An intensive, 80-hour learning experience designed to develop professionals who can bridge business needs and AI engineering to deliver real-world enterprise AI solutions.",
     "role": {
       "title": "AI Deployment Strategist",
-      "subtitle": "From AI opportunities to enterprise AI implementation.",
-      "overview": "The enterprise AI landscape is moving beyond experimentation towards implementation. The AI Deployment Strategist plays an important role in ensuring that AI initiatives are connected to actual business priorities rather than becoming isolated technology experiments, bridging business stakeholders and technical implementation teams while measuring outcomes and ROI.",
+      "subtitle": "Build, Architect and Deploy Enterprise-Ready AI Solutions",
+      "overview": "As organisations move from AI experimentation to enterprise-wide adoption, they need professionals who can identify high-value AI opportunities, architect intelligent systems, build AI agents and RAG applications, and take solutions into production. This programme covers the end-to-end AI implementation lifecycle — from use-case discovery and solution design to development, testing, deployment, governance and post-production optimisation.",
       "builtFor": [
         {
-          "title": "Business & Technology Consultants",
-          "desc": "Management, strategy, and technology consultants guiding enterprise AI transformation and advisory engagements."
+          "title": "Software Developers and Engineers",
+          "desc": "Looking to build AI agents, RAG applications and AI-powered software solutions."
         },
         {
-          "title": "Business Analysts & Functional Consultants",
-          "desc": "Professionals evaluating business processes, identifying AI automation opportunities, and authoring actionable AI initiatives."
+          "title": "Solution & Technical Architects",
+          "desc": "Seeking to design scalable, secure and production-ready AI systems."
         },
         {
-          "title": "Solution Architects & Technology Managers",
-          "desc": "Leaders aligning AI solution architecture, technology selection, and pilot execution with measurable business outcomes."
+          "title": "AI/ML Engineers & Data Scientists",
+          "desc": "Looking to advance into agentic AI engineering and enterprise implementation."
         },
         {
-          "title": "Digital Transformation, Project & Delivery Managers",
-          "desc": "Delivery leaders and aspiring AI strategists driving AI adoption roadmaps, governance, and pilot-to-production rollouts."
+          "title": "Cloud, DevOps & Infrastructure Engineers",
+          "desc": "Interested in AI infrastructure, deployment and scaling."
+        },
+        {
+          "title": "Technology Consultants & Transformation Pros",
+          "desc": "Working on enterprise AI adoption and implementation."
+        },
+        {
+          "title": "Project Managers & Engineering Leaders",
+          "desc": "Involved in AI solution delivery, transformation and technical execution."
+        },
+        {
+          "title": "Aspiring FDEs & AI Deployment Strategists",
+          "desc": "Looking to develop end-to-end AI implementation capabilities."
         }
       ],
       "responsibilities": [
-        "Identify where AI can create measurable business value",
-        "Translate business challenges into AI opportunities",
-        "Evaluate the feasibility and impact of AI solutions",
-        "Develop AI adoption and implementation roadmaps",
-        "Bridge business stakeholders and technical implementation teams",
-        "Measure AI implementation outcomes and ROI"
+        "Apply foundational concepts of Generative AI, LLMs, SLMs, embeddings, transformers and model selection",
+        "Design and build single-agent and multi-agent systems using modern agent development frameworks and tools",
+        "Build MCP servers and integrations, context engineering, agentic memory and A2A protocols",
+        "Build enterprise RAG pipelines including Hybrid RAG, GraphRAG, Agentic RAG and Multimodal RAG",
+        "Use AI coding assistants and agents across architecture, testing, deployment and incident management",
+        "Apply well-architected principles, AI governance, security, evaluation, observability and cost optimisation",
+        "Explore cloud and on-premise AI infrastructure, open-weight models and deployment across AWS, Azure and GCP",
+        "Discover business use cases, redesign processes, plan pilots, develop proposals and measure outcomes"
       ]
     },
     "programDetails": {
-      "tagline": "From AI opportunities to enterprise AI implementation.",
-      "overview": "Artificial Intelligence is rapidly changing how organizations operate, compete and deliver value. However, identifying AI opportunities and successfully translating them into real business outcomes requires more than an understanding of AI tools. The AI Deployment Strategist Program develops professionals who can evaluate business processes, formulate AI adoption strategies, and guide organizations through AI pilots, implementation and value realization by combining AI concepts, business frameworks, enterprise use cases, consulting methodologies and practical exposure to Agentic AI applications.",
+      "tagline": "Build, Architect and Deploy Enterprise-Ready AI Solutions",
+      "overview": "The AI Deployment Strategist Programme is an intensive, 80-hour learning experience designed to develop professionals who can bridge business needs and AI engineering to deliver real-world enterprise AI solutions. Through instructor-led sessions, 40 hands-on labs, practical case studies and two capstone projects, participants gain exposure to modern AI frameworks, tools, architectures and implementation practices used across enterprise environments.",
       "methodology": [
         {
-          "title": "Practitioner-Led Sessions",
-          "desc": "Instructor-led sessions with industry practitioners grounded in real enterprise AI implementations."
+          "title": "Instructor-Led Sessions",
+          "desc": "Practitioner-led sessions, technical demonstrations, practical exercises and enterprise case studies."
         },
         {
-          "title": "Enterprise Use Cases & Case Studies",
-          "desc": "Analyze enterprise AI use cases, case studies, and business-focused AI demonstrations."
+          "title": "40 Hands-On Labs",
+          "desc": "Build single-agent and multi-agent apps, MCP integrations, RAG pipelines and AI coding workflows."
         },
         {
-          "title": "Practical Exercises & Assignments",
-          "desc": "Hands-on exercises in AI opportunity discovery, business case modeling, and adoption roadmapping."
+          "title": "2 Capstone Projects",
+          "desc": "Design and demonstrate an AI Agent Development project and a RAG Application Development project."
         },
         {
-          "title": "Agentic AI & Playground Access",
-          "desc": "Exposure to Agentic AI tools and applications with AI Playground access for experimentation and practice."
+          "title": "Sponsor-Grade Evaluation",
+          "desc": "Includes sponsor-grade demonstration, project handover artefacts, skills interview and post-assessment."
         }
       ],
       "keyOutcomes": [
-        "Conduct AI opportunity discovery workshops and identify business processes suitable for AI automation",
-        "Develop AI adoption strategies, business cases, and transformation roadmaps",
-        "Evaluate AI solutions for business applicability, solution architecture, and technology selection",
-        "Collaborate with AI engineering teams on solution design and support AI pilot planning and implementation",
-        "Understand AI governance, risk, responsible AI considerations, and present AI business cases with measurable ROI"
+        "Understand the AI Engineering Landscape: Apply foundational concepts of Generative AI, LLMs, SLMs, embeddings, transformers and model selection.",
+        "Design and Build AI Agents: Develop single-agent and multi-agent systems using modern agent development frameworks and tools.",
+        "Work with MCP and Agentic Architectures: Build MCP servers and integrations, understand agent collaboration, context engineering, agentic memory and A2A protocols.",
+        "Develop Enterprise RAG Applications: Build retrieval pipelines and explore advanced approaches such as Hybrid RAG, GraphRAG, Agentic RAG and Multimodal RAG.",
+        "Apply AI Across the Software Development Lifecycle: Use AI coding assistants and agents for application development, architecture, testing, deployment and incident management.",
+        "Design Production-Ready AI Systems: Apply well-architected principles, AI governance, security, evaluation, observability and cost optimisation practices.",
+        "Understand AI Infrastructure and Deployment: Explore cloud and on-premise AI infrastructure, open-weight models, inference technologies and deployment across AWS, Azure and Google Cloud environments.",
+        "Identify and Deliver Enterprise AI Opportunities: Discover business use cases, redesign processes, plan pilots, develop implementation proposals and measure business outcomes.",
+        "Demonstrate Practical Capability: Build and present AI Agent and RAG capstone projects, supported by assessment and skills evaluation."
       ]
     },
     "questions": [
-      "Where can AI create measurable business value in our enterprise?",
-      "How do I translate business challenges into actionable AI opportunities?",
-      "How do I evaluate the feasibility, architecture, and ROI of AI solutions?",
-      "How do I bridge business stakeholders and technical implementation teams?"
+      "How do I bridge business needs and AI engineering to deliver enterprise AI solutions?",
+      "How do I design and build production-ready AI agents, MCP servers, and RAG applications?",
+      "How do I evaluate cloud, on-premises, and open-weight AI infrastructure and deployment?",
+      "How do I discover use cases, plan pilots, and measure AI ROI and governance?"
     ],
     "audience": [
-      "AI consultants",
-      "Technology professionals",
-      "Business analysts",
-      "Solution architects",
-      "Aspiring AI strategists"
+      "Software developers and engineers",
+      "Solution and technical architects",
+      "AI/ML engineers and data scientists",
+      "Cloud, DevOps and infrastructure engineers",
+      "Technology consultants and digital transformation professionals",
+      "Project managers and engineering leaders",
+      "Aspiring FDEs and AI Deployment Strategists"
     ],
     "topics": [
-      "Identifying enterprise AI opportunities and assessing business processes",
-      "Designing AI adoption strategies, business cases, and transformation roadmaps",
-      "AI solution architecture, technology selection, and pilot evaluation",
-      "AI governance, risk, responsible AI, and ROI measurement"
+      "Agentic AI Engineering and LLM Concepts (52 hrs)",
+      "Autonomous Software Development with AI SDLC Assistants (10 hrs)",
+      "Well-Architected AI on Cloud (4 hrs)",
+      "AI Infrastructure across AWS, GCP, Azure & On-Prem (4 hrs)",
+      "Selling and Delivering AI Products and Solutions (8 hrs)",
+      "Capstone Projects — AI Agent & RAG Development (2 hrs)"
     ],
     "related": {
       "label": "Consulting Mindset Workshop (24 hrs)",
@@ -89,30 +111,30 @@
     },
     "whyChooseUs": [
       {
-        "title": "Practitioner-Led Enterprise Learning",
-        "desc": "Practitioner-led learning with exposure to real enterprise AI implementations rather than theory alone."
+        "title": "5,000+ Professionals Trained",
+        "desc": "More than 5,000 professionals trained through AI and technology learning programmes at scale."
       },
       {
-        "title": "Business + Technology Integrated",
-        "desc": "Business and technology perspectives integrated into one cohesive learning pathway."
+        "title": "4+ Years of Curriculum Evolution",
+        "desc": "Continuously updated over 4+ years to reflect the latest AI technologies, tools, frameworks and enterprise practices."
       },
       {
-        "title": "Agentic AI & Enterprise Use Cases",
-        "desc": "Direct exposure to Agentic AI applications, enterprise use cases, and consulting methodologies."
+        "title": "40 Hands-on Labs & 2 Capstones",
+        "desc": "Practical exposure through 40 structured labs and two capstone projects in AI Agent and RAG application development."
       },
       {
-        "title": "Hands-On AI Playground",
-        "desc": "Experiment and practice in our AI Playground designed around practical business outcomes."
+        "title": "Enterprise Implementation Perspective",
+        "desc": "Go beyond prototypes: master architecture, security, governance, infrastructure, deployment, cost optimisation and post-production operations."
       }
     ],
-    "curriculumKey": "engineer",
+    "curriculumKey": "strategist",
     "overview": {
       "track": "strategy",
       "trackLabel": "Business + Tech",
-      "duration": "Strategy Track",
+      "duration": "80 Hours · 40 Labs",
       "highlights": [
-        "Opportunity Discovery",
-        "Adoption Roadmaps"
+        "40 Hands-on Labs",
+        "2 Capstone Projects"
       ]
     }
   },
