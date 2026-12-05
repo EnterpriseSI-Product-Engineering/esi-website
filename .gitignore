@@ -78,3 +78,6 @@ support-doc
 
 docs/
 .agents
+.gemini/
+.impeccable/
+Redeploy
