@@ -46,15 +46,29 @@ const CHAPTERS = [
   {
     id: 0,
     label: "Chapter 1",
-    title:
-      "AI Rapid Skilling for business & technical practitioners powered by our Agentic AI Playground",
+    renderTitle: (isFront) => {
+      const cls = isFront ? "kinetic-shimmer font-black" : "text-[#1569a9] font-black";
+      return (
+        <>
+          <span className={cls}>AI Rapid Skilling</span> for business &amp;
+          technical practitioners powered by our{" "}
+          <span className={cls}>Agentic AI Playground</span>
+        </>
+      );
+    },
     startIndex: 0,
   },
   {
     id: 1,
     label: "Chapter 2",
-    title:
-      "Enable your enterprise with our use cases implementation accelerators",
+    renderTitle: (isFront) => (
+      <>
+        Enable your enterprise with our{" "}
+        <span className={isFront ? "kinetic-shimmer font-black" : "text-[#1569a9] font-black"}>
+          use cases implementation accelerators
+        </span>
+      </>
+    ),
     startIndex: 3,
   },
 ];
@@ -181,7 +195,7 @@ export default function HeroSlider() {
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-8 items-center">
           {/* Left Stacked 2-Chapter Deck */}
           <aside className="relative z-20 flex flex-col justify-center">
-            <div className="relative w-[260px] sm:w-[280px] mx-auto lg:mx-0 h-[350px] sm:h-[370px]">
+            <div className="relative w-[280px] sm:w-[310px] mx-auto lg:mx-0 h-[270px] sm:h-[290px]">
               {CHAPTERS.map((ch) => {
                 const isFront = activeChapter === ch.id;
                 return (
@@ -197,14 +211,14 @@ export default function HeroSlider() {
                       }
                     }}
                     aria-label={ch.label}
-                    className={`absolute left-0 right-0 h-[240px] sm:h-[260px] rounded-[22px] border p-5 sm:p-6 flex items-start cursor-pointer transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
+                    className={`absolute left-0 right-0 rounded-[22px] border p-5 sm:p-6 cursor-pointer transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
                       isFront
-                        ? "top-[110px] translate-x-[10px] scale-100 z-30 opacity-100 bg-gradient-to-br from-[#f7faff] to-[#ebf3ff] border-[#1569a9]/45 shadow-[0_24px_48px_rgba(21,105,169,0.14)]"
+                        ? "top-[95px] translate-x-[10px] scale-100 z-30 opacity-100 bg-gradient-to-br from-[#f7faff] to-[#ebf3ff] border-[#1569a9]/45 shadow-[0_24px_48px_rgba(21,105,169,0.14)]"
                         : "top-0 -translate-x-1 scale-95 z-10 opacity-95 bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] border-[#1569a9]/25 shadow-[0_14px_28px_rgba(21,105,169,0.07)]"
                     }`}
                   >
                     <h1 className="text-[17px] sm:text-[20px] font-extrabold leading-[1.28] tracking-tight text-neutral-900">
-                      {ch.title}
+                      {ch.renderTitle(isFront)}
                     </h1>
                   </div>
                 );
