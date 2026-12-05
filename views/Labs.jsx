@@ -4,7 +4,7 @@ import WhyTrainLabs from "../components/labs/WhyTrainLabs";
 
 const Labs = () => {
   return (
-    <div className="py-30">
+    <div className="w-full bg-[#f9f7ef] min-h-screen py-30">
       <LabsHero />
       <LabsList />
       <WhyTrainLabs />

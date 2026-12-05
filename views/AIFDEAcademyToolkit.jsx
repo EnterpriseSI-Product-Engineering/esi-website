@@ -39,7 +39,7 @@ const keyQuestions = [
 
 const AIFDEAcademyToolkit = () => {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
       <div className="max-w-3xl mx-auto mt-4 sm:mt-8 md:mt-12">
         {/* Back Link */}
         <Link
@@ -117,7 +117,7 @@ const AIFDEAcademyToolkit = () => {
             {toolkitFeatures.map((feat, index) => (
               <div
                 key={index}
-                className="p-5 rounded-xl border border-neutral-200 bg-neutral-50/50"
+                className="p-5 rounded-xl border border-neutral-200 bg-[#f2efe4]/50"
               >
                 <h4 className="text-base font-bold text-neutral-900 mb-1.5">
                   {feat.title}

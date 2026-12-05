@@ -22,8 +22,8 @@ const innovations = [
   {
     id: 3,
     title: "AI Deployment Strategist - Sharpening the Consulting Mindset - Workshop - 24 hrs",
-    gradient: "from-emerald-600 to-teal-500",
-    hoverGradient: "group-hover:from-emerald-600 group-hover:to-teal-500",
+    gradient: "from-blue-600 to-cyan-500",
+    hoverGradient: "group-hover:from-blue-600 group-hover:to-cyan-500",
     link: "/thought-leadership/product-innovation/ai-deployment-strategist-workshop",
   },
   {
@@ -57,8 +57,8 @@ const innovations = [
   {
     id: 8,
     title: "AI Forward Deployed Engineering Academy Toolkit for AI Talent Factory",
-    gradient: "from-teal-600 to-emerald-500",
-    hoverGradient: "group-hover:from-teal-600 group-hover:to-emerald-500",
+    gradient: "from-cyan-600 to-blue-500",
+    hoverGradient: "group-hover:from-cyan-600 group-hover:to-blue-500",
     link: "/thought-leadership/product-innovation/ai-fde-academy-toolkit-talent-factory",
   },
   {
@@ -107,7 +107,7 @@ const getSlideInitial = (index) => {
 
 const ProductInnovation = () => {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28 overflow-hidden">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28 overflow-hidden">
       <Motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}

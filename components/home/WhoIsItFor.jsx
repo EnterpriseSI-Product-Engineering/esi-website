@@ -43,7 +43,7 @@ export default function WhoIsItFor() {
                 <h3 className="text-xl tracking-tight">L&amp;D Teams</h3>
                 <p className="text-muted-foreground max-w-xs text-base">
                   Enhance learning programs with interactive, on-demand
-                  support—clearing doubts instantly during training and
+                  support, clearing doubts instantly during training and
                   onboarding sessions.
                 </p>
               </div>

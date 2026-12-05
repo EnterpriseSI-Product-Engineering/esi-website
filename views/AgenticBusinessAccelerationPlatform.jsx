@@ -6,7 +6,7 @@ const agendas = [
     title: "Learn",
     highlight: "Agentic AI Playground & Skilling Programs",
     desc: "Via our Agentic AI Playground & Skilling programs.",
-    badge: "bg-blue-100 text-blue-800",
+    badge: "bg-blue-100 text-[#1569a9]",
   },
   {
     step: "2",
@@ -20,7 +20,7 @@ const agendas = [
     title: "Pilot & Test Drive",
     highlight: "AI Coach & Pilot Accelerators",
     desc: "Via our AI Coach Service & Agentic Pilot Accelerators.",
-    badge: "bg-emerald-100 text-emerald-800",
+    badge: "bg-blue-100 text-[#1569a9]",
   },
   {
     step: "4",
@@ -45,7 +45,7 @@ const enterprisePoints = [
   {
     goal: "Identify Agentic AI use cases and execute pilot implementations",
     text: 'Our "Pilot & Test drive" solutions may be a good start point. Leverage our AI Coaches & Pilot Accelerators to reduce lead time, cost & efforts on Pilots by 50% or more.',
-    borderColor: "border-emerald-600",
+    borderColor: "border-[#1569a9]",
   },
   {
     goal: "Deploy Agentic apps in production",
@@ -113,7 +113,7 @@ const AgenticBusinessAccelerationPlatform = () => {
           </p>
 
           {/* Simple Diagram */}
-          <div className="my-8 p-4 sm:p-6 rounded-2xl bg-neutral-50 border border-neutral-200">
+          <div className="my-8 p-4 sm:p-6 rounded-2xl bg-[#f2efe4] border border-neutral-200">
             <div className="flex items-center justify-between mb-4 sm:mb-6 pb-3 border-b border-neutral-200">
               <span className="text-xs font-bold uppercase tracking-wider text-[#1569a9]">
                 Transformation Loop Diagram
@@ -127,7 +127,7 @@ const AgenticBusinessAccelerationPlatform = () => {
               {agendas.map((item) => (
                 <div
                   key={item.step}
-                  className="p-3.5 sm:p-4 rounded-xl border bg-white shadow-2xs relative flex flex-col justify-between"
+                  className="p-3.5 sm:p-4 rounded-xl border bg-[#f9f7ef] shadow-2xs relative flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">

@@ -54,10 +54,10 @@ export const TracingBeam = ({
               delay: 0.5,
             }}
             animate={{
-              backgroundColor: scrollYProgress.get() > 0 ? "white" : "rgb(34 197 94)", // emerald-500
-              borderColor: scrollYProgress.get() > 0 ? "white" : "rgb(22 163 74)", // emerald-600
+              backgroundColor: scrollYProgress.get() > 0 ? "white" : "rgb(59 130 246)",
+              borderColor: scrollYProgress.get() > 0 ? "white" : "rgb(21 105 169)",
             }}
-            className="h-2 w-2 rounded-full border border-neutral-300 bg-white" />
+            className="h-2 w-2 rounded-full border border-neutral-300 bg-[#f9f7ef]" />
         </motion.div>
         <svg
           viewBox={`0 0 20 ${svgHeight}`}

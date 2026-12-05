@@ -72,6 +72,12 @@ dist-ssr
 .qodo
 
 .vercel
+support-doc
+.gemini
+.impeccable/
+
+docs/
+.agents
 .gemini/
 .impeccable/
 Redeploy

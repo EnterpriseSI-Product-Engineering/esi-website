@@ -18,7 +18,7 @@ import FocusAreas from "@/components/products/FocusAreas";
 
 const AgenticAIBusinessPilotAccelerators = () => {
   return (
-    <div className="container mx-auto py-20 md:py-32 px-4">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto py-20 md:py-32 px-4">
       <div className="max-w-6xl mx-auto text-center pt-8 md:pt-14 pb-12 md:pb-16">
         <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 md:mb-8 rounded-full bg-slate-100 border border-slate-200">
           <Sparkles className="w-4 h-4 text-esi-primary" />

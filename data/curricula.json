@@ -1,0 +1,761 @@
+{
+  "operator": {
+    "totalHours": 40,
+    "outcomes": [
+      "Learners understand how current generation of AI works, how it can disrupt business & societal practices, processes & careers and how to prepare for a AI driven future",
+      "Learners understand in particular about how to work with AI Agents, security, governance & risk aspects and how to make Agents work for business (incl best fit use cases)",
+      "Learners understand how to find new use cases and create a TO-BE Agentic process design for these use cases",
+      "Learners will understand how to sell and deliver / implement AI products & solutions"
+    ],
+    "highlights": [
+      "Around 20 demos, including video, tool, prompting and agent demos",
+      "2 to 3 hours of Q&A and doubt clearing",
+      "Exercises, AI use case ideation and spec writing",
+      "Labs on prompt engineering and building AI Agents without code"
+    ],
+    "stages": [
+      {
+        "modules": [
+          {
+            "title": "Artificial General Intelligence (AGI)/ Generative AI (GenAI) with Foundation Models (FMs)",
+            "hours": 3,
+            "topics": [
+              "Artificial Intelligence and Machine Learning",
+              "Natural Language Processing",
+              "Business AI Framework - Finding business use cases for GenAI / AGI application",
+              "Use cases for specific industries and horizontals - Machine Learning, Natural Language processing",
+              "Pre-trained LLMs & Multimodal LLMs",
+              "LLM Mechanics: Tokenization, Context Window, Embeddings, Token generation"
+            ]
+          },
+          {
+            "title": "Working with LLMs",
+            "hours": 10,
+            "topics": [
+              "Artificial General Intelligence vs Classic ML",
+              "Use cases for specific industries and horizontals - Generative AI, Agentic AI",
+              "Zero shot, one shot, few shot prompting / Prompt Engineering",
+              "Meta prompting with examples",
+              "Lab: Advanced Prompt Engineering",
+              "Fine-tuning LLMs for business needs & Domain adapted LLMs",
+              "Retrieval Augmented Generation (RAG) for knowledge / information querying / availability (static & dynamic, real time)",
+              "AI Copilots & Chatbots",
+              "AI Wrappers and how General AI Agents like Manus AI works",
+              "Agents using browser, controlling local computer",
+              "Deep research using Agents",
+              "Reasoning in AI Agents and use of Reasoning models",
+              "Agentic AI/AI Agents, Agentic Workflows: Reflection, Tool Use, Planning, Multi-agent Collaboration",
+              "AI Infrastructure for Generative AI / Foundation Models & AI Agents: Planning, Economics",
+              "Building and using Knowledge Graphs and GraphRAG with LLMs",
+              "Text-to-SQL for conversational analytics and interacting with databases, with LLMs",
+              "Building AI Agents without code - Demo",
+              "Evaluation and performance benchmarking - LLMs on various tasks, AI Agents and RAG apps",
+              "LLM & AI Agent Cost / Pricing",
+              "Artificial General & Super Intelligence & the new Robotics Revolution powered by Foundation models"
+            ]
+          },
+          {
+            "title": "AI Agents / Agentic AI",
+            "hours": 15,
+            "topics": [
+              "Deepdive into AI Agent Design patterns with demos and hands-on labs - Reflection, Tool Use, Planning, Multi-agent Collaboration",
+              "Agentic Memory: Semantic, Episodic, Procedural",
+              "Model context protocol (MCP) Servers and its applications for data & process Integrations with Agents",
+              "Agentic Document Workflows (ADW)",
+              "Agentic Object Detection",
+              "Evaluation agents and self-adapting evaluations",
+              "Lab: Building business apps using Vibe Coding",
+              "Generating high quality synthetic data with agentic pipelines",
+              "Lessons learnt on Enterprise AI Agent deployments at scale",
+              "Creating ROI from Enterprise AI Agent Implementation",
+              "Agentic AI use cases for Product and application development",
+              "Agentic RAG",
+              "Demo: AI Copilot for Internal Auditors",
+              "Demo: AI Copilot for Accountants",
+              "Demo: AI Copilot for Insurance Brokers / Sales",
+              "Demo: Product info & guided discovery chatbot",
+              "Walkthrough: Building a ITSM Agent",
+              "Working with AI on local laptop - controlling browser, keystrokes and mouseclicks",
+              "Spreadsheet AI - MS Excel, Google Office Suite, Quadratic",
+              "Lab: Build AI Agent and RAG App without coding",
+              "Lab: AI Agent use case discovery & detailing (spec writing)"
+            ]
+          },
+          {
+            "title": "Responsible AI & AI Regulations",
+            "hours": 2,
+            "topics": [
+              "AI Ethics, Risk & Governance via Responsible AI framework and AI Safety via Guardrails",
+              "AI Regulations: EU AI Act, California AI Bill, others",
+              "AI Risk Management",
+              "Constitutional AI and Sovereign AI"
+            ]
+          },
+          {
+            "title": "Deepdive into AI Use cases",
+            "hours": 5,
+            "topics": [
+              "Generative and Agentic AI in Banking & Financial Services",
+              "Generative and Agentic AI in Insurance",
+              "Generative and Agentic AI in Retail & Ecommerce",
+              "Generative and Agentic AI in IT Service Management",
+              "Generative and Agentic AI in Media & Entertainment",
+              "Generative and Agentic AI in Finance & Accounting, Auditing",
+              "Generative and Agentic AI in Supply Chain & Manufacturing",
+              "Generative and Agentic AI in Marketing & Sales",
+              "Generative and Agentic AI in Customer Service",
+              "Generative and Agentic AI in HR"
+            ]
+          },
+          {
+            "title": "Selling & delivering AI Products & Solutions",
+            "hours": 5,
+            "topics": [
+              "Roles & Responsibilities - AI Implementation / Lifecycle projects (AI FDE, Deployment Strategist, etc)",
+              "Analyzing FDE JDs from OpenAI, Anthropic, Google, Microsoft, AWS, Palantir",
+              "AI Consulting mindset: Various Hats, One hat at a time, Switching Hats",
+              "Insights on AI Strategy, Solutions, Delivery from McKinsey, BCG, Bain, Gartner, IDC, Forrester, Big 4s, CBInsights, Others",
+              "AI frameworks from top 5 Strategy consulting firms, Harvard/MIT/Stanford/LSE, World Bank, other prestigious institutions",
+              "Proprietary AI Frameworks & Methodologies developed by Trainer(s) in-house",
+              "Business Process Re-engineering / re-design with application of AI Agents",
+              "Change management: AS-IS to TO-BE Agentic Process",
+              "Business AI Frameworks",
+              "Sovereign AI: A Key component of Customer proposals & solutioning, implementation",
+              "Finding AI opportunities / use case discovery",
+              "Key AI Services & converting opportunities",
+              "Pilots & implementations",
+              "Post production operations & ROI calculation",
+              "Role Play/Case Method: Selling AI services to a Fintech Enterprise starting with Pilot",
+              "Role Play/Case Method: Pilot Design, Delivery plan creation, post go-live stage planning, outcome measurement",
+              "Role Play/Case Method: Proposal & estimation for AI Implementation: Sprint wise",
+              "Role Play/Case Method: Evaluation metrics and User acceptance testing, security approval for production go-live",
+              "Role Play/Case Method: Setting up AI Governance, Risk & Compliance processes for a Fintech customer",
+              "Role Play / Case Method: Pricing strategies for Agentic AI & RAG Implementations",
+              "Role Play / Case Method: Consulting customers on TCO of AI Implementations and operations"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "engineer": {
+    "totalHours": 80,
+    "outcomes": [
+      "Participants should be able to understand the E2E Agent Development Lifecycle from use case discovery , design, development, testing to deployment and post production operations & optimization",
+      "Participants will be able to build AI Agents (multi-agent systems) and RAG Apps hands-on",
+      "Key Architectural principles / practices on specific technical topics will be covered"
+    ],
+    "highlights": [
+      "Hands-on labs across agents, MCP, RAG, evaluation and AI coding assistants",
+      "Case studies and role plays on selling and delivering AI",
+      "2 capstone projects on Agents and RAG"
+    ],
+    "stages": [
+      {
+        "title": "Agentic AI Engineering & LLM Concepts",
+        "hours": 52,
+        "tools": "LLMs (Anthropic Claude, OpenAI, Google Gemini, Deepseek, Kimi k2, Minimax, GLM, Qwen), Google ADK, AWS Strands SDK, LangGraph, Langflow / n8n.io, AWS Bedrock, Google Enterprise Agent platform, Azure AI Foundry, Databricks, Evals & Observability frameworks, AI Governance Frameworks",
+        "modules": [
+          {
+            "title": "Overview of Generative AI and LLMs",
+            "hours": 6,
+            "topics": [
+              "What is a Forward Deployed Engineer / Architect",
+              "Artificial Intelligence and Machine Learning",
+              "Key types of Machine Learning: Supervised & Unsupervised Learning",
+              "Basics of Deep Neural Network & Transformer Architecture",
+              "Natural Language Processing & Generative AI",
+              "Categories of LLMs & LLM selection criteria",
+              "LLM Mechanics: Tokens, Embeddings, Context Window, Parameters, Hyperparameters, Hallucinations, Inference & training for LLM development",
+              "Mixture of Experts Model Architecture",
+              "Quiz / Assessment and Q&A"
+            ],
+            "labs": [
+              "Multimodal Embedding",
+              "Subword tokenization"
+            ]
+          },
+          {
+            "title": "AI Agents & MCP Servers: Deepdive",
+            "hours": 16,
+            "topics": [
+              "Overview of AI Agents / Agentic AI & role of LLMs / SLMs",
+              "Tool use / function calling",
+              "Overview of LangChain and LangGraph for Agent Building",
+              "MCP Servers - connecting AI Agents to 3rd party apps",
+              "MCP Client & MCP Host",
+              "Business use cases of AI Agents across Industries and Horizontals / Functions incl Vertical AI Agents",
+              "Technical use cases of AI Agents (in SDLC automation)",
+              "MCP Server Security",
+              "Step-by-step - Designing an AI Agent",
+              "Overview of Google ADK v2 for agent building",
+              "Context Engineering for Agents",
+              "Agentic Memory - Long term, short term with demos",
+              "AI Agent / Agentic AI Pricing models & how they are disruptive to existing SAAS models",
+              "Breakout Room Activity: Building use case and specs for a AI Agent",
+              "Multi-agent systems",
+              "Quiz / Assessment and Q&A"
+            ],
+            "labs": [
+              "Build Single Agent with Tool calling in LangGraph",
+              "Build MCP Server with tools",
+              "Build Multi-agent system with LangGraph (Select domain use cases)",
+              "Build Multi-agent system with Google ADK v2"
+            ]
+          },
+          {
+            "title": "Building & integrating AI Agents: Technical Deepdive",
+            "hours": 18,
+            "topics": [
+              "Demo: Building Multi-agent system with LangGraph",
+              "Demo: Building custom MCP Server with FastMCP",
+              "Demo: Building AI Agent with Langflow/n8n.io",
+              "LLM/SLM selection for AI Agents / Agentic AI",
+              "Reflection in AI Agents",
+              "Building multi-agent systems",
+              "Google Agent2Agent (A2A) Protocol for multi-agent collaboration with demo",
+              "Demo: Multi-agent collaboration",
+              "Agentic RAG",
+              "Agent Skills",
+              "Designing and building Agent UI-UX / Conversational experiences - Good practices, frameworks & tooling",
+              "Agent Harness / Harness Engineering",
+              "Loop Engineering",
+              "Ontologies & Knowledge Graph",
+              "Context Graphs",
+              "Different ways of training Agents on custom enterprise data",
+              "Using OpenRouter, Ollama for Agent development with open weight models",
+              "Breakout Room Activities - Technical Design of an AI Agent",
+              "Quiz / Assessment and Q&A"
+            ],
+            "labs": [
+              "Build Multi-agent system with Langflow/n8n.io (Select domain use cases)",
+              "Context Engineering (3 labs)",
+              "Agentic Memory (4 labs)",
+              "Reflection in AI Agents",
+              "Multi-agent collaboration with A2A protocol",
+              "Agent Skills (Select domain use cases)",
+              "Agent Skills (Using scripts option)",
+              "Agent Skills (Using assets / templates / other advanced features)",
+              "Build AI Agent with MCP Server Integration",
+              "Agent Harness",
+              "Context Graph",
+              "Ontology / Knowledge Graph",
+              "Loop Engineering"
+            ]
+          },
+          {
+            "title": "Working with Retrieval Augmented Generation",
+            "hours": 8,
+            "topics": [
+              "Concept of Retrieval Augmented Generation (RAG) with 2 real life examples",
+              "Data pipeline for RAG: single & multiple documents (Code walkthrough)",
+              "Business use cases of RAG Apps across Industries and Horizontals / Functions incl Vertical AI Agents",
+              "Creating Vector embeddings and storing in Vector database, with examples",
+              "Retrieval Mechanics & Similarity / Vector search techniques",
+              "LangChain for RAG Development",
+              "Techniques for improving RAG accuracy: Reranking, chunk optimization, others",
+              "Langflow for low code no code visual modeling based RAG development",
+              "Lab: Building RAG Data ingestion, indexing, retrieval and generation pipeline",
+              "Advanced RAG techniques: Agentic RAG, GraphRAG, Multimodal RAG, Hybrid RAG, Page Index",
+              "Demo / Code walkthrough: Hybrid RAG",
+              "Chunkless RAG / LLM Wiki & Google Open Knowledge Format",
+              "Agentic Document Extraction",
+              "Quiz / Assessment and Q&A"
+            ],
+            "labs": [
+              "Agentic RAG",
+              "Graph RAG",
+              "Hybrid RAG",
+              "Page Index",
+              "LLMWiki / Google Open Knowledge Format"
+            ]
+          },
+          {
+            "title": "Production deployment of AI Agents",
+            "hours": 4,
+            "topics": [
+              "Responsible AI and AI Governance for Agents (Databricks AI Governance Fwk, ISO42001, NIST RMF)",
+              "Agent Governance Deepdive: Policies, Audit Trails, Agent Registry, Agent Identity, Agent Control Plane, Guardrails, others",
+              "2 case studies: Agent Governance Implementation",
+              "Assignment: Building an AI Governance Strategy & Implementation Roadmap",
+              "Agent Evaluation",
+              "Agent Security (Agent identity, Threat modeling, OWASP Top 10, Red teaming)",
+              "Agent deployment & scaling options on AWS Bedrock, Azure AI Foundry, Google Enterprise Agent platform",
+              "Post production considerations for AI Agents",
+              "Demo - Guardrailing LLM / Agent",
+              "Open Secure AI Alliance",
+              "Case: BMW’s AI Gateway: Self hosting cost efficient AI at Enterprise Scale",
+              "Building well architected agents / Architectural perspectives",
+              "How to optimize Agent cost/how to build solutions with token constraints",
+              "Quiz / Assessment and Q&A"
+            ],
+            "labs": [
+              "LLM-as-a-judge for Agent Evaluation",
+              "Agent Evaluation",
+              "Agent Evaluation (Skill Evaluation)"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Autonomous Software Development with AI SDLC Assistants & Spec driven development",
+        "hours": 10,
+        "tools": "OpenAI Codex, Claude Code, GitHub Copilot, GitHub Speckit",
+        "modules": [
+          {
+            "title": "Deep-dive - AI Coding Assistants",
+            "hours": 2,
+            "topics": [
+              "Concepts in Claude Code / Codex - Features, Good practices",
+              "How Codex, Claude code uses memory, tools, skills, harness"
+            ],
+            "labs": [
+              "Spec driven development (SDD) with GitHub Speckit",
+              "Integrating GitHub MCP Server and perform tasks -GitHub Copilot / Claude Code",
+              "Full stack app with Claude Code, Codex for code review"
+            ]
+          },
+          {
+            "title": "Developing with AI Coding Assistants",
+            "hours": 4,
+            "topics": [
+              "Developing software applications, AI Agents & RAG apps with Claude Code & OpenAI Codex (Python, Typescript / Javascript)",
+              "Developing ML , RAG and AI Agent apps with Claude Code & OpenAI Codex",
+              "Spec Driven Development with GitHub Copilot / Claude Code / Codex incl demo",
+              "Setting up MCP Server & integrating in Claude Code & OpenAI Codex",
+              "Using Agent Skills, Agents.md, plugins in Claude Code",
+              "Usage & productivity metrics: Showing value from use of AI Coding Assistants"
+            ],
+            "labs": [
+              "Multi-agent system with Codex, Claude code for code review"
+            ]
+          },
+          {
+            "title": "Agents across SDLC stages",
+            "hours": 4,
+            "topics": [
+              "Application of AI Agents in Software Architecture, Design, Requirements analysis",
+              "Application of AI Agents in Software Testing with examples",
+              "Application of AI Agents in DevOps / Deployment with examples",
+              "Application of AI Agents in Observability / application monitoring",
+              "Application of AI Agents in Incident management / RCA & resolution",
+              "Building AI Agent powered Software Factory, Concept & Case Study / Example",
+              "Quiz / Assessment and Q&A"
+            ],
+            "labs": []
+          }
+        ]
+      },
+      {
+        "title": "Well Architected AI on Cloud",
+        "hours": 4,
+        "tools": "Reference Architectures, Well architected principles, Backend system design, Good practices of using open standards: MCP, Agent Skills, Agents.md, A2A, Working with Gemini API, Azure Foundry SDK, OpenAI Agents SDK, Claude Agents SDK",
+        "modules": [
+          {
+            "title": "Well Architected AI",
+            "hours": 4,
+            "topics": [
+              "Well architected principles applied to AI Agents",
+              "Agentic AI Architectures - Current practices & emerging trends",
+              "Multi-agent collaboration: strategies for agent communications"
+            ],
+            "labs": []
+          }
+        ]
+      },
+      {
+        "title": "AI Infrastructure",
+        "hours": 4,
+        "tools": "Cloud (AWS, GCP, Azure) & On-premise deployment of AI systems",
+        "modules": [
+          {
+            "title": "AI Infrastructure",
+            "hours": 4,
+            "topics": [
+              "Emerging trends in AI Infra",
+              "On-premise AI Infra - Apple Mac Minis / Mac Studio, AMD & NVIDIA stack",
+              "Local development with Ollama",
+              "Palantir Sovereign AI Operating System Reference Architecture with NVIDIA",
+              "AI Inferencing with SambaNova, d-Matrix, Cerebras, Groq",
+              "CNCF LLM-d & vLLM for faster inference & kubernetes deployment",
+              "Air gapped AI",
+              "Wireless GPUs for local AI",
+              "Modular containerized AI datacenters",
+              "Deploying & scaling Agents & MCP Servers on AWS, GCP, Azure"
+            ],
+            "labs": []
+          }
+        ]
+      },
+      {
+        "title": "Selling & delivering AI Products & Solutions",
+        "hours": 8,
+        "tools": "None",
+        "modules": [
+          {
+            "title": "Selling & delivering AI Products & Solutions",
+            "hours": 8,
+            "topics": [
+              "Roles & Responsibilities: AI Forward Deployed Engineer (FDE)/ Architect",
+              "Analyzing FDE JDs from OpenAI, Anthropic, Google, Microsoft, AWS, Palantir",
+              "AI Implementation Team: All Roles (FDA, FDE, Engg Mgr, Harness Engineer, others)",
+              "AI Consulting mindset: Various Hats, One hat at a time, Switching Hats",
+              "Insights on AI Strategy, Solutions, Delivery from McKinsey, BCG, Bain, Gartner, IDC, Forrester, Big 4s, CBInsights, Others",
+              "AI frameworks from top 5 Strategy consulting firms, Harvard/MIT/Stanford/LSE, World Bank, other prestigious institutions",
+              "Proprietary AI Frameworks & Methodologies developed by Trainer(s) in-house",
+              "Business Process Re-engineering / re-design with application of AI Agents",
+              "Change management: AS-IS to TO-BE Agentic Process",
+              "Case Study 1 - How a team of FDEs delivered a complex Agentic AI Pilot (Workflow & delivery practices)",
+              "Case Study 2 - How a team of FDEs delivered a complex Agentic AI Implementation for a Bank (Workflow & delivery practices)",
+              "Business AI Frameworks",
+              "Sovereign AI: A Key component of Customer proposals & solutioning, implementation",
+              "Leveraging AI Partnerships: OpenAI, Anthropic, NVIDIA, others",
+              "Finding AI opportunities / use case discovery",
+              "Key AI Services & converting opportunities",
+              "Pilots & implementations",
+              "Post production operations & ROI calculation",
+              "FDE Interview Q&As",
+              "Implementing Sovereign AI: The Palantir-NVIDIA way",
+              "Role Play/Case Method: Selling AI services to a Fintech Enterprise starting with Pilot",
+              "Role Play/Case Method: Pilot Design, Delivery plan creation, post go-live stage planning, outcome measurement",
+              "Role Play/Case Method: Proposal & estimation for AI Implementation: Sprint wise",
+              "Role Play/Case Method: Evaluation metrics and User acceptance testing, security approval for production go-live",
+              "Role Play/Case Method: Setting up AI Governance, Risk & Compliance processes for a Fintech customer",
+              "Role Play / Case Method: Pricing strategies for Agentic AI & RAG Implementations",
+              "Role Play / Case Method: Consulting customers on TCO of AI Implementations and operations"
+            ],
+            "labs": []
+          }
+        ]
+      },
+      {
+        "title": "2 Capstone Projects: Agent & RAG Development",
+        "hours": 2,
+        "tools": null,
+        "modules": [
+          {
+            "title": "Capstone projects and evaluation",
+            "hours": 2,
+            "labs": [],
+            "topics": [
+              "2 capstone projects per cohort: Agent and RAG development",
+              "Capstone project assessment",
+              "Skills interview",
+              "Post-assessment MCQ test",
+              "Sponsor-grade demo, complete handover artefact and named engagement match"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "nativeDev": {
+    "totalHours": 40,
+    "outcomes": [
+      "Learners master autonomous coding workflows using Claude Code, OpenAI Codex, and GitHub Copilot",
+      "Learners implement Spec-Driven Development using GitHub Spec Kit and structured prompts to write production code",
+      "Learners build and integrate Model Context Protocol (MCP) servers and Agent Skills into developer environments",
+      "Learners establish multi-agent code reviews, automated unit & integration test generation, and CI/CD deployment pipelines"
+    ],
+    "highlights": [
+      "Hands-on labs on setting up local and cloud AI coding agents",
+      "Multi-agent developer workflows with Claude Code, Cursor, and Copilot Workspace",
+      "Real-world refactoring and test-suite generation on enterprise repositories",
+      "Building custom MCP developer tools and Agent Skills for IDEs"
+    ],
+    "stages": [
+      {
+        "title": "AI Coding Agents Foundation & Modern Ecosystem",
+        "hours": 10,
+        "tools": "Claude Code, OpenAI Codex, GitHub Copilot, Cursor",
+        "modules": [
+          {
+            "title": "Evolution of Developer AI: From Autocomplete to Autonomous Agents",
+            "hours": 4,
+            "topics": [
+              "Comparing LLM code assistants: GitHub Copilot, Cursor, Windsurf, Claude Code, Aider",
+              "Under the hood: Token windows, context management, AST parsing, and repo-level indexing",
+              "Prompt engineering for code: Context priming, system prompts, role definition, and multi-turn iterative refinement",
+              "Benchmarking coding agent capabilities and selecting the right tool for backend, frontend, and DevOps"
+            ],
+            "labs": [
+              "Lab 1: Setting up Claude Code and CLI agents with repository grounding",
+              "Lab 2: Comparative feature implementation using Cursor vs Claude Code"
+            ]
+          },
+          {
+            "title": "Agentic Architecture & Repo Navigation",
+            "hours": 6,
+            "topics": [
+              "How coding agents read, search, and navigate large multi-package codebases",
+              "Vector embeddings vs symbol graphs for codebase indexing",
+              "Managing token budgets and context boundaries during multi-file refactoring",
+              "Terminal control and sandboxed execution loops for autonomous agent problem solving"
+            ],
+            "labs": [
+              "Lab 3: Indexing a 50k+ LOC repository and performing semantic code search",
+              "Lab 4: Automated dependency upgrades and breaking-change mitigation using CLI agents"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spec-Driven Development & Agentic Workflows",
+        "hours": 10,
+        "tools": "GitHub Spec Kit, Markdown PRD, Vibe Coding, OpenAPI",
+        "modules": [
+          {
+            "title": "Spec-Driven Engineering: Eliminating Trial-and-Error Prompting",
+            "hours": 5,
+            "topics": [
+              "The Spec-Driven Development lifecycle: From product requirements document (PRD) to technical spec",
+              "Using GitHub Spec Kit and structured markdown templates for unambiguous code generation",
+              "Architectural constraints, invariant definitions, and type contracts in agent prompts",
+              "Converting design mockups and Figma frames into production React and Tailwind components"
+            ],
+            "labs": [
+              "Lab 5: Generating end-to-end CRUD APIs from OpenAPI specifications using agents",
+              "Lab 6: Full-stack feature implementation from a spec using Claude Code"
+            ]
+          },
+          {
+            "title": "Multi-File Refactoring & Complex Architecture Transitions",
+            "hours": 5,
+            "topics": [
+              "Strategies for safely performing large-scale codebase refactoring with agents",
+              "Decoupling monoliths into modular architectures with guided agent plans",
+              "State management modernization and framework migration playbooks",
+              "Error recovery patterns: Handling agent hallucinatory imports and deprecated API usages"
+            ],
+            "labs": [
+              "Lab 7: Migrating legacy JavaScript codebases to strict TypeScript with agents",
+              "Lab 8: Modularizing API layers with automated unit test verification"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Open Standards: MCP, Agent Skills & AGENTS.md",
+        "hours": 10,
+        "tools": "Model Context Protocol (MCP), Agent Skills, AGENTS.md, JSON-RPC",
+        "modules": [
+          {
+            "title": "Model Context Protocol (MCP) Deep Dive",
+            "hours": 5,
+            "topics": [
+              "MCP Architecture: Host, Client, and Server specifications",
+              "Connecting IDEs and coding agents to external databases, documentation, and internal microservices",
+              "Building custom MCP servers in TypeScript and Python",
+              "Securing MCP tool execution, authentication tokens, and sandbox boundaries"
+            ],
+            "labs": [
+              "Lab 9: Building a custom PostgreSQL MCP server for schema introspection and safe querying",
+              "Lab 10: Connecting Cursor and Claude Code to custom MCP tools"
+            ]
+          },
+          {
+            "title": "Agent Skills & Repository-Level Governance with AGENTS.md",
+            "hours": 5,
+            "topics": [
+              "Designing reusable Agent Skills for common engineering tasks (debugging, migrations, code reviews)",
+              "Structuring `AGENTS.md` and repository instructions for predictable team-wide agent behaviors",
+              "Skill composition and dynamic skill discovery",
+              "Team-level agent configuration sharing and standard operating procedures (SOPs)"
+            ],
+            "labs": [
+              "Lab 11: Authoring custom Agent Skills for domain-specific linting and validation",
+              "Lab 12: Creating and enforcing an enterprise AGENTS.md standard across project teams"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Quality, Testing, Security & Agentic CI/CD",
+        "hours": 10,
+        "tools": "Playwright, Jest/Vitest, GitHub Actions, LangSmith, Snyk",
+        "modules": [
+          {
+            "title": "Automated Testing, Verification & Bug Hunting",
+            "hours": 5,
+            "topics": [
+              "Agentic test generation: Unit tests, edge-case generation, and regression coverage",
+              "End-to-End browser test automation using Playwright and AI testing agents",
+              "Automated bug triage, reproduction script creation, and patch generation",
+              "Property-based testing and fuzzing driven by reasoning LLMs"
+            ],
+            "labs": [
+              "Lab 13: Generating 90%+ code coverage unit test suites for an existing repository",
+              "Lab 14: Automated bug finding and fixing workflow in a continuous testing sandbox"
+            ]
+          },
+          {
+            "title": "Agentic Code Reviews, Security Audits & CI/CD Pipelines",
+            "hours": 5,
+            "topics": [
+              "Setting up automated AI PR reviewers in GitHub Actions and GitLab CI",
+              "Security vulnerability detection: OWASP Top 10, prompt injection, and secret leakage audits",
+              "Human-in-the-loop review guidelines: What humans must verify vs what agents can approve",
+              "Measuring engineering team velocity, code quality metrics, and adoption ROI"
+            ],
+            "labs": [
+              "Lab 15: Configuring an automated GitHub Action PR reviewer with customized rule checks",
+              "Lab 16: Capstone Project: End-to-end AI-native feature delivery from spec to CI/CD release"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "strategist": {
+    "totalHours": 80,
+    "outcomes": [
+      "Understand the AI Engineering Landscape: Apply foundational concepts of Generative AI, LLMs, SLMs, embeddings, transformers and model selection.",
+      "Design and Build AI Agents: Develop single-agent and multi-agent systems using modern agent development frameworks and tools.",
+      "Work with MCP and Agentic Architectures: Build MCP servers and integrations, understand agent collaboration, context engineering, agentic memory and A2A protocols.",
+      "Develop Enterprise RAG Applications: Build retrieval pipelines and explore advanced approaches such as Hybrid RAG, GraphRAG, Agentic RAG and Multimodal RAG.",
+      "Apply AI Across the Software Development Lifecycle: Use AI coding assistants and agents for application development, architecture, testing, deployment and incident management.",
+      "Design Production-Ready AI Systems: Apply well-architected principles, AI governance, security, evaluation, observability and cost optimisation practices.",
+      "Understand AI Infrastructure and Deployment: Explore cloud and on-premise AI infrastructure, open-weight models, inference technologies and deployment across AWS, Azure and Google Cloud environments.",
+      "Identify and Deliver Enterprise AI Opportunities: Discover business use cases, redesign processes, plan pilots, develop implementation proposals and measure business outcomes.",
+      "Demonstrate Practical Capability: Build and present AI Agent and RAG capstone projects, supported by assessment and skills evaluation."
+    ],
+    "highlights": [
+      "Duration: 80 hours",
+      "Hands-on practice: 40 labs",
+      "Capstone projects: 2 — AI Agent Development and RAG Application Development",
+      "Learning approach: Instructor-led sessions, technical demonstrations, practical exercises, assessments and case studies",
+      "Focus: Enterprise AI engineering, deployment, architecture and solution delivery"
+    ],
+    "stages": [
+      {
+        "title": "Agentic AI Engineering and LLM Concepts",
+        "hours": 52,
+        "tools": "LangGraph, Google ADK, Langflow, n8n, MCP, Hybrid RAG, GraphRAG, Agentic RAG",
+        "modules": [
+          {
+            "title": "Agentic AI Engineering, LLMs & Enterprise RAG",
+            "hours": 52,
+            "topics": [
+              "Generative AI, LLMs, SLMs and model selection",
+              "AI agents, tool calling and multi-agent systems",
+              "LangGraph, Google ADK, Langflow and n8n",
+              "MCP servers, clients, hosts and integrations",
+              "Context engineering, agentic memory and agent skills",
+              "Agent harness and loop engineering",
+              "Agent-to-Agent (A2A) communication",
+              "Retrieval-Augmented Generation (RAG) and advanced RAG architectures",
+              "Ontologies, knowledge graphs and context graphs",
+              "Responsible AI, governance, security and agent evaluation",
+              "Enterprise AI deployment, scaling and cost optimisation"
+            ],
+            "labs": [
+              "AI Agent Development: Build single-agent and multi-agent applications using LangGraph, Google ADK, Langflow and n8n",
+              "MCP Integrations: Create MCP servers, connect tools and integrate external applications with AI agents",
+              "Advanced Agent Engineering: Practise context engineering, agentic memory, agent skills, reflection, harness engineering and multi-agent collaboration",
+              "RAG Application Development: Build RAG pipelines and explore Hybrid RAG, GraphRAG, Agentic RAG and other advanced techniques",
+              "AI Evaluation and Governance: Work with agent evaluation, skill evaluation, guardrails and responsible AI practices"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Autonomous Software Development with AI SDLC Assistants and Spec-Driven Development",
+        "hours": 10,
+        "tools": "Claude Code, OpenAI Codex, GitHub Copilot, GitHub Spec Kit, GitHub MCP",
+        "modules": [
+          {
+            "title": "AI SDLC Assistants & Spec-Driven Development",
+            "hours": 10,
+            "topics": [
+              "Claude Code, OpenAI Codex and GitHub Copilot",
+              "AI-assisted application and AI agent development",
+              "Spec-Driven Development (SDD)",
+              "GitHub Spec Kit and MCP integrations",
+              "Agent Skills, Agents.md and coding assistant workflows",
+              "AI agents across architecture, requirements, testing, DevOps, deployment and incident management",
+              "AI-powered software factory concepts"
+            ],
+            "labs": [
+              "AI Coding Assistants: Develop applications using Claude Code and OpenAI Codex, practise Spec-Driven Development and integrate GitHub MCP"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Well-Architected AI on Cloud",
+        "hours": 4,
+        "modules": [
+          {
+            "title": "Well-Architected Principles & Agentic Patterns",
+            "hours": 4,
+            "topics": [
+              "Well-architected principles for AI agents",
+              "Agentic AI architecture patterns",
+              "Multi-agent collaboration and communication strategies",
+              "Current practices and emerging architectural trends"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI Infrastructure",
+        "hours": 4,
+        "tools": "AWS, Google Cloud, Azure, vLLM, LLM-d, Kubernetes",
+        "modules": [
+          {
+            "title": "Cloud, On-Premises & Inference Infrastructure",
+            "hours": 4,
+            "topics": [
+              "Cloud and on-premises AI infrastructure",
+              "Open-weight models and local AI development",
+              "AWS, Google Cloud and Azure deployment",
+              "AI inference technologies and emerging infrastructure",
+              "vLLM, LLM-d and Kubernetes-based deployment",
+              "Air-gapped AI and sovereign AI infrastructure concepts"
+            ],
+            "labs": [
+              "Enterprise Deployment: Explore cloud and on-premises deployment, AI infrastructure and production considerations"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Selling and Delivering AI Products and Solutions",
+        "hours": 8,
+        "modules": [
+          {
+            "title": "AI Consulting, Opportunity Discovery & Delivery",
+            "hours": 8,
+            "topics": [
+              "Roles and responsibilities of AI Forward Deployed Engineers and Architects",
+              "AI consulting frameworks and methodologies",
+              "Enterprise AI opportunity and use-case discovery",
+              "Business process redesign using AI agents",
+              "AI pilots, implementation planning and delivery",
+              "Change management and transition to agentic processes",
+              "Proposal development, estimation and pricing strategies",
+              "AI governance, risk and compliance considerations",
+              "Post-production operations, TCO and ROI measurement",
+              "Enterprise case studies, role plays and solutioning exercises"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Capstone Projects — Agent and RAG Development",
+        "hours": 2,
+        "modules": [
+          {
+            "title": "Capstone Projects & Sponsor-Grade Evaluation",
+            "hours": 2,
+            "topics": [
+              "AI Agent Development: Design and demonstrate an AI agent solution",
+              "RAG Application Development: Build and demonstrate a Retrieval-Augmented Generation application",
+              "Capstone evaluation includes a sponsor-grade demonstration, project handover artefacts, skills interview and post-assessment"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

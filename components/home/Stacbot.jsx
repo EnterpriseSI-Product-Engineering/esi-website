@@ -13,7 +13,7 @@ export default function Stacbot() {
         teams unlock value from your labs, tools, and infrastructure.
       </p>
       <div className="container max-w-6xl mx-auto  ">
-        <div className="grid border rounded-lg bg-white container p-8 grid-cols-1 gap-8 items-center lg:grid-cols-2">
+        <div className="grid border rounded-lg bg-[#f9f7ef] container p-8 grid-cols-1 gap-8 items-center lg:grid-cols-2">
           <div className="flex gap-10 flex-col">
             <div className="flex gap-4 flex-col">
               <div>

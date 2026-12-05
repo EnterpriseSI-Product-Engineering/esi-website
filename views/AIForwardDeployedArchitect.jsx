@@ -90,7 +90,7 @@ const stages = [
 const outcomes = [
   {
     icon: Target,
-    text: "Understand the E2E Agent Development Lifecycle — from use case discovery, design, development, testing to deployment and post-production operations & optimization",
+    text: "Understand the E2E Agent Development Lifecycle, from use case discovery, design, development, and testing to deployment and post-production operations & optimization",
     gradient: "from-[#9333ea] to-[#1569a9]",
   },
   {
@@ -134,10 +134,10 @@ const toolsHighlight = [
 const StageAccordion = ({ stage }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-neutral-200 rounded-xl overflow-hidden bg-white shadow-sm mb-4">
+    <div className="border border-neutral-200 rounded-xl overflow-hidden bg-[#f9f7ef] shadow-sm mb-4">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-neutral-50 transition-colors duration-200"
+        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-[#f2efe4] transition-colors duration-200"
         aria-expanded={open}
       >
         <div className="flex items-center gap-4">
@@ -162,7 +162,7 @@ const StageAccordion = ({ stage }) => {
       </button>
 
       {open && (
-        <div className="px-6 pb-6 pt-2 border-t border-neutral-100 bg-neutral-50/50">
+        <div className="px-6 pb-6 pt-2 border-t border-neutral-100 bg-[#f2efe4]/50">
           <div className="grid md:grid-cols-2 gap-8 mt-4">
             <div>
               <p className="text-xs font-bold text-[#1569a9] uppercase tracking-wider mb-2">
@@ -229,7 +229,7 @@ const AIForwardDeployedArchitect = () => {
         </h1>
 
         <p className="text-lg md:text-xl text-neutral-600 max-w-4xl mx-auto leading-relaxed mb-10">
-          Build <strong>Project & Deployment-Ready AI Forward Deployed Architects</strong> — the most
+          Build <strong>Project & Deployment-Ready AI Forward Deployed Architects</strong>, the most
           in-demand technical role at OpenAI, Anthropic, Google, AWS, Microsoft, and Palantir. A
           comprehensive <strong>80-hour</strong> program spanning Agentic AI engineering, cloud
           architecture, AI infrastructure, and client delivery.
@@ -317,7 +317,7 @@ const AIForwardDeployedArchitect = () => {
       <div className="max-w-4xl mx-auto mb-16 md:mb-20 text-center">
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-[#1569a9]/20 text-[#1569a9] px-6 py-4 font-semibold shadow-sm hover:shadow-md hover:bg-neutral-50 transition-all duration-300"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f9f7ef] border border-[#1569a9]/20 text-[#1569a9] px-6 py-4 font-semibold shadow-sm hover:shadow-md hover:bg-[#f2efe4] transition-all duration-300"
         >
           <Download className="w-5 h-5" />
           Download Detailed Curriculum
@@ -344,7 +344,7 @@ const AIForwardDeployedArchitect = () => {
               {toolsHighlight.map((tool, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-neutral-200 text-sm font-medium text-neutral-700 shadow-sm hover:border-[#1569a9]/40 hover:text-[#1569a9] hover:shadow-md transition-all duration-200"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f9f7ef] border border-neutral-200 text-sm font-medium text-neutral-700 shadow-sm hover:border-[#1569a9]/40 hover:text-[#1569a9] hover:shadow-md transition-all duration-200"
                 >
                   <Star className="w-3 h-3 text-[#9333ea]" />
                   {tool}
@@ -373,7 +373,7 @@ const AIForwardDeployedArchitect = () => {
               gradient: "from-[#9333ea] to-[#1569a9]",
               title: "Research-Based, Monthly Updated Content",
               description:
-                "Program content is continuously updated each month to reflect the latest tools, models, and industry practices — ensuring you learn what's relevant today.",
+                "Program content is continuously updated each month to reflect the latest tools, models, and industry practices, ensuring you learn what's relevant today.",
             },
             {
               icon: Rocket,
@@ -387,14 +387,14 @@ const AIForwardDeployedArchitect = () => {
               gradient: "from-[#06b6d4] to-[#ec4899]",
               title: "Seasoned Expert Instructors",
               description:
-                "Learn from professionals with deep expertise in AI, enterprise applications, cloud platforms, and business consulting — the same skills you'll need on the job.",
+                "Learn from professionals with deep expertise in AI, enterprise applications, cloud platforms, and business consulting, the same skills you'll need on the job.",
             },
             {
               icon: Zap,
               gradient: "from-[#ec4899] to-[#9333ea]",
               title: "40+ Hands-on Labs & 2 Capstone Projects",
               description:
-                "Extensive hands-on labs at every stage, culminating in two capstone projects — one on Agent development, one on RAG — to demonstrate sponsor-grade readiness.",
+                "Extensive hands-on labs at every stage, culminating in two capstone projects (one on Agent development, one on RAG) to demonstrate sponsor-grade readiness.",
             },
           ].map((usp, i) => {
             const Icon = usp.icon;
@@ -464,7 +464,7 @@ const AIForwardDeployedArchitect = () => {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
             onClick={() => setIsModalOpen(false)}
           ></div>
-          <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+          <div className="relative w-full max-w-2xl bg-[#f9f7ef] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#9333ea] to-[#1569a9]"></div>
             
             <button 

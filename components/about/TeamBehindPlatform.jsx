@@ -18,7 +18,7 @@ const foundersContent = ({ founders }) => {
   return (
     <div className="w-full max-w-[400px] mx-auto px-4">
       {founders.map((founder, index) => (
-        <div key={index} className="border rounded-xl bg-white p-3">
+        <div key={index} className="border rounded-xl bg-[#f9f7ef] p-3">
           <div className="h-[300px] md:h-[350px] bg-gray-200 rounded-lg flex items-center justify-center">
             <img
               src={founder.profileImageUrl || AbhiroopImg?.src || AbhiroopImg}
@@ -55,7 +55,7 @@ const foundersContent = ({ founders }) => {
 //   return (
 //     <div className=" grid grid-cols-3 gap-4 max-w-6xl mx-auto">
 //       {engineers.map((founder, index) => (
-//         <div key={index} className="border bg-white rounded-xl p-3">
+//         <div key={index} className="border bg-[#f9f7ef] rounded-xl p-3">
 //           <div className=" h-[300px] bg-gray-200 rounded-lg flex items-center justify-center">
 //             <img
 //               src={founder.profileImageUrl}

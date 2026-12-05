@@ -51,7 +51,7 @@ const achievements = [
 
 const AICoachSMEService = () => {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
       <div className="max-w-3xl mx-auto mt-4 sm:mt-8 md:mt-12">
         {/* Back Link */}
         <Link
@@ -89,7 +89,7 @@ const AICoachSMEService = () => {
             <p className="text-neutral-600 text-base sm:text-lg leading-relaxed mb-4">
               Team of upto 10 AI Coaches/ SMEs with experience in implementing AI Products &amp; Solutions in Fortune 500/2000 Enterprises &amp; Silicon Valley Startups, other AI product startups, that includes personas like:
             </p>
-            <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-4 sm:p-6 mb-6">
+            <div className="bg-[#f2efe4] border border-neutral-200 rounded-lg p-4 sm:p-6 mb-6">
               <ul className="space-y-2">
                 {personaList.map((persona, index) => (
                   <li key={index} className="text-neutral-700 text-sm sm:text-base md:text-lg flex items-start">

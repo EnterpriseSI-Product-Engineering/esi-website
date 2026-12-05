@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const webinarTopics = [
+export const webinarTopics = [
   "Air-gapped AI - The next chapter in 2027 for deployable & safe AI Infrastructure",
   "Architecting AI Agents with Decision AI / SystemOne models like Jev from TypesafeAI (with business use cases, demos)",
   "Demystifying Deep Neural Networks for Software Engineers",
@@ -15,7 +15,7 @@ const webinarTopics = [
   "Context Engineering for AI Agents (2-part series)",
 ];
 
-const targetRoles = [
+export const targetRoles = [
   "Software Engineers & Technical Architects",
   "AI Forward Deployed Engineers",
   "AI Deployment Strategists",
@@ -25,7 +25,7 @@ const targetRoles = [
 
 const AITechWebinarSeries = () => {
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
+    <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
       <div className="max-w-3xl mx-auto mt-4 sm:mt-8 md:mt-12">
         {/* Back Link */}
         <Link

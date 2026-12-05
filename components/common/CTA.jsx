@@ -11,14 +11,14 @@ import { ArrowRight } from "lucide-react";
 export default function CTA() {
   const pathname = usePathname();
 
-  if (pathname === "/demo") {
+  if (pathname === "/demo" || pathname === "/" || pathname?.startsWith("/courses/")) {
     return null;
   }
 
   return (
     <section
       className={cn(
-        "group relative overflow-hidden py-12 px-4 sm:py-16 md:py-20 lg:py-24 ",
+        "group relative overflow-hidden py-12 px-4 sm:py-16 md:py-20 lg:py-24 bg-[#f9f7ef]",
       )}
     >
       <div className="relative z-10 mx-auto w-full px-4 sm:px-6 max-w-4xl flex flex-col gap-4 sm:gap-6">
