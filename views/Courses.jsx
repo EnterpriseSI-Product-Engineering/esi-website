@@ -96,28 +96,19 @@ const CourseCard = ({ slug, title, overview, index, comingSoon }) => {
   const content = (
     <>
       <div>
-        {/* Status Pill */}
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-medium ${
-            comingSoon
-              ? "border-neutral-200 bg-neutral-100 text-neutral-500"
-              : "border-neutral-200 bg-white text-neutral-800"
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className={`h-1.5 w-1.5 rounded-full ${
-              comingSoon ? "bg-neutral-400" : "bg-neutral-900"
-            }`}
-          />
-          {comingSoon ? "Coming Soon" : "Live"}
-        </span>
+        {/* Status Pill (Coming Soon only) */}
+        {comingSoon && (
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-500">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
+            Coming Soon
+          </span>
+        )}
 
         {/* Course Title */}
         <h3
-          className={`mt-4 text-xl sm:text-2xl font-semibold tracking-tight leading-snug ${
+          className={`text-xl sm:text-2xl font-semibold tracking-tight leading-snug ${
             comingSoon
-              ? "text-neutral-500"
+              ? "mt-4 text-neutral-500"
               : "text-neutral-900 group-hover:text-[#1569a9] transition-colors duration-200"
           }`}
         >
@@ -206,7 +197,7 @@ const Courses = () => {
           <div
             role="group"
             aria-label="Filter courses by category"
-            className="mt-8 inline-flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-xl bg-[#f2efe4] border border-neutral-300/80"
+            className="mt-8 grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1.5 sm:gap-1 p-1.5 rounded-xl bg-[#f2efe4] border border-neutral-300/80"
           >
             {COURSE_FILTERS.map((filter) => {
               const isActive = activeFilter === filter.id;
@@ -216,7 +207,7 @@ const Courses = () => {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
+                  className={`px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm font-medium rounded-lg text-center whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
                     isActive
                       ? "bg-[#1569a9] text-white shadow-xs"
                       : "text-neutral-700 hover:text-neutral-900"
