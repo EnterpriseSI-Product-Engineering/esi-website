@@ -31,19 +31,19 @@ const SLIDES = [
   {
     id: "auditing-copilot",
     chapter: 1,
-    img: "/hero-slider/use-cases/Auditing-Copilot.jpeg",
+    img: "/hero-slider/use-cases/Auditing-Copilot.png",
     alt: "Auditing Copilot enterprise AI use case",
   },
   {
     id: "loss-mitigation-copilot",
     chapter: 1,
-    img: "/hero-slider/use-cases/Loss-mitigation-copilot.jpeg",
+    img: "/hero-slider/use-cases/Loss-mitigation-copilot.png",
     alt: "Loss Mitigation Copilot enterprise AI use case",
   },
   {
     id: "loss-copilot",
     chapter: 1,
-    img: "/hero-slider/use-cases/Loss-copiliot.jpeg",
+    img: "/hero-slider/use-cases/Loss-copiliot.png",
     alt: "Loss Copilot enterprise AI use case",
   },
 ];
@@ -146,7 +146,7 @@ export default function HeroSlider() {
       }
 
       const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
-      const spreadX = vw < 640 ? 220 : vw < 1024 ? 310 : vw < 1280 ? 390 : 450;
+      const spreadX = vw < 640 ? 220 : vw < 1024 ? 320 : vw < 1280 ? 390 : 440;
 
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
@@ -161,11 +161,11 @@ export default function HeroSlider() {
         const easeBell = centerBell * centerBell * (3 - 2 * centerBell);
 
         const tx = offset * spreadX;
-        const tz = -absOff * 165 + easeBell * 140;
+        const tz = -absOff * 165 + easeBell * 185;
         const ry = offset * -20;
-        const scale = 0.72 - Math.max(0, absOff - 1) * 0.16 + easeBell * 0.28;
+        const scale = 0.7 - Math.max(0, absOff - 1) * 0.16 + easeBell * 0.4;
         const opacity =
-          absOff >= 2.2 ? 0 : Math.max(0, 1 - Math.pow(absOff / 2.2, 1.8));
+          absOff >= 2.3 ? 0 : Math.max(0, 1 - Math.pow(absOff / 2.4, 2.2));
         const blurPx = Math.max(0, (absOff - 0.25) * 0.85);
         const sat = 0.82 + easeBell * 0.18;
 
@@ -255,9 +255,9 @@ export default function HeroSlider() {
                 }
                 dragStartXRef.current = null;
               }}
-              className="relative h-[250px] sm:h-[380px] lg:h-[520px] xl:h-[580px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-visible [perspective:1250px]"
+              className="relative h-[230px] sm:h-[320px] lg:h-[400px] xl:h-[440px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-visible [perspective:1250px]"
             >
-              <div className="relative w-[92vw] max-w-[360px] sm:max-w-none sm:w-[580px] lg:w-[780px] xl:w-[900px] 2xl:w-[980px] h-[180px] sm:h-[282px] lg:h-[380px] xl:h-[438px] 2xl:h-[476px] [transform-style:preserve-3d]">
+              <div className="relative w-[84vw] max-w-[320px] sm:max-w-none sm:w-[460px] lg:w-[580px] xl:w-[660px] 2xl:w-[720px] h-[160px] sm:h-[224px] lg:h-[282px] xl:h-[322px] 2xl:h-[350px] [transform-style:preserve-3d]">
                 {SLIDES.map((slide, idx) => (
                   <article
                     key={slide.id}
@@ -275,7 +275,7 @@ export default function HeroSlider() {
                         fill
                         quality={100}
                         priority={idx <= 1}
-                        sizes="(min-width: 1536px) 980px, (min-width: 1280px) 900px, (min-width: 1024px) 780px, (min-width: 640px) 580px, 92vw"
+                        sizes="(min-width: 1536px) 900px, (min-width: 1280px) 840px, (min-width: 1024px) 740px, (min-width: 640px) 580px, 84vw"
                         className="object-contain"
                       />
                     </div>
