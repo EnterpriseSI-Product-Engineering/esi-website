@@ -2,6 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Plus_Jakarta_Sans } from "next/font/google";
+
+const chapterFont = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+});
 
 const SLIDES = [
   {
@@ -140,7 +146,7 @@ export default function HeroSlider() {
       }
 
       const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
-      const spreadX = vw < 640 ? 200 : vw < 1024 ? 290 : vw < 1280 ? 340 : 380;
+      const spreadX = vw < 640 ? 220 : vw < 1024 ? 310 : vw < 1280 ? 390 : 450;
 
       cardRefs.current.forEach((card, i) => {
         if (!card) return;
@@ -155,9 +161,9 @@ export default function HeroSlider() {
         const easeBell = centerBell * centerBell * (3 - 2 * centerBell);
 
         const tx = offset * spreadX;
-        const tz = -absOff * 165 + easeBell * 245;
+        const tz = -absOff * 165 + easeBell * 140;
         const ry = offset * -20;
-        const scale = 0.74 - Math.max(0, absOff - 1) * 0.16 + easeBell * 0.34;
+        const scale = 0.72 - Math.max(0, absOff - 1) * 0.16 + easeBell * 0.28;
         const opacity =
           absOff >= 2.2 ? 0 : Math.max(0, 1 - Math.pow(absOff / 2.2, 1.8));
         const blurPx = Math.max(0, (absOff - 0.25) * 0.85);
@@ -191,12 +197,14 @@ export default function HeroSlider() {
           #f9f7ef`,
       }}
     >
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-6 lg:gap-8 items-center">
-          {/* Left Stacked 2-Chapter Deck */}
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[370px_1fr] gap-4 lg:gap-6 items-center">
+          {/* Left 2-Chapter Deck (Non-overlapping so both texts stay visible) */}
           <aside className="relative z-20 flex flex-col justify-center">
-            <div className="relative w-[280px] sm:w-[310px] mx-auto lg:mx-0 h-[270px] sm:h-[290px]">
-              {CHAPTERS.map((ch) => {
+            <div
+              className={`flex flex-col w-full max-w-[380px] mx-auto lg:mx-0 ${chapterFont.className}`}
+            >
+              {CHAPTERS.map((ch, idx) => {
                 const isFront = activeChapter === ch.id;
                 return (
                   <div
@@ -211,13 +219,15 @@ export default function HeroSlider() {
                       }
                     }}
                     aria-label={ch.label}
-                    className={`absolute left-0 right-0 rounded-[22px] border p-5 sm:p-6 cursor-pointer transition-all duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
+                    className={`relative rounded-[22px] border px-6 sm:px-7 cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
+                      idx === 0 ? "pt-6 pb-12" : "-mt-8 pt-12 pb-6"
+                    } ${
                       isFront
-                        ? "top-[95px] translate-x-[10px] scale-100 z-30 opacity-100 bg-gradient-to-br from-[#f7faff] to-[#ebf3ff] border-[#1569a9]/45 shadow-[0_24px_48px_rgba(21,105,169,0.14)]"
-                        : "top-0 -translate-x-1 scale-95 z-10 opacity-95 bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] border-[#1569a9]/25 shadow-[0_14px_28px_rgba(21,105,169,0.07)]"
+                        ? "translate-x-2 scale-[1.02] z-20 opacity-100 bg-gradient-to-br from-[#f7faff] to-[#ebf3ff] border-[#1569a9]/45 shadow-[0_20px_40px_rgba(21,105,169,0.14)]"
+                        : "-translate-x-1 scale-[0.97] z-10 opacity-90 bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] border-[#1569a9]/25 shadow-[0_10px_22px_rgba(21,105,169,0.06)] hover:opacity-100"
                     }`}
                   >
-                    <h1 className="text-[17px] sm:text-[20px] font-extrabold leading-[1.28] tracking-tight text-neutral-900">
+                    <h1 className="text-[19px] sm:text-[22px] font-extrabold leading-[1.3] tracking-tight text-neutral-900">
                       {ch.renderTitle(isFront)}
                     </h1>
                   </div>
@@ -245,9 +255,9 @@ export default function HeroSlider() {
                 }
                 dragStartXRef.current = null;
               }}
-              className="relative h-[240px] sm:h-[340px] lg:h-[430px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-visible [perspective:1250px]"
+              className="relative h-[250px] sm:h-[380px] lg:h-[520px] xl:h-[580px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-visible [perspective:1250px]"
             >
-              <div className="relative w-[320px] sm:w-[540px] lg:w-[660px] xl:w-[720px] h-[160px] sm:h-[262px] lg:h-[320px] xl:h-[350px] [transform-style:preserve-3d]">
+              <div className="relative w-[92vw] max-w-[360px] sm:max-w-none sm:w-[580px] lg:w-[780px] xl:w-[900px] 2xl:w-[980px] h-[180px] sm:h-[282px] lg:h-[380px] xl:h-[438px] 2xl:h-[476px] [transform-style:preserve-3d]">
                 {SLIDES.map((slide, idx) => (
                   <article
                     key={slide.id}
@@ -263,8 +273,9 @@ export default function HeroSlider() {
                         src={slide.img}
                         alt={slide.alt}
                         fill
+                        quality={100}
                         priority={idx <= 1}
-                        sizes="(min-width: 1280px) 720px, (min-width: 1024px) 660px, (min-width: 640px) 540px, 320px"
+                        sizes="(min-width: 1536px) 980px, (min-width: 1280px) 900px, (min-width: 1024px) 780px, (min-width: 640px) 580px, 92vw"
                         className="object-contain"
                       />
                     </div>
@@ -273,8 +284,8 @@ export default function HeroSlider() {
               </div>
             </div>
 
-            {/* Grouped Pagination Dots + Counter */}
-            <div className="relative z-10 flex items-center justify-center gap-3.5 pt-1">
+            {/* Grouped Pagination Dots */}
+            <div className="relative z-10 flex items-center justify-center pt-1">
               <div className="flex items-center gap-1.5">
                 {SLIDES.map((slide, idx) => {
                   const isActive = idx === activeIndex;
@@ -300,9 +311,6 @@ export default function HeroSlider() {
                   );
                 })}
               </div>
-              <span className="font-mono text-[11px] font-bold text-neutral-500">
-                0{activeIndex + 1} / 0{total}
-              </span>
             </div>
           </div>
         </div>
