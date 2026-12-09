@@ -47,20 +47,18 @@ export default function BookACall() {
   };
 
   return (
-    <section id="book-a-call" className="relative py-20 md:py-28 bg-[#f9f7ef] border-b border-neutral-300/60 overflow-hidden">
+    <section id="book-a-call" className="relative py-14 md:py-20 bg-[#f9f7ef] border-b border-neutral-300/60 overflow-hidden">
       {/* Background Accent Gradients */}
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-72 h-72 rounded-full bg-blue-100/30 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-amber-100/30 blur-3xl pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Value Prop & Contact Info */}
-          <Reveal x={-80} className="lg:col-span-5 space-y-6">
+          <Reveal x={-80} className="lg:col-span-6 space-y-5">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
               Book a Strategy Call with Our{" "}
-              <span className="bg-gradient-to-r from-[#1569a9] to-[#0d5a8f] bg-clip-text text-transparent">
-                AI Architects
-              </span>
+              <span className="text-[#1569a9]">AI Team</span>
             </h2>
 
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
@@ -133,43 +131,41 @@ export default function BookACall() {
           </Reveal>
 
           {/* Right Column: Interactive Booking Form */}
-          <Reveal x={80} delay={0.15} className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#f9f7ef] border border-neutral-300/90 shadow-xl p-6 sm:p-8 md:p-10 relative">
-              <div className="mb-6 pb-4 border-b border-neutral-300 flex items-center justify-between">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-900">
-                    Request a Discovery Call
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-                    Fill in your details and an EnterpriseSI AI strategist will confirm a calendar invite within 24 hours.
-                  </p>
-                </div>
+          <Reveal x={80} delay={0.15} className="lg:col-span-6">
+            <div className="w-full max-w-lg lg:ml-auto rounded-2xl bg-[#f9f7ef] border border-neutral-300/90 shadow-lg p-4 sm:p-5 relative">
+              <div className="mb-3 pb-2.5 border-b border-neutral-300">
+                <h3 className="text-base sm:text-lg font-bold text-neutral-900">
+                  Request a Discovery Call
+                </h3>
+                <p className="text-xs text-neutral-500 mt-0.5">
+                  Confirm a calendar invite within 24 hours.
+                </p>
               </div>
 
               {isSubmitted ? (
-                <div className="py-12 px-6 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-blue-100 text-[#1569a9] flex items-center justify-center mx-auto shadow-xs">
-                    <CheckCircle2 className="w-8 h-8" />
+                <div className="py-8 px-4 text-center space-y-3">
+                  <div className="w-12 h-12 rounded-full bg-blue-100 text-[#1569a9] flex items-center justify-center mx-auto shadow-xs">
+                    <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="text-2xl font-bold text-neutral-900">
+                  <h4 className="text-lg font-bold text-neutral-900">
                     Call Request Received!
                   </h4>
-                  <p className="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-                    Thank you for reaching out. A senior solutions architect from EnterpriseSI will review your request and send calendar coordinates to your email.
+                  <p className="text-xs sm:text-sm text-neutral-600 max-w-sm mx-auto leading-relaxed">
+                    Thank you for reaching out. A strategist from EnterpriseSI will review your request and send calendar coordinates to your email.
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="mt-4 px-5 py-2.5 rounded-xl border border-neutral-300 text-neutral-700 text-sm font-medium hover:bg-[#f2efe4] transition-colors cursor-pointer"
+                    className="mt-2 px-4 py-2 rounded-xl border border-neutral-300 text-neutral-700 text-xs sm:text-sm font-medium hover:bg-[#f2efe4] transition-colors cursor-pointer"
                   >
                     Submit Another Request
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-2.5">
                   {/* Name Row: First Name & Last Name */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="call-firstName" className="text-xs font-semibold text-neutral-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="space-y-1">
+                      <Label htmlFor="call-firstName" className="text-[11px] font-semibold text-neutral-700">
                         First Name *
                       </Label>
                       <Input
@@ -178,11 +174,11 @@ export default function BookACall() {
                         type="text"
                         placeholder="e.g. John"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                        className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="call-lastName" className="text-xs font-semibold text-neutral-700">
+                    <div className="space-y-1">
+                      <Label htmlFor="call-lastName" className="text-[11px] font-semibold text-neutral-700">
                         Last Name *
                       </Label>
                       <Input
@@ -191,15 +187,15 @@ export default function BookACall() {
                         type="text"
                         placeholder="e.g. Doe"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                        className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
                   </div>
 
                   {/* Email & LinkedIn Row */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="call-email" className="text-xs font-semibold text-neutral-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-end">
+                    <div className="flex flex-col gap-1">
+                      <Label htmlFor="call-email" className="h-4 flex items-center text-[11px] font-semibold text-neutral-700 leading-none">
                         Email Address *
                       </Label>
                       <Input
@@ -208,53 +204,53 @@ export default function BookACall() {
                         type="email"
                         placeholder="john.doe@company.com"
                         required
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                        className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="call-linkedin" className="text-xs font-semibold text-neutral-700 flex items-center gap-1.5">
-                        <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
-                        LinkedIn Profile (Optional)
+                    <div className="flex flex-col gap-1">
+                      <Label htmlFor="call-linkedin" className="h-4 flex items-center gap-1 text-[11px] font-semibold text-neutral-700 leading-none">
+                        <Linkedin className="w-3 h-3 text-[#0A66C2] shrink-0" />
+                        <span>LinkedIn (Optional)</span>
                       </Label>
                       <Input
                         id="call-linkedin"
                         name="linkedin"
                         type="url"
                         placeholder="https://linkedin.com/in/username"
-                        className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                        className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                       />
                     </div>
                   </div>
 
                   {/* Status Toggle (Employee vs Student) */}
-                  <div className="space-y-2 pt-1">
-                    <Label className="text-xs font-semibold text-neutral-700 block">
+                  <div className="space-y-1">
+                    <Label className="text-[11px] font-semibold text-neutral-700 block">
                       Current Status *
                     </Label>
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <button
                         type="button"
                         onClick={() => setStatus("employee")}
-                        className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
+                        className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                           status === "employee"
                             ? "bg-[#1569a9] text-white border-[#1569a9] shadow-sm"
                             : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                         }`}
                       >
-                        <Briefcase className="w-4 h-4" />
+                        <Briefcase className="w-3.5 h-3.5" />
                         <span>Employee / Professional</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setStatus("student")}
-                        className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
+                        className={`flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer ${
                           status === "student"
                             ? "bg-[#1569a9] text-white border-[#1569a9] shadow-sm"
                             : "bg-[#f9f7ef] text-neutral-700 border-neutral-300 hover:border-neutral-400 hover:bg-[#f2efe4]"
                         }`}
                       >
-                        <GraduationCap className="w-4 h-4" />
+                        <GraduationCap className="w-3.5 h-3.5" />
                         <span>Student</span>
                       </button>
                     </div>
@@ -262,99 +258,99 @@ export default function BookACall() {
 
                   {/* Conditional Fields based on Status */}
                   {status === "employee" ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-neutral-100/60 border border-neutral-200/80 transition-all">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="call-company" className="text-xs font-semibold text-neutral-700">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-neutral-100/60 border border-neutral-200/80 transition-all">
+                      <div className="space-y-1">
+                        <Label htmlFor="call-company" className="text-[11px] font-semibold text-neutral-700">
                           Current Company *
                         </Label>
                         <Input
                           id="call-company"
                           name="company"
                           type="text"
-                          placeholder="e.g. Microsoft, Deloitte, Acme Corp"
+                          placeholder="e.g. Microsoft, Acme Corp"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                          className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
-                      <div className="space-y-1.5">
-                        <Label htmlFor="call-role" className="text-xs font-semibold text-neutral-700">
-                          Current Role / Job Title *
+                      <div className="space-y-1">
+                        <Label htmlFor="call-role" className="text-[11px] font-semibold text-neutral-700">
+                          Current Role *
                         </Label>
                         <Input
                           id="call-role"
                           name="role"
                           type="text"
-                          placeholder="e.g. Lead AI Architect, VP Engineering"
+                          placeholder="e.g. VP Engineering"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                          className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-neutral-100/60 border border-neutral-200/80 transition-all">
-                      <div className="space-y-1.5">
-                        <Label htmlFor="call-university" className="text-xs font-semibold text-neutral-700">
-                          University / College Name *
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-2.5 rounded-xl bg-neutral-100/60 border border-neutral-200/80 transition-all">
+                      <div className="space-y-1">
+                        <Label htmlFor="call-university" className="text-[11px] font-semibold text-neutral-700">
+                          University / College *
                         </Label>
                         <Input
                           id="call-university"
                           name="university"
                           type="text"
-                          placeholder="e.g. Stanford University, IIT, BITS"
+                          placeholder="e.g. Stanford, IIT, BITS"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                          className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
-                      <div className="space-y-1.5">
-                        <Label htmlFor="call-degree" className="text-xs font-semibold text-neutral-700">
+                      <div className="space-y-1">
+                        <Label htmlFor="call-degree" className="text-[11px] font-semibold text-neutral-700">
                           Degree / Major *
                         </Label>
                         <Input
                           id="call-degree"
                           name="degree"
                           type="text"
-                          placeholder="e.g. B.Tech Computer Science, MS AI"
+                          placeholder="e.g. B.Tech CS, MS AI"
                           required
-                          className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
+                          className="h-8 text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9]"
                         />
                       </div>
                     </div>
                   )}
 
                   {/* Optional Message */}
-                  <div className="space-y-1.5">
-                    <Label htmlFor="call-message" className="text-xs font-semibold text-neutral-700">
-                      Notes or Discussion Objectives (optional)
+                  <div className="space-y-1">
+                    <Label htmlFor="call-message" className="text-[11px] font-semibold text-neutral-700">
+                      Notes (optional)
                     </Label>
                     <Textarea
                       id="call-message"
                       name="message"
-                      rows={3}
-                      placeholder="Share any specific AI topics, pilot initiatives, or questions you would like to discuss..."
-                      className="bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] resize-none"
+                      rows={2}
+                      placeholder="Topics, pilot initiatives, or questions..."
+                      className="min-h-[54px] text-xs bg-[#f9f7ef] border-neutral-300 focus:border-[#1569a9] resize-none"
                     />
                   </div>
 
                   {/* Submit Button */}
-                  <div className="pt-2">
+                  <div className="pt-0.5">
                     <button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1569a9] hover:bg-[#0d5a8f] text-white font-medium text-sm sm:text-base transition-all duration-200 shadow-md shadow-[#1569a9]/25 hover:shadow-lg hover:shadow-[#1569a9]/35 cursor-pointer disabled:opacity-60"
+                      className="w-full flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#1569a9] hover:bg-[#0d5a8f] text-white font-medium text-sm transition-all duration-200 shadow-md shadow-[#1569a9]/25 hover:shadow-lg hover:shadow-[#1569a9]/35 cursor-pointer disabled:opacity-60"
                     >
                       {isLoading ? (
                         <span>Submitting Request...</span>
                       ) : (
                         <>
                           <span>Schedule Call</span>
-                          <Send className="w-4 h-4" />
+                          <Send className="w-3.5 h-3.5" />
                         </>
                       )}
                     </button>
                   </div>
 
-                  <p className="text-[11px] text-center text-neutral-500 mt-2">
-                    By submitting, you agree to our privacy policy. We will never share your personal or company information.
+                  <p className="text-[10px] text-center text-neutral-500">
+                    By submitting, you agree to our privacy policy.
                   </p>
                 </form>
               )}

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Lock, Sparkles, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Lock, Sparkles, X } from "lucide-react";
 
 const PLANS = [
   {
@@ -128,6 +128,7 @@ function formatPrice(amount, currency) {
 export default function PricingSection({ isHomePage = false }) {
   const [currency, setCurrency] = useState("INR");
   const [foundationDuration, setFoundationDuration] = useState("6m");
+  const [showDetails, setShowDetails] = useState(false);
 
   useEffect(() => {
     setCurrency(detectIsIndia() ? "INR" : "USD");
@@ -175,13 +176,13 @@ export default function PricingSection({ isHomePage = false }) {
                 }`}
               >
                 {/* Plan Title & Badge */}
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-xl font-bold text-neutral-900">
+                <div className="flex items-center justify-between gap-2 min-h-[2rem]">
+                  <h3 className="text-lg sm:text-xl font-bold text-neutral-900 leading-tight">
                     {plan.name}
                   </h3>
                   {plan.badge && (
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
+                      className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
                         plan.popular
                           ? "bg-[#1569a9]/10 text-[#1569a9]"
                           : plan.isCustom
@@ -194,32 +195,32 @@ export default function PricingSection({ isHomePage = false }) {
                   )}
                 </div>
 
-                <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed min-h-[3.75rem] xl:min-h-[5.5rem]">
+                <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed min-h-[4rem] xl:min-h-[6rem]">
                   {plan.tagline}
                 </p>
 
                 {/* Price Block */}
-                <div className="mt-5 pt-5 border-t border-neutral-200/80">
+                <div className="mt-4 pt-5 border-t border-neutral-200/80">
                   {plan.isCustom ? (
-                    <div className="min-h-[4.5rem] flex flex-col justify-center">
-                      <div className="text-3xl font-extrabold tracking-tight text-neutral-900">
+                    <div className="min-h-[4.75rem]">
+                      <div className="text-3xl font-extrabold tracking-tight text-neutral-900 leading-none">
                         Let&apos;s talk
                       </div>
-                      <p className="mt-1 text-xs text-neutral-500">
+                      <p className="mt-2 text-xs text-neutral-500">
                         Volume licensing, annual billing &amp; dedicated support
                       </p>
                     </div>
                   ) : (
-                    <div className="min-h-[4.5rem]">
+                    <div className="min-h-[4.75rem]">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 leading-none">
                           {formattedCurrent}
                         </span>
                         <span className="text-xs font-medium text-neutral-500">
                           / person / mo
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-neutral-500">
+                      <p className="mt-2 text-xs text-neutral-500">
                         {plan.toggleEnabled
                           ? duration === "6m"
                             ? "6-month plan · Save 20% vs 3-month"
@@ -324,28 +325,44 @@ export default function PricingSection({ isHomePage = false }) {
                   </div>
                 </div>
 
-                {/* Features List */}
-                <div className="mt-6 pt-5 border-t border-neutral-200/80 flex-1 flex flex-col">
-                  <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-3">
-                    What&apos;s included
-                  </p>
-                  <ul className="space-y-2.5 text-sm text-neutral-700">
-                    {plan.included.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 text-[#1569a9] shrink-0 mt-0.5" />
-                        <span className="leading-snug">{item}</span>
-                      </li>
-                    ))}
-                    {plan.excluded.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-neutral-400"
-                      >
-                        <X className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
-                        <span className="leading-snug">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Features List (One click expands/collapses all cards) */}
+                <div className="mt-6 pt-4 border-t border-neutral-200/80 flex-1 flex flex-col">
+                  <button
+                    type="button"
+                    aria-expanded={showDetails}
+                    onClick={() => setShowDetails((prev) => !prev)}
+                    className="flex w-full items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-[#1569a9] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] rounded-md py-1"
+                  >
+                    <span>
+                      {showDetails ? "Hide details" : "What\u2019s included"}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        showDetails ? "rotate-180 text-[#1569a9]" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {showDetails && (
+                    <ul className="mt-3 space-y-2.5 text-sm text-neutral-700">
+                      {plan.included.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <Check className="w-4 h-4 text-[#1569a9] shrink-0 mt-0.5" />
+                          <span className="leading-snug">{item}</span>
+                        </li>
+                      ))}
+                      {plan.excluded.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-neutral-400"
+                        >
+                          <X className="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
+                          <span className="leading-snug">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
             );
