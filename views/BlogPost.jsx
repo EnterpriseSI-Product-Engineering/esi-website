@@ -1,6 +1,4 @@
-"use client";
-
-import { useParams, notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Sparkles, Calendar, ArrowLeft, Mail, Phone } from "lucide-react";
 import { getBlogBySlug } from "@/data/blogs";
@@ -97,9 +95,7 @@ const ContentBlock = ({ block }) => {
   }
 };
 
-const BlogPost = ({ slug: propSlug }) => {
-  const params = useParams();
-  const slug = propSlug || params?.slug;
+const BlogPost = ({ slug }) => {
   const post = getBlogBySlug(slug);
 
   if (!post) {

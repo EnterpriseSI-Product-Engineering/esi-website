@@ -1,8 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import { GradientCard } from "@/components/ui/animatedcard";
-import { motion as Motion } from "framer-motion";
+import { Reveal } from "@/components/common/ScrollEffects";
 
 const innovations = [
   {
@@ -98,20 +96,12 @@ const innovations = [
   },
 ];
 
-const getSlideInitial = (index) => {
-  const col = index % 3;
-  if (col === 0) return { opacity: 0, y: 35, x: -15 };
-  if (col === 2) return { opacity: 0, y: 35, x: 15 };
-  return { opacity: 0, y: 35, x: 0 };
-};
-
 const ProductInnovation = () => {
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28 overflow-hidden">
-      <Motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+      <Reveal
+        y={30}
+        duration={0.6}
         className="max-w-5xl mx-auto text-center mb-10 sm:mb-14 md:mb-16 mt-6 sm:mt-12 md:mt-16"
       >
         <div className="inline-flex items-center px-3.5 py-1 sm:px-4 sm:py-1.5 mb-6 sm:mb-8 rounded-full bg-[#1569a9]/5 border border-[#1569a9]/20">
@@ -123,7 +113,7 @@ const ProductInnovation = () => {
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6 tracking-tight">
           <span>Product Innovations</span>
         </h1>
-      </Motion.div>
+      </Reveal>
 
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {innovations.map((item, index) => {
@@ -153,16 +143,11 @@ const ProductInnovation = () => {
           );
 
           return (
-            <Motion.div
+            <Reveal
               key={item.id}
-              initial={getSlideInitial(index)}
-              whileInView={{ opacity: 1, y: 0, x: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.6,
-                delay: (index % 3) * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              y={35}
+              duration={0.6}
+              delay={(index % 3) * 0.12}
               className="h-full"
             >
               {item.link ? (
@@ -172,7 +157,7 @@ const ProductInnovation = () => {
               ) : (
                 cardBody
               )}
-            </Motion.div>
+            </Reveal>
           );
         })}
       </div>

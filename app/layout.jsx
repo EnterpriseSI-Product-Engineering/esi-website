@@ -4,6 +4,7 @@ import Navbar from "@/components/common/Navbar";
 import CTA from "@/components/common/CTA";
 import Footer from "@/components/common/Footer";
 import ClientProviders from "@/components/common/ClientProviders";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -12,6 +13,17 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: "EnterpriseSI - Accelerating Enterprise AI Journey",
+    description:
+      "Enterprise AI training, agentic AI platforms and AI-native workforce programs.",
+  },
+  twitter: { card: "summary_large_image" },
   title: "EnterpriseSI - Accelerating Enterprise AI Journey",
   description:
     "Accelerating Enterprise SuperIntelligence Journeys. We are creating pathways for Enterprises to embrace Artificial General Intelligence for Digital Business Transformation.",
@@ -35,6 +47,18 @@ export default function RootLayout({ children }) {
         <CTA />
         <Footer />
         <ClientProviders />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: SITE_NAME,
+              url: SITE_URL,
+              logo: `${SITE_URL}/logo/android-chrome-512x512.png`,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

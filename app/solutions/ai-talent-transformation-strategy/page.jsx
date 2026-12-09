@@ -2,6 +2,8 @@ import AITalentTransformationStrategy from "@/views/AITalentTransformationStrate
 
 export const metadata = {
   title: "AI Talent Transformation Strategy | EnterpriseSI",
+  description:
+    "Build an AI-native workforce with AI scoring, skilling roadmaps and talent transformation strategy tailored to your enterprise.",
 };
 
 export default function Page() {

@@ -1,16 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { programs } from "@/data/programs";
-
-const COURSE_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "technical", label: "Technical Program" },
-  { id: "business", label: "Business Program" },
-  { id: "domain", label: "Domain Training" },
-];
+import CourseCatalog from "@/components/courses/CourseCatalog";
 
 const domainInDepthCourses = [
   {
@@ -166,100 +157,64 @@ const CourseCard = ({ slug, title, overview, index, comingSoon }) => {
 };
 
 const Courses = () => {
-  const [activeFilter, setActiveFilter] = useState("all");
+  const programCards = programs.map((program, index) => ({
+    id: program.slug,
+    track: program.overview?.track,
+    node: (
+      <CourseCard
+        slug={program.slug}
+        title={program.title}
+        overview={program.overview}
+        index={index}
+        comingSoon={program.comingSoon}
+      />
+    ),
+  }));
 
-  const filteredPrograms =
-    activeFilter === "technical"
-      ? programs.filter((p) => p.overview?.track === "engineering")
-      : activeFilter === "business"
-        ? programs.filter((p) => p.overview?.track === "strategy")
-        : programs;
+  const intro = (
+    <>
+      <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
+        Advance Your Career in{" "}
+        <span className="text-[#1569a9]">Applied Agentic AI</span>
+      </h1>
+      <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
+        Learn directly from practitioners through structured modules, live
+        AI labs, and real-world use cases, building the skills to design
+        workflows, ship intelligent agents, and deploy enterprise AI.
+      </p>
+    </>
+  );
 
-  const showPrograms = activeFilter !== "domain";
-  const showDomain = activeFilter === "all" || activeFilter === "domain";
+  const domainSection = (
+    <section id="domain-in-depth" className="scroll-mt-28 bg-[#f9f7ef]">
+      <div className="max-w-5xl mx-auto mb-8 text-center">
+        <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+          Domain in-Depth
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-neutral-300/80 bg-white max-w-5xl mx-auto">
+        {domainInDepthCourses.map((course, index) => (
+          <CourseCard
+            key={course.slug}
+            slug={course.slug}
+            title={course.title}
+            overview={{ trackLabel: "Domain in-Depth" }}
+            index={index}
+            comingSoon
+          />
+        ))}
+      </div>
+    </section>
+  );
 
   return (
     <div className="pt-32 md:pt-40 pb-20 bg-[#f9f7ef] min-h-screen">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Main Header + Filter Bar */}
-        <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
-            Advance Your Career in{" "}
-            <span className="text-[#1569a9]">Applied Agentic AI</span>
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
-            Learn directly from practitioners through structured modules, live
-            AI labs, and real-world use cases, building the skills to design
-            workflows, ship intelligent agents, and deploy enterprise AI.
-          </p>
-
-          {/* Filter Pills */}
-          <div
-            role="group"
-            aria-label="Filter courses by category"
-            className="mt-8 grid grid-cols-2 sm:inline-flex w-full sm:w-auto items-center gap-1.5 sm:gap-1 p-1.5 rounded-xl bg-[#f2efe4] border border-neutral-300/80"
-          >
-            {COURSE_FILTERS.map((filter) => {
-              const isActive = activeFilter === filter.id;
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveFilter(filter.id)}
-                  className={`px-3 sm:px-4 py-2.5 sm:py-2 text-xs sm:text-sm font-medium rounded-lg text-center whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
-                    isActive
-                      ? "bg-[#1569a9] text-white shadow-xs"
-                      : "text-neutral-700 hover:text-neutral-900"
-                  }`}
-                >
-                  {filter.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* COURSES / PROGRAMS */}
-        {showPrograms && (
-          <section id="programs" className="scroll-mt-28 bg-[#f9f7ef]">
-            <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-neutral-300/80 bg-white max-w-5xl mx-auto">
-              {filteredPrograms.map((program, index) => (
-                <CourseCard
-                  key={program.slug}
-                  slug={program.slug}
-                  title={program.title}
-                  overview={program.overview}
-                  index={index}
-                  comingSoon={program.comingSoon}
-                />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* DOMAIN IN-DEPTH */}
-        {showDomain && (
-          <section id="domain-in-depth" className="scroll-mt-28 bg-[#f9f7ef]">
-            <div className="max-w-5xl mx-auto mb-8 text-center">
-              <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
-                Domain in-Depth
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-neutral-300/80 bg-white max-w-5xl mx-auto">
-              {domainInDepthCourses.map((course, index) => (
-                <CourseCard
-                  key={course.slug}
-                  slug={course.slug}
-                  title={course.title}
-                  overview={{ trackLabel: "Domain in-Depth" }}
-                  index={index}
-                  comingSoon
-                />
-              ))}
-            </div>
-          </section>
-        )}
+        <CourseCatalog
+          intro={intro}
+          programCards={programCards}
+          domainSection={domainSection}
+        />
 
         {/* WHY CHOOSE US */}
         <section id="why-choose-us" className="scroll-mt-28 border-t border-neutral-200 pt-16 bg-[#f9f7ef]">

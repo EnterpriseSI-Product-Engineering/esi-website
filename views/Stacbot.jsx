@@ -1,5 +1,3 @@
-"use client";
-
 import StacbotDifference from "../components/stacbot/StacbotDifference";
 import StacbotHero from "../components/stacbot/StacbotHero";
 import StacbotInAction from "../components/stacbot/StacbotInAction";

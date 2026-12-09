@@ -1,5 +1,3 @@
-"use client";
-
 import { AboutHero, TeamBehindPlatform, AboutImpact } from "@/components/about";
 
 const About = () => {

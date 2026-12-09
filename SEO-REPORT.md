@@ -1,0 +1,65 @@
+# SEO Report: Client → Server Rendering (EnterpriseSI, Next.js 16 App Router)
+
+Scope: audit of this repo's code only. I did not inspect the live site, Search Console, or any ranking or keyword data, so none of those are claimed here. `next build` passes after the changes (41 routes).
+
+## 1. Findings
+
+The project uses the App Router with `cacheComponents: true`. Every page is a thin server `page.jsx` that renders a component from `views/`. 11 of the 33 view files started with `"use client"`, which pushed whole page trees into the client bundle.
+
+| View | Why it was client | Verdict |
+|---|---|---|
+| Home, About, Pricing, Stacbot, AgenticAIBusinessPilotAccelerators, AITalentTransformationStrategy | Nothing. No hooks, events or browser APIs. | Unnecessary, **fixed** |
+| BlogPost | `useParams()`, but `slug` is already passed as a prop. | Unnecessary, **fixed** |
+| ProductInnovation | `framer-motion` animations only. | **Fixed** (animations moved to the existing `Reveal` client wrapper) |
+| Courses | `useState` for the filter pills. | **Fixed** (client island holds the filter only) |
+| AgenticAIBuilderPlayground, AIForwardDeployedArchitect, Demo | Carousels with timers, a modal download form, a demo form. | Genuinely interactive, **left as is** (see P2) |
+
+Even before the changes, Next.js pre-renders client components, so the HTML was crawlable. The gains are a smaller JS bundle, better INP/LCP, and content that no longer depends on hydration.
+
+## 2. Changes made
+
+**Client → server**
+- Removed `"use client"` from `views/Home.jsx`, `About.jsx`, `Pricing.jsx`, `Stacbot.jsx`, `AgenticAIBusinessPilotAccelerators.jsx` and `AITalentTransformationStrategy.jsx`.
+- Removed it from `components/home/OurVision.jsx` and `components/labs/labpros.jsx`, which had no client features.
+- `views/BlogPost.jsx`: dropped `useParams`; it now uses the `slug` prop only.
+- `views/ProductInnovation.jsx`: replaced `Motion.div` with `<Reveal>` from `components/common/ScrollEffects.jsx`. The cards no longer slide in from the sides, only up.
+- `views/Courses.jsx`: now a server component. It renders the h1, intro, all cards, the domain list and the "Why EnterpriseSI" section.
+- New `components/courses/CourseCatalog.jsx` is a small client island that owns only the filter state. It receives the server-rendered nodes as props.
+
+**SEO foundations**
+- `lib/site.js` holds `SITE_URL` (`https://enterprisesi.co`, taken from the Footer links) and `SITE_NAME`.
+- `app/layout.jsx` adds `metadataBase`, a self-referencing canonical per page (`alternates.canonical: "./"`), Open Graph and Twitter defaults, and Organization JSON-LD.
+- Unique `description` added to the 31 pages that had none. The course descriptions come from `data/programs.json`.
+- `app/robots.js` allows all crawlers and points to the sitemap.
+- `app/sitemap.js` discovers routes from `app/` at build time and appends blog slugs. `/masterclass` is excluded because it returns 404.
+
+**Folder rearrangement:** none. The structure (`app/` for routes, `views/` for page bodies, `components/<feature>/`) is consistent. Moving files would add churn without any SEO gain.
+
+## 3. Verified in build output
+- `/courses` HTML contains the `<h1>` and `<link rel="canonical" href="https://enterprisesi.co/courses">`.
+- The sitemap lists 35 URLs, and `robots.txt` references it.
+
+## 4. Remaining issues
+
+| Pri | Issue | Impact | Fix |
+|---|---|---|---|
+| P0 | No `og:image` set; there is no 1200×630 image in `public/`. | Weak social and link previews | Add `app/opengraph-image.png` or set `openGraph.images`. |
+| P0 | Footer links to internal pages use absolute `https://enterprisesi.co/...` URLs, and some point to different paths than this repo serves. | Possible broken links or redirect chains; skips client-side navigation | Use relative `next/link` paths and verify each route exists. |
+| P1 | Blog posts have no `Article` JSON-LD. Course pages have no `Course` JSON-LD. | Rich-result eligibility | Add JSON-LD in `blogs/[slug]/page.jsx` and in each course page, generated from `data/`. |
+| P1 | Blog detail route shows as "Partial Prerender" (`◐`) in the build output. Likely `await params` in `generateMetadata` under `cacheComponents`. | Slower first byte than fully static | Verify that the route is prerendered for known slugs. |
+| P1 | `/team` is a placeholder (`<h1>team page</h1>`) and is in the sitemap. | Thin content | Build it out or remove it from the sitemap and mark it noindex. |
+| P1 | `AuroraBackground` (Stacbot) renders a `<main>` nested inside the layout's `<main>`. | Invalid HTML | Change it to `<div>`. |
+| P2 | `AgenticAIBuilderPlayground` (745 lines) and `AIForwardDeployedArchitect` (586 lines) are fully client components. | Heavy hydration | Extract the carousel, accordion and modal into small client components, as done for Courses. |
+| P2 | `Navbar`, `Footer` and `CTA` are client components in the root layout. | Shipped on every page | Footer and CTA are probably splittable: keep only the interactive bits client-side. |
+| P2 | `Reveal`/framer-motion sets `opacity:0` in the initial HTML for animated sections. | Content hidden until JS runs (Google renders JS, but it hurts perceived performance) | Prefer CSS animations or animate only decorative elements. |
+| P2 | Labs and Stacbot hero images use plain `<img>`, including a third-party CDN URL. | LCP and CLS | Use `next/image` and self-host. |
+| P3 | `public/vite.svg` is unused. | Cosmetic | Delete. |
+
+## 5. Keyword and content direction (strategic, no volume data)
+The current copy is brand-led ("EnterpriseSI", "Agentic AI") and does not match the terms buyers search for. Pairing the existing course pages with intent-specific phrases would help. Search volumes were not available to me, so validate each term in Search Console or a keyword tool first.
+- **B2B (corporate training):** enterprise AI training, AI upskilling for employees, corporate agentic AI workshops. Send these to `/solutions/*` pages with "Request Corporate Training" and "Contact Sales" CTAs.
+- **B2C (individual courses):** AI agents course, RAG course, Forward Deployed Engineer certification. Send these to `/courses/*` pages with "Enroll Now" and "View Curriculum" CTAs.
+- Keep B2B and B2C intent on separate pages, which the current `/solutions` vs `/courses` split already supports.
+- Blog: there is one post. A cluster around BFSI AI adoption, FDE roles and RAG would build topical authority.
+
+No ranking improvement is guaranteed. These changes remove technical blockers and improve page weight, and rankings depend on content quality and authority over time.

@@ -1,5 +1,3 @@
-"use client";
-
 import HeroSlider from "@/components/home/HeroSlider";
 import { About3DSection } from "@/components/about";
 import OurVision from "@/components/home/OurVision";

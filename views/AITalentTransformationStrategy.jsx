@@ -1,5 +1,3 @@
-"use client";
-
 import { Sparkles, AlertTriangle, Lightbulb, Users, Target, BarChart3, Zap, Settings, TrendingUp } from "lucide-react";
 import { GradientCard } from "@/components/ui/animatedcard";
 
