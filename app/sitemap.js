@@ -2,12 +2,12 @@ import { SITE_URL } from "@/lib/site";
 import { blogs } from "@/data/blogs";
 
 // Routes are discovered from the filesystem at build time so new pages are
-// never forgotten. /masterclass is excluded (it returns 404 for now).
+// never forgotten. /masterclass (404) and /team (noindex placeholder) are excluded.
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const APP_DIR = join(process.cwd(), "app");
-const EXCLUDE = new Set(["/masterclass"]);
+const EXCLUDE = new Set(["/masterclass", "/team"]);
 
 function walk(dir, base = "") {
   const routes = [];

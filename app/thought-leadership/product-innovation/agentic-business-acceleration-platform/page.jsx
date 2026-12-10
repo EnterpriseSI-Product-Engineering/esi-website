@@ -1,7 +1,7 @@
 import AgenticBusinessAccelerationPlatform from "@/views/AgenticBusinessAccelerationPlatform";
 
 export const metadata = {
-  title: "Agentic Business Acceleration Platform | EnterpriseSI",
+  title: "Agentic Business Acceleration Platform",
   description:
     "How our Agentic Business Acceleration Platform drives an AI-native enterprise transformation loop across people, process and technology.",
 };

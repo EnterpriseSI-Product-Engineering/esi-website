@@ -10,11 +10,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getBlogBySlug(slug);
-  if (!post) return { title: "Blog Post | EnterpriseSI" };
+  if (!post) return { title: "Blog Post" };
 
   return {
-    title: `${post.title} | EnterpriseSI`,
+    title: post.title,
     description: post.excerpt,
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.publishedAt,
+    },
   };
 }
 

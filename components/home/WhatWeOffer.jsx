@@ -41,7 +41,7 @@ export default function WhatWeOffer() {
 
   return (
     <div className="container mx-auto my-20">
-      <h1 className=" text-center text-5xl -mb-10">What we offer</h1>
+      <h2 className=" text-center text-5xl -mb-10">What we offer</h2>
       <StackingCards
         totalCards={cards.length}
         scrollOptions={{ container: container }}

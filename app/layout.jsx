@@ -24,7 +24,10 @@ export const metadata = {
       "Enterprise AI training, agentic AI platforms and AI-native workforce programs.",
   },
   twitter: { card: "summary_large_image" },
-  title: "EnterpriseSI - Accelerating Enterprise AI Journey",
+  title: {
+    default: "EnterpriseSI - Accelerating Enterprise AI Journey",
+    template: "%s | EnterpriseSI",
+  },
   description:
     "Accelerating Enterprise SuperIntelligence Journeys. We are creating pathways for Enterprises to embrace Artificial General Intelligence for Digital Business Transformation.",
   icons: {
@@ -40,7 +43,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={spaceGrotesk.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={spaceGrotesk.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="font-sans antialiased bg-[#f9f7ef]" suppressHydrationWarning>
         <Navbar />
         <main className="w-full min-h-screen bg-[#f9f7ef]">{children}</main>

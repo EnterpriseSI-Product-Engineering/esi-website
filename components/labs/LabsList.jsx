@@ -32,7 +32,7 @@ const LabsList = () => {
               <div className="border border-gray-200 rounded-full px-4 py-1 text-xs w-max">
                 medium
               </div>
-              <h1 className="text-2xl my-3">{data?.title}</h1>
+              <h3 className="text-2xl my-3">{data?.title}</h3>
               <p>
                 Lorem Ipsum is simply dummy text of the printing and typesetting
                 industry. Lorem Ipsum has been the industry's standard dummy

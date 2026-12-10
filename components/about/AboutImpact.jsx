@@ -28,7 +28,7 @@ const focusAreas = [
 const AboutImpact = () => {
   return (
     <div className="container mx-auto mt-20 px-4">
-      <h1 className="text-center text-3xl md:text-5xl mb-3">Our Vision & Focus Areas</h1>
+      <h2 className="text-center text-3xl md:text-5xl mb-3">Our Vision & Focus Areas</h2>
       <p className="mx-auto max-w-5xl text-center mb-10 text-base md:text-lg">
         At the core of our business is a commitment to bringing cutting-edge AI
         solutions to enterprises, driving innovation and transformation across
@@ -41,7 +41,7 @@ const AboutImpact = () => {
             <GradientCard key={index} className="border rounded-md h-full">
               <div className="flex p-4 items-center justify-center flex-col h-full">
                 <Icon className="w-8 h-8 mb-3" />
-                <h1 className="capitalize text-center">{area.title}</h1>
+                <h3 className="capitalize text-center">{area.title}</h3>
                 <p className="text-sm text-center mt-2">{area.description}</p>
               </div>
             </GradientCard>

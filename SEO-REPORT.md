@@ -63,3 +63,52 @@ The current copy is brand-led ("EnterpriseSI", "Agentic AI") and does not match 
 - Blog: there is one post. A cluster around BFSI AI adoption, FDE roles and RAG would build topical authority.
 
 No ranking improvement is guaranteed. These changes remove technical blockers and improve page weight, and rankings depend on content quality and authority over time.
+
+---
+
+# Phase 2: Navigation, headings, metadata and structured data
+
+Verified from `next build` output (static HTML): one `<h1>` on Home, Courses, Pricing, Stacbot, Labs and About; the Home page now links to all course pages; course and blog pages carry JSON-LD; `og:image` is set; `/team` is not in the sitemap.
+
+## Issues found and fixed
+
+| # | Issue | Fix | Pri |
+|---|---|---|---|
+| 1 | Navbar dropdown links (Radix) only render when opened, so the initial HTML had almost no internal links except the Footer. | The Footer is now the crawlable site map. `data/navigation.js` is the single source of links, covering Company, Products, Solutions, Courses (all live courses) and Resources. Footer uses `next/link` with relative URLs. | P0 |
+| 2 | Footer had a broken link (`/solutions/technical-ai-programs`) and omitted Courses, Pricing, Demo and Blogs. | Fixed path to `/solutions/ai-technical-programs` and added the missing pages. | P0 |
+| 3 | Heading hierarchy: Home, Pricing and About had no h1 in the view; Home slider, Stacbot, Labs and About had several. | One h1 per page. `HeroSlider`: only the front chapter is h1, others h2. `PricingSection`: h1 on `/pricing`, h2 on Home. Section headings in Stacbot, Labs, About and the unused home sections moved to h2/h3. Visual styles are unchanged because Tailwind classes set the sizes. | P0 |
+| 4 | Titles were generic "X \| EnterpriseSI". | `title.template` in `app/layout.jsx`; page titles are keyword-led (e.g. "AI Forward Deployed Engineer Course (80 Hours, 40 Labs)"). | P1 |
+| 5 | No share image. | `app/opengraph-image.jsx` generates a default 1200×630 image for all routes. | P1 |
+| 6 | No Course, Article or Breadcrumb structured data. | New `components/common/JsonLd.jsx`. `Course` and `BreadcrumbList` on course pages (Course skipped for "coming soon" programs); `BlogPosting` and `BreadcrumbList` on blog posts. | P1 |
+| 7 | Blog date was text only. | Added `publishedAt` (ISO) in `data/blogs.js`, `<time dateTime>` in the post and list, and `openGraph.publishedTime` in `generateMetadata`. | P1 |
+| 8 | Logo alt text was "logo". | Now "EnterpriseSI logo". Other images already had meaningful alt text. | P2 |
+| 9 | `/team` is a placeholder. | `noindex, follow` and removed from the sitemap. Build the page out, then remove the noindex. | P2 |
+
+## Deliberately not done
+- **FAQPage schema:** the `questions` in `data/programs.json` have no answers, and Google requires visible Q&A content. Add answers first.
+- **Flattening `/thought-leadership/product-innovation/*` URLs:** this needs a decision on the new URL structure and 301 redirects, since it changes indexed URLs. Recommended next.
+- **Breadcrumb schema on the other pages:** only course and blog pages have it so far.
+- **Navbar dropdown content:** left as is. The Footer carries the crawlable links, so the dropdown logic stays untouched to avoid UI regressions.
+- **Plain `<img>` to `next/image`:** the product screenshots are still plain `<img>`; this affects performance (LCP), not crawlability.
+
+## Remaining backlog
+1. Decide the new URLs for the product-innovation pages, then add redirects in `next.config.ts`.
+2. Add answers to the course questions, then FAQPage schema.
+3. Build out `/team`, then drop the noindex.
+4. Content: more blog posts targeting B2B and B2C terms (validate keywords with real data first).
+5. Move product screenshots to `next/image` and shorten the long blog title.
+
+## Phase 3: Navbar keywords
+Labels now use terms people search for, while URLs, dropdown layout and styling are unchanged (desktop and mobile menus updated together):
+
+| Before | After |
+|---|---|
+| Platform | AI Platform |
+| AI Native Talent | Enterprise AI Training |
+| Courses | AI Courses |
+| Thought Leadership | Resources |
+| "AI Enablement for your Employees" (dropdown heading) | Corporate AI Training & Employee Upskilling |
+| Blogs | Agentic AI Blogs |
+| View all courses | View all AI courses |
+
+The desktop menu is now a `<nav aria-label="Main navigation">` landmark, and the Footer group and link names match. Labels were kept short so the bar does not overflow at the `lg` breakpoint. Check this visually at 1024–1280px. These are keyword choices from judgment; validate them against Search Console query data once available.

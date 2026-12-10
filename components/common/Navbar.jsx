@@ -75,7 +75,7 @@ const Navbar = () => {
             <div className="flex items-center gap-2">
               <img
                 src={"/logo/android-chrome-512x512.png"}
-                alt={"logo"}
+                alt={"EnterpriseSI logo"}
                 title={"EnterpriseSI Logo"}
                 className="h-7 w-7 sm:h-8 sm:w-8"
               />
@@ -86,7 +86,8 @@ const Navbar = () => {
           </Link>
         </div>
         {/* nav menus */}
-        <div
+        <nav
+          aria-label="Main navigation"
           className={`hidden lg:block ${onDark ? "text-white" : "text-neutral-900"}`}
         >
           <ul className="flex items-center gap-1 text-[15px] font-medium whitespace-nowrap">
@@ -102,7 +103,7 @@ const Navbar = () => {
                 <DropdownMenuTrigger
                   className={navClass(pathname.startsWith("/product"))}
                 >
-                  Platform
+                  AI Platform
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -172,7 +173,7 @@ const Navbar = () => {
                 <DropdownMenuTrigger
                   className={navClass(pathname.startsWith("/solutions"))}
                 >
-                  AI Native Talent
+                  Enterprise AI Training
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -181,7 +182,7 @@ const Navbar = () => {
                   className="w-[400px] p-6 shadow-xl border-neutral-200"
                 >
                   <div className="text-sm font-medium text-[#1569a9] mb-3">
-                    AI Enablement for your Employees
+                    Corporate AI Training &amp; Employee Upskilling
                   </div>
                   <div className="space-y-2">
                     <Link href="/solutions/ai-talent-transformation-strategy">
@@ -222,7 +223,7 @@ const Navbar = () => {
                 <DropdownMenuTrigger
                   className={navClass(pathname.startsWith("/courses"))}
                 >
-                  Courses
+                  AI Courses
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -258,7 +259,7 @@ const Navbar = () => {
                     asChild
                     className="mt-1 justify-center p-3 rounded-lg cursor-pointer font-semibold text-[#1569a9] border-t border-neutral-200"
                   >
-                    <Link href="/courses">View all courses &rarr;</Link>
+                    <Link href="/courses">View all AI courses &rarr;</Link>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -284,7 +285,7 @@ const Navbar = () => {
                 <DropdownMenuTrigger
                   className={navClass(pathname.startsWith("/thought-leadership"))}
                 >
-                  Thought Leadership
+                  Resources
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
@@ -296,7 +297,7 @@ const Navbar = () => {
                     <Link href="/thought-leadership/blogs">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
                         <span className="text-neutral-900 font-medium">
-                          Blogs
+                          Agentic AI Blogs
                         </span>
                       </DropdownMenuItem>
                     </Link>
@@ -339,7 +340,7 @@ const Navbar = () => {
               </Link>
             </li> */}
           </ul>
-        </div>
+        </nav>
         {/* action button */}
         <div className="hidden lg:flex items-center gap-4">
           <Link href="/demo">
@@ -378,7 +379,7 @@ const Navbar = () => {
             </button>
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
-                Platform
+                AI Platform
               </div>
               <Link
                 href="/product"
@@ -404,7 +405,7 @@ const Navbar = () => {
             </div>
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
-                AI Native Talent
+                Enterprise AI Training
               </div>
               <Link
                 href="/solutions/ai-talent-transformation-strategy"
@@ -431,7 +432,7 @@ const Navbar = () => {
             </div>
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
-                Courses
+                AI Courses
               </div>
               {programs.map((p) =>
                 p.comingSoon ? (
@@ -458,7 +459,7 @@ const Navbar = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block pl-4 py-3 text-base"
               >
-                View all courses
+                View all AI courses
               </Link>
             </div>
             {/* <Link
@@ -470,14 +471,14 @@ const Navbar = () => {
             </Link> */}
             <div className=" border-b border-neutral-100 pb-4">
               <div className="py-2 text-lg font-semibold text-esi-primary">
-                Thought Leadership
+                Resources
               </div>
               <Link
                 href="/thought-leadership/blogs"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block pl-4 py-3 text-base"
               >
-                Blogs
+                Agentic AI Blogs
               </Link>
               <Link
                 href="/thought-leadership/product-innovation"

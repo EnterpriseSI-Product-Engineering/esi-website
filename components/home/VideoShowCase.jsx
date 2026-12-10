@@ -23,7 +23,7 @@ const VideoShowCase = ({
 
   return (
     <div className="h-[800px]">
-      <h1 className="text-center text-5xl -mb-10">See Kloudstac in Action</h1>
+      <h2 className="text-center text-5xl -mb-10">See Kloudstac in Action</h2>
       <div
         className={cn(
           "flex flex-row items-center z-30 mt-20 justify-center [perspective:1000px] relative overflow-auto sm:overflow-visible no-visible-scrollbar max-w-full w-full",

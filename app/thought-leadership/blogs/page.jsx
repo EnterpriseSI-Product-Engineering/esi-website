@@ -1,7 +1,7 @@
 import Blogs from "@/views/Blogs";
 
 export const metadata = {
-  title: "Blogs | EnterpriseSI",
+  title: "Blogs",
   description:
     "Insights from EnterpriseSI on agentic AI, enterprise AI adoption and building an AI-native workforce.",
 };

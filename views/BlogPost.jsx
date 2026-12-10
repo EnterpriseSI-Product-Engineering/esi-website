@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Sparkles, Calendar, ArrowLeft, Mail, Phone } from "lucide-react";
 import { getBlogBySlug } from "@/data/blogs";
+import JsonLd, { breadcrumbLd } from "@/components/common/JsonLd";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const ContentBlock = ({ block }) => {
   switch (block.type) {
@@ -102,8 +104,28 @@ const BlogPost = ({ slug }) => {
     notFound();
   }
 
+  const url = `${SITE_URL}/thought-leadership/blogs/${post.slug}`;
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+  const crumbs = breadcrumbLd([
+    ["Home", SITE_URL],
+    ["Blogs", `${SITE_URL}/thought-leadership/blogs`],
+    [post.title, url],
+  ]);
+
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
+      <JsonLd data={articleLd} />
+      <JsonLd data={crumbs} />
       <div className="max-w-3xl mx-auto mt-20">
         <Link
           href="/thought-leadership/blogs"
@@ -126,7 +148,7 @@ const BlogPost = ({ slug }) => {
 
         <div className="flex items-center gap-2 text-sm text-neutral-500 mb-10 pb-8 border-b border-neutral-200">
           <Calendar className="w-4 h-4" />
-          {post.date}
+          <time dateTime={post.publishedAt}>{post.date}</time>
         </div>
 
         <div>

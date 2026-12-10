@@ -27,7 +27,7 @@ const foundersContent = ({ founders }) => {
             />
           </div>
           <div className="text-center items-center my-3">
-            <h1 className="text-xl md:text-2xl">{founder.name}</h1>
+            <h3 className="text-xl md:text-2xl">{founder.name}</h3>
             <span className="-mb-1 text-xs">
               ( CEO & Head of AI Product Management )
             </span>
@@ -64,7 +64,7 @@ const foundersContent = ({ founders }) => {
 //             />
 //           </div>
 //           <div className="flex mt-2 flex-col">
-//             <h1 className="text-2xl">{founder.name}</h1>{" "}
+//             <h3 className="text-2xl">{founder.name}</h3>{" "}
 //             <span className="-mb-1 text-xs">( {founder.title} ) </span>
 //           </div>
 //           <p className="mb-3 mt-3">{founder.description}</p>
@@ -84,9 +84,9 @@ const TeamBehindPlatform = () => {
 
   return (
     <div id="teams" className="container mx-auto px-4 py-8">
-      {/* <h1 className="text-center text-5xl mb-10">
+      {/* <h2 className="text-center text-5xl mb-10">
         The People Behind the Platform
-      </h1> */}
+      </h2> */}
 
       {/* <div className="flex justify-center items-center w-full mb-8">
         <Tabs tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />

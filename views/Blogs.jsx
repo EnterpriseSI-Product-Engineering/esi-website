@@ -31,16 +31,16 @@ const Blogs = () => {
                     {post.category}
                   </span>
                 </div>
-                <h3 className="text-xl font-semibold text-neutral-900 mb-3 line-clamp-3 group-hover:bg-gradient-to-r group-hover:from-[#9333ea] group-hover:to-[#1569a9] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
+                <h2 className="text-xl font-semibold text-neutral-900 mb-3 line-clamp-3 group-hover:bg-gradient-to-r group-hover:from-[#9333ea] group-hover:to-[#1569a9] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
                   {post.title}
-                </h3>
+                </h2>
                 <p className="text-sm text-neutral-600 group-hover:text-neutral-700 transition-colors duration-300 flex-1 line-clamp-4">
                   {post.excerpt}
                 </p>
                 <div className="flex items-center justify-between mt-6 pt-4 border-t border-neutral-200">
                   <div className="flex items-center gap-1.5 text-xs text-neutral-500">
                     <Calendar className="w-3.5 h-3.5" />
-                    {post.date}
+                    <time dateTime={post.publishedAt}>{post.date}</time>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#1569a9] transition-transform duration-300 group-hover:translate-x-1" />
                 </div>

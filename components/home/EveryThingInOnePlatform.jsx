@@ -4,15 +4,15 @@ import MultiLang from "../ui/multilang";
 export default function EveryThingInOnePlatform() {
   return (
     <>
-      <h1 className=" text-center text-5xl mt-[100px]">
+      <h2 className=" text-center text-5xl mt-[100px]">
         Everything You Need in One Platform
-      </h1>
+      </h2>
       <div className="mt-20 flex gap-3">
         <div className="w-[25%] flex flex-col gap-3 ">
           <div className="h-[300px]">
             <GradientCard className=" rounded-md h-full ">
               <div className="p-4">
-                <h1 className=" text-2xl mb-3">Scalable Solutions</h1>
+                <h3 className=" text-2xl mb-3">Scalable Solutions</h3>
                 <p className="text-lg text-gray-600">
                   Our product scales effortlessly to meet the demands of any
                   organization size.
@@ -70,7 +70,7 @@ export default function EveryThingInOnePlatform() {
           <div className="h-[300px]">
             <GradientCard className=" rounded-md h-full ">
               <div className="p-4">
-                <h1 className=" text-2xl mb-3">Built for Enterprise</h1>
+                <h3 className=" text-2xl mb-3">Built for Enterprise</h3>
                 <p className="text-lg text-gray-600 w-[85%]">
                   An architecture meticulously crafted for scalability, robust
                   security, and strict adherence to industry standards.
@@ -84,7 +84,7 @@ export default function EveryThingInOnePlatform() {
             <GradientCard className=" rounded-md h-full ">
               <div className="grid grid-cols-2 h-full p-1 items-center ">
                 <div className="ml-4">
-                  <h1 className=" text-2xl mb-3">Advanced Security</h1>
+                  <h3 className=" text-2xl mb-3">Advanced Security</h3>
                   <p className="text-lg text-gray-600 w-[85%]">
                     Built-in advanced security features to protect your data and
                     ensure compliance.
@@ -168,7 +168,7 @@ export default function EveryThingInOnePlatform() {
                   <MultiLang />
                 </div>
                 <div>
-                  <h1 className=" text-2xl mb-3">Multi-Lingual</h1>
+                  <h3 className=" text-2xl mb-3">Multi-Lingual</h3>
                   <p className="text-lg text-gray-600 w-[85%]">
                     Stay compliant with regulatory requirements and ensure data
                     security.
@@ -182,7 +182,7 @@ export default function EveryThingInOnePlatform() {
           <div className="h-[300px]">
             <GradientCard className=" rounded-md h-full ">
               <div className="p-4">
-                <h1 className=" text-2xl mb-3">Compliance & Governance</h1>
+                <h3 className=" text-2xl mb-3">Compliance & Governance</h3>
                 <p className="text-lg text-gray-600 w-[85%]">
                   Adhere to industry standards and governance frameworks with
                   our compliant solutions.
@@ -193,7 +193,7 @@ export default function EveryThingInOnePlatform() {
           <div className="h-[300px]">
             <GradientCard className=" rounded-md h-full ">
               <div className="p-4">
-                <h1 className=" text-2xl mb-3">Regulatory Compliance</h1>
+                <h3 className=" text-2xl mb-3">Regulatory Compliance</h3>
                 <p className="text-lg text-gray-600 w-[85%]">
                   Stay compliant with regulatory requirements and ensure data
                   security.

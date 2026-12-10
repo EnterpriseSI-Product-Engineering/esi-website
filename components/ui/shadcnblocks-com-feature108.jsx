@@ -5,9 +5,9 @@ const Feature108 = ({ heading, description }) => {
     <section className="py-32 bg-[#f9f7ef]">
       <div className="container mx-auto">
         <div className="flex flex-col items-center gap-4 text-center">
-          <h1 className="max-w-2xl text-3xl font-semibold md:text-4xl">
+          <h2 className="max-w-2xl text-3xl font-semibold md:text-4xl">
             {heading}
-          </h1>
+          </h2>
           <p className="text-muted-foreground max-w-3xl mx-auto">
             {description}
           </p>

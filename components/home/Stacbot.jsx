@@ -5,9 +5,9 @@ import { IMGS } from "@/assets";
 export default function Stacbot() {
   return (
     <div className="w-full py-20 lg:py-40 ">
-      <h1 className=" text-center text-5xl max-w-4xl mx-auto">
+      <h2 className=" text-center text-5xl max-w-4xl mx-auto">
         An Enterprise-Ready GenAI Assistant for Every User
-      </h1>
+      </h2>
       <p className="text-xl text-center max-w-2xl mx-auto mt-2 mb-10">
         Stacbot transforms static training into dynamic conversation, helping
         teams unlock value from your labs, tools, and infrastructure.

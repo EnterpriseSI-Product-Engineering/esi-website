@@ -1,7 +1,7 @@
 import AITechWebinarSeries from "@/views/AITechWebinarSeries";
 
 export const metadata = {
-  title: "AITech Webinar Series | EnterpriseSI",
+  title: "AITech Webinar Series",
   description:
     "AITech webinar series from EnterpriseSI on agentic AI, enterprise adoption and engineering practices.",
 };

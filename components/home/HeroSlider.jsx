@@ -227,9 +227,15 @@ export default function HeroSlider() {
                         : "-translate-x-1 scale-[0.97] z-10 opacity-90 bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] border-[#1569a9]/25 shadow-[0_10px_22px_rgba(21,105,169,0.06)] hover:opacity-100"
                     }`}
                   >
-                    <h1 className="text-[19px] sm:text-[22px] font-extrabold leading-[1.3] tracking-tight text-neutral-900">
-                      {ch.renderTitle(isFront)}
-                    </h1>
+                    {/* Only the front chapter is the page's h1; the others are h2 */}
+                    {(() => {
+                      const Heading = isFront ? "h1" : "h2";
+                      return (
+                        <Heading className="text-[19px] sm:text-[22px] font-extrabold leading-[1.3] tracking-tight text-neutral-900">
+                          {ch.renderTitle(isFront)}
+                        </Heading>
+                      );
+                    })()}
                   </div>
                 );
               })}

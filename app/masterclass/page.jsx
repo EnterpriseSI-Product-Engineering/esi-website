@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 // import Masterclass from "@/views/Masterclass";
 
 export const metadata = {
-  title: "Masterclass | EnterpriseSI",
+  title: "Masterclass",
   description:
     "2-hour live AI masterclasses for engineering, product and client-facing teams.",
 };

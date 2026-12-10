@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { ScrollExit } from "@/components/common/ScrollEffects";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";

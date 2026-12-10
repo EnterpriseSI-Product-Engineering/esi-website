@@ -6,6 +6,7 @@ export const blogs = [
     excerpt:
       "How EnterpriseSI's Agentic AI Builder Playground helps Banking, Financial Services, Insurance and Fintech enterprises build an AI native, AI first workforce and move towards autonomous business process management.",
     date: "24th Sep 2026",
+    publishedAt: "2026-09-24",
     category: "Agentic AI",
     gradient: "from-[#9333ea] to-[#1569a9]",
     content: [

@@ -8,6 +8,8 @@ import { getProgram } from "@/data/programs";
 import CourseHero from "@/components/courses/CourseHero";
 import Curriculum from "@/components/courses/Curriculum";
 import CourseUpdatesForm from "@/components/courses/CourseUpdatesForm";
+import JsonLd, { breadcrumbLd } from "@/components/common/JsonLd";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const ProgramDetail = ({ slug }) => {
   const program = getProgram(slug);
@@ -61,8 +63,26 @@ const ProgramDetail = ({ slug }) => {
     },
   ];
 
+  const hours = /(\d+)\s*hours?/i.exec(program.overview?.duration ?? "")?.[1];
+  const courseLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: program.title,
+    description: program.summary,
+    url: `${SITE_URL}/courses/${program.slug}`,
+    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    ...(hours && { timeRequired: `PT${hours}H` }),
+  };
+  const crumbs = breadcrumbLd([
+    ["Home", SITE_URL],
+    ["Courses", `${SITE_URL}/courses`],
+    [program.title, `${SITE_URL}/courses/${program.slug}`],
+  ]);
+
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen">
+      {!program.comingSoon && <JsonLd data={courseLd} />}
+      <JsonLd data={crumbs} />
       <CourseHero program={program} />
 
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_22rem] bg-[#f9f7ef]">

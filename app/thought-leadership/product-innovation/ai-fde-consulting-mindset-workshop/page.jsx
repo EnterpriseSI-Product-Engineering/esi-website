@@ -1,7 +1,7 @@
 import AIFDEConsultingMindsetWorkshop from "@/views/AIFDEConsultingMindsetWorkshop";
 
 export const metadata = {
-  title: "AI FDE Consulting Mindset Workshop | EnterpriseSI",
+  title: "AI FDE Consulting Mindset Workshop",
   description:
     "20-hour workshop on the AI Forward Deployed Engineering consulting mindset for engineers delivering enterprise AI.",
 };

@@ -141,10 +141,15 @@ export default function PricingSection({ isHomePage = false }) {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 md:mb-14">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
-            Simple, Transparent{" "}
-            <span className="text-[#1569a9]">Plans</span> for Every Builder
-          </h2>
+          {(() => {
+            const Heading = isHomePage ? "h2" : "h1";
+            return (
+              <Heading className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
+                Simple, Transparent{" "}
+                <span className="text-[#1569a9]">Plans</span> for Every Builder
+              </Heading>
+            );
+          })()}
           <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed">
             Start with hands-on AI &amp; agentic engineering labs on our Foundation Plan, or partner with us for custom enterprise deployments.
           </p>
