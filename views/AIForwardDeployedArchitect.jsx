@@ -161,8 +161,12 @@ const StageAccordion = ({ stage }) => {
         </div>
       </button>
 
-      {open && (
-        <div className="px-6 pb-6 pt-2 border-t border-neutral-100 bg-[#f2efe4]/50">
+      {/* Always in the DOM (hidden when closed) so crawlers can read it */}
+      {
+        <div
+          hidden={!open}
+          className="px-6 pb-6 pt-2 border-t border-neutral-100 bg-[#f2efe4]/50"
+        >
           <div className="grid md:grid-cols-2 gap-8 mt-4">
             <div>
               <p className="text-xs font-bold text-[#1569a9] uppercase tracking-wider mb-2">
@@ -182,7 +186,7 @@ const StageAccordion = ({ stage }) => {
             </div>
           </div>
         </div>
-      )}
+      }
     </div>
   );
 };

@@ -51,24 +51,24 @@
 # 2. Technical SEO
 
 ## 2.1 Crawling and Indexing
-- [ ] Verify Google can crawl the website.
-- [ ] Verify important pages return HTTP 200.
+- [~] Verify Google can crawl the website. _Googlebot user-agent gets 200 + full HTML locally; confirm on the live domain with URL Inspection_
+- [x] Verify important pages return HTTP 200. _all 34 sitemap URLs return 200 (local production build)_
 - [x] Ensure important pages are indexable.
-- [x] Configure robots.txt.
-- [x] Configure XML sitemap.
+- [x] Configure robots.txt. _`app/robots.js`: allow all + sitemap_
+- [x] Configure XML sitemap. _`app/sitemap.js`, auto-discovers routes; blog entries have `lastModified`_
 - [x] Include only canonical, indexable URLs in the sitemap.
-- [x] Exclude noindex pages from the sitemap.
+- [x] Exclude noindex pages from the sitemap. _`/team` excluded_
 - [x] Exclude redirected URLs from the sitemap.
-- [x] Exclude 404 and deleted pages.
+- [x] Exclude 404 and deleted pages. _`/masterclass` excluded_
 - [x] Exclude staging and development URLs.
-- [x] Verify sitemap is accessible.
-- [ ] Submit sitemap to Google Search Console.
-- [ ] Verify important pages are discovered by Google.
-- [x] Check for accidental noindex directives.
-- [x] Check for accidental robots.txt disallow rules.
-- [x] Check for conflicting robots meta tags and X-Robots-Tag headers.
-- [~] Ensure important content is available without requiring user interaction.
-- [ ] Ensure Googlebot can access CSS, JavaScript, and images required for rendering.
+- [x] Verify sitemap is accessible. _`/sitemap.xml` and `/robots.txt` return 200 locally_
+- [~] Submit sitemap to Google Search Console. _manual step: submit https://enterprisesi.co/sitemap.xml after deploy_
+- [~] Verify important pages are discovered by Google. _manual (Search Console). In code: every sitemap page is linked from the site except `/labs`, `/stacbot` and the coming-soon course_
+- [x] Check for accidental noindex directives. _only `/team` (intentional); no noindex on any sitemap URL_
+- [x] Check for accidental robots.txt disallow rules. _no Disallow rules_
+- [x] Check for conflicting robots meta tags and X-Robots-Tag headers. _no X-Robots-Tag headers; one robots meta at most_
+- [x] Ensure important content is available without requiring user interaction. _fixed: Forward Deployed Architect accordion content is now in the HTML (`hidden`); curriculum uses `<details>`; carousels render all slides_
+- [x] Ensure Googlebot can access CSS, JavaScript, and images required for rendering. _robots.txt blocks nothing, including `/_next/`_
 
 ## 2.2 HTTP Status Codes
 - [ ] 200: Valid pages return successful responses.
@@ -78,14 +78,14 @@
 - [ ] 400: Invalid requests are handled properly.
 - [ ] 401: Private content requires authentication.
 - [ ] 403: Restricted resources remain inaccessible.
-- [~] 404: Missing pages return genuine 404 status codes.
+- [x] 404: Missing pages return genuine 404 status codes. _unknown routes, courses and blog slugs return 404; `proxy.js` fixes unknown blog slugs, which otherwise returned 200_
 - [ ] 410: Permanently removed content uses 410 where appropriate.
 - [ ] 429: Rate limiting is configured appropriately.
 - [ ] 500: Server errors are logged and resolved.
 - [x] No redirect loops.
 - [x] No redirect chains.
-- [~] No internal links pointing to 404 pages.
-- [ ] No soft 404 pages.
+- [x] No internal links pointing to 404 pages. _crawled 31 internal links from the sitemap pages: none broken_
+- [x] No soft 404 pages. _blog soft-404 (200 + not-found UI) fixed with `proxy.js`_
 - [ ] No redirecting all deleted pages to the homepage.
 
 ## 2.3 URL Structure

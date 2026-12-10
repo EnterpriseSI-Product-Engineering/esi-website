@@ -31,6 +31,7 @@ export default function sitemap() {
     })),
     ...blogs.map((b) => ({
       url: `${SITE_URL}/thought-leadership/blogs/${b.slug}`,
+      lastModified: b.publishedAt,
       changeFrequency: "monthly",
       priority: 0.6,
     })),
