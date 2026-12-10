@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGACY_REDIRECTS } from "./lib/redirects.js";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -15,6 +16,8 @@ const nextConfig: NextConfig = {
         destination: "https://enterprisesi.co/:path*",
         permanent: true,
       },
+      // moved pages: one permanent hop each (see lib/redirects.js)
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true })),
     ];
   },
   images: {

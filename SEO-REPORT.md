@@ -112,3 +112,18 @@ Labels now use terms people search for, while URLs, dropdown layout and styling 
 | View all courses | View all AI courses |
 
 The desktop menu is now a `<nav aria-label="Main navigation">` landmark, and the Footer group and link names match. Labels were kept short so the bar does not overflow at the `lg` breakpoint. Check this visually at 1024–1280px. These are keyword choices from judgment; validate them against Search Console query data once available.
+
+
+---
+
+## Phase 4: HTTP status codes (checklist 2.2)
+
+**Added**
+- `app/not-found.jsx`: branded 404 with links to courses, pricing, blog, about. Real 404 status and `noindex` (verified).
+- `app/error.jsx`, `app/global-error.jsx`: friendly 500 UI, errors logged with `digest` (hook for Sentry or host logs).
+- `lib/redirects.js`: single source for `LEGACY_REDIRECTS` (one permanent hop each, read by `next.config.ts`) and `REMOVED_BLOG_SLUGS` (served as 410 by `proxy.js`). Both are empty until a URL moves or is removed.
+- `scripts/check-status.mjs`: run against `next start`; checks every sitemap URL is 200, bad URLs are 404, trailing-slash and www redirects are a single hop. All checks pass.
+
+**Policy:** never redirect removed pages to the homepage; redirect to the closest equivalent (301/308) or return 410.
+
+**Not applicable in code:** 400/401/403 (no API or private area), 429 (no own endpoints; configure at host/WAF), 500 monitoring (connect an error tracker).

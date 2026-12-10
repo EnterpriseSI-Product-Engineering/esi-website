@@ -71,22 +71,22 @@
 - [x] Ensure Googlebot can access CSS, JavaScript, and images required for rendering. _robots.txt blocks nothing, including `/_next/`_
 
 ## 2.2 HTTP Status Codes
-- [ ] 200: Valid pages return successful responses.
-- [ ] 301: Permanent redirects are implemented correctly.
-- [ ] 302: Temporary redirects are used only when appropriate.
-- [ ] 307/308: Redirect methods and permanence are intentional.
-- [ ] 400: Invalid requests are handled properly.
-- [ ] 401: Private content requires authentication.
-- [ ] 403: Restricted resources remain inaccessible.
+- [x] 200: Valid pages return successful responses. _all 34 sitemap URLs verified by `scripts/check-status.mjs`_
+- [x] 301: Permanent redirects are implemented correctly. _www → apex; future moves go in `lib/redirects.js` (`LEGACY_REDIRECTS`)_
+- [x] 302: Temporary redirects are used only when appropriate. _none used_
+- [x] 307/308: Redirect methods and permanence are intentional. _`permanent: true` = 308; trailing slash = single 308_
+- [~] 400: Invalid requests are handled properly. _N/A today: no API routes, forms post to formsubmit.co_
+- [~] 401: Private content requires authentication. _N/A today: no private area_
+- [~] 403: Restricted resources remain inaccessible. _N/A today: no restricted resources_
 - [x] 404: Missing pages return genuine 404 status codes. _unknown routes, courses and blog slugs return 404; `proxy.js` fixes unknown blog slugs, which otherwise returned 200_
-- [ ] 410: Permanently removed content uses 410 where appropriate.
-- [ ] 429: Rate limiting is configured appropriately.
-- [ ] 500: Server errors are logged and resolved.
+- [x] 410: Permanently removed content uses 410 where appropriate. _`REMOVED_BLOG_SLUGS` in `lib/redirects.js`, served by `proxy.js`; list is empty until something is removed_
+- [~] 429: Rate limiting is configured appropriately. _N/A in code: no own endpoints; set at host/WAF (Vercel/Cloudflare)_
+- [~] 500: Server errors are logged and resolved. _`app/error.jsx` + `app/global-error.jsx` log with digest; connect Sentry/host logs to finish_
 - [x] No redirect loops.
 - [x] No redirect chains.
 - [x] No internal links pointing to 404 pages. _crawled 31 internal links from the sitemap pages: none broken_
 - [x] No soft 404 pages. _blog soft-404 (200 + not-found UI) fixed with `proxy.js`_
-- [ ] No redirecting all deleted pages to the homepage.
+- [x] No redirecting all deleted pages to the homepage. _policy documented in `lib/redirects.js`; none redirect to `/`_
 
 ## 2.3 URL Structure
 - [x] Use readable URLs.
