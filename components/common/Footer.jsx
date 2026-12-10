@@ -6,6 +6,7 @@ import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
 import Link from "next/link";
 import { Reveal } from "@/components/common/ScrollEffects";
 import { footerGroups as GROUPS } from "@/data/navigation";
+import { SOCIAL_PROFILES, SITE_NAME, LEGAL_NAME } from "@/lib/site";
 
 
 
@@ -40,7 +41,7 @@ const Footer = () => {
               transformation for enterprise adoption.
             </p>
             <a
-              href="https://www.linkedin.com/company/enterprisesi"
+              href={SOCIAL_PROFILES.linkedin}
               aria-label="EnterpriseSI on LinkedIn"
               target="_blank"
               rel="noopener noreferrer"
@@ -70,7 +71,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-4 border-t border-ploy-border-primary pt-3 text-xs text-ploy-text-secondary md:mt-6 md:pt-4 text-center pb-0">
-          <p>© 2025-{year} EnterpriseSI, a brand of Intelligent Systems Private Limited. All rights reserved.</p>
+          <p>© 2025-{year} {SITE_NAME}, a brand of {LEGAL_NAME}. All rights reserved.</p>
           <p className="mt-1.5 text-[11px] opacity-60">
             CIN: U62090KA2025PTC210049 &nbsp;|&nbsp; MSME: UDYAM-KR-03-0632473 &nbsp;|&nbsp; GSTIN: 29AAICI4872M1ZT
           </p>

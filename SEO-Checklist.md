@@ -37,16 +37,16 @@
 - [x] Remove unnecessary query parameters from canonical URLs.
 
 ## 1.2 Brand and Website Identity
-- [x] Add Organization structured data.
-- [x] Configure official company name.
+- [x] Add Organization structured data. _`app/layout.jsx` (`@id`, legalName, logo, sameAs, contactPoint)_
+- [x] Configure official company name. _`lib/site.js`: EnterpriseSI / legal name Intelligent Systems Private Limited_
 - [x] Configure company logo.
 - [x] Configure official website URL.
-- [~] Add verified social media profiles.
-- [ ] Add company contact information where appropriate.
-- [ ] Configure consistent brand information across pages.
+- [~] Add verified social media profiles. _LinkedIn only (the only profile on the site); add others to `SOCIAL_PROFILES` when they exist_
+- [x] Add company contact information where appropriate. _sales@enterprisesi.co in Organization schema (already public on the site); no phone is published_
+- [x] Configure consistent brand information across pages. _name, legal name, logo and URL come from `lib/site.js` (layout, schema, footer)_
 - [x] Add favicon.
-- [~] Add appropriate browser theme color.
-- [ ] Verify brand information in Open Graph previews.
+- [x] Add appropriate browser theme color. _`viewport.themeColor` and manifest `theme_color` set to #f9f7ef_
+- [~] Verify brand information in Open Graph previews. _`og:site_name`, title and image verified in built HTML; check the rendered card in a social debugger after deploy_
 
 # 2. Technical SEO
 

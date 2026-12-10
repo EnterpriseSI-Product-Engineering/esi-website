@@ -13,7 +13,9 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#f9f7ef",
+  "background_color": "#f9f7ef",
+  "description": "Enterprise AI training, agentic AI platforms and AI-native workforce programs.",
+  "start_url": "/",
   "display": "standalone"
 }

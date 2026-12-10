@@ -4,7 +4,16 @@ import Navbar from "@/components/common/Navbar";
 import CTA from "@/components/common/CTA";
 import Footer from "@/components/common/Footer";
 import ClientProviders from "@/components/common/ClientProviders";
-import { SITE_URL, SITE_NAME } from "@/lib/site";
+import JsonLd from "@/components/common/JsonLd";
+import {
+  SITE_URL,
+  SITE_NAME,
+  LEGAL_NAME,
+  LOGO_URL,
+  THEME_COLOR,
+  CONTACT_EMAIL,
+  SOCIAL_PROFILES,
+} from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -12,7 +21,13 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+export const viewport = {
+  themeColor: THEME_COLOR,
+};
+
 export const metadata = {
+  applicationName: SITE_NAME,
+  publisher: LEGAL_NAME,
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "./" },
   openGraph: {
@@ -55,16 +70,25 @@ export default function RootLayout({ children }) {
         <CTA />
         <Footer />
         <ClientProviders />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: SITE_NAME,
-              url: SITE_URL,
-              logo: `${SITE_URL}/logo/android-chrome-512x512.png`,
-            }).replace(/</g, "\\u003c"),
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
+            name: SITE_NAME,
+            legalName: LEGAL_NAME,
+            url: SITE_URL,
+            logo: LOGO_URL,
+            description:
+              "Enterprise AI training, agentic AI platforms and AI-native workforce programs.",
+            sameAs: Object.values(SOCIAL_PROFILES),
+            contactPoint: [
+              {
+                "@type": "ContactPoint",
+                contactType: "sales",
+                email: CONTACT_EMAIL,
+              },
+            ],
           }}
         />
       </body>
