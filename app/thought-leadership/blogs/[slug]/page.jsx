@@ -1,5 +1,6 @@
 import BlogPost from "@/views/BlogPost";
 import { getBlogBySlug, blogs } from "@/data/blogs";
+import { buildMetadata, SHARE_IMAGE } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return blogs.map((post) => ({
@@ -7,18 +8,26 @@ export async function generateStaticParams() {
   }));
 }
 
+const clip = (text, max) =>
+  text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getBlogBySlug(slug);
-  if (!post) return { title: "Blog Post" };
+  if (!post) return { title: "Blog Post", robots: { index: false } };
 
+  const title = post.seoTitle ?? clip(post.title, 55);
+  const description = post.seoDescription ?? clip(post.excerpt, 155);
+  const path = `/thought-leadership/blogs/${post.slug}`;
   return {
-    title: post.title,
-    description: post.excerpt,
+    ...buildMetadata({ title, description, path }),
     openGraph: {
       type: "article",
-      title: post.title,
-      description: post.excerpt,
+      siteName: "EnterpriseSI",
+      title,
+      description,
+      url: path,
+      images: [SHARE_IMAGE],
       publishedTime: post.publishedAt,
     },
   };

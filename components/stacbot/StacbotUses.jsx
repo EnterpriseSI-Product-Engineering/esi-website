@@ -65,7 +65,7 @@ const Icons = {
       version="2.0"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title>Group.svg</title>
+      
       <desc>Created using Figma 0.90</desc>
       <g id="Canvas" transform="translate(-1640 -2453)">
         <g id="Group" style={{ mixBlendMode: "normal" }}>

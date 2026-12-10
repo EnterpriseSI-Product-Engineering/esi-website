@@ -29,7 +29,7 @@ export const metadata = {
     template: "%s | EnterpriseSI",
   },
   description:
-    "Accelerating Enterprise SuperIntelligence Journeys. We are creating pathways for Enterprises to embrace Artificial General Intelligence for Digital Business Transformation.",
+    "Enterprise AI training and agentic AI platforms: courses, labs and AI-native workforce programs for digital business transformation.",
   icons: {
     icon: [
       { url: "/logo/favicon-16x16.png", sizes: "16x16", type: "image/png" },

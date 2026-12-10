@@ -5,6 +5,18 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  trailingSlash: false, // one canonical URL form: /courses, not /courses/
+  async redirects() {
+    return [
+      {
+        // single canonical host: www -> apex
+        source: "/:path*",
+        has: [{ type: "host", value: "www.enterprisesi.co" }],
+        destination: "https://enterprisesi.co/:path*",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     qualities: [75, 100],
   },
