@@ -22,6 +22,25 @@ check("sitemap lists URLs", urls.length > 0, urls.length);
 for (const p of urls) {
   const r = await get(p);
   check(`200 ${p}`, r.status === 200, r.status);
+  // Raw server HTML (no JavaScript): content must already be present, so a
+  // crawler never receives only a loading state or an empty shell.
+  const html = await r.text();
+  const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
+  const words = html
+    .replace(/<(script|style|svg|template)[\s\S]*?<\/\1>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .split(/\s+/)
+    .filter((w) => /\w/.test(w)).length;
+  check(`  one h1 in raw HTML ${p}`, h1 === 1, h1);
+  check(`  >=150 words in raw HTML ${p}`, words >= 150, words);
+  check(`  no noindex ${p}`, !/name="robots"[^>]*noindex/.test(html), "noindex");
+  check(`  no loading placeholder ${p}`, !/>\s*Loading\.{0,3}\s*</i.test(html), "Loading...");
+}
+
+// error pages must never be indexable
+for (const f of ["app/error.jsx", "app/global-error.jsx"]) {
+  const src = (await import("node:fs")).readFileSync(f, "utf8");
+  check(`noindex in ${f}`, src.includes('content="noindex"'), "missing");
 }
 
 for (const p of [

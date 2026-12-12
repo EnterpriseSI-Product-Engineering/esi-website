@@ -125,17 +125,17 @@
 - [x] Use Server Components for SEO-critical content where appropriate.
 - [x] Ensure important content is available in initial HTML.
 - [x] Avoid depending entirely on client-side rendering for page content.
-- [ ] Verify dynamic content is rendered correctly.
-- [ ] Verify JavaScript hydration does not remove SEO content.
-- [ ] Avoid hydration errors.
+- [x] Verify dynamic content is rendered correctly. _`check-status.mjs` fetches raw HTML of all 34 pages: one h1 and 150+ words each, incl. blog posts, course pages, pricing and course catalog_
+- [x] Verify JavaScript hydration does not remove SEO content. _client islands start from the server-rendered state (catalog filter "all", accordions `hidden` not unmounted, footer year, INR prices)_
+- [~] Avoid hydration errors. _code review: browser APIs and `Math.random` only run inside effects or animation frames; not yet confirmed in a browser console_
 - [x] Ensure important internal links are actual HTML links.
-- [ ] Handle loading.tsx correctly.
-- [ ] Ensure Suspense fallbacks do not become the only content crawlers receive.
-- [ ] Ensure error.tsx does not accidentally return successful empty pages.
+- [x] Handle loading.tsx correctly. _intentionally no `loading.jsx`: pages are prerendered, and a root one would put a fallback in front of the content_
+- [x] Ensure Suspense fallbacks do not become the only content crawlers receive. _only `FluidCursor` is lazy (decorative); raw HTML has full content on every page_
+- [x] Ensure error.tsx does not accidentally return successful empty pages. _`error.jsx` and `global-error.jsx` carry a message, `noindex`, and Next answers runtime failures with 500_
 - [x] Use generateStaticParams() where static generation is appropriate.
-- [ ] Use ISR/revalidation where content updates frequently.
-- [ ] Ensure cached SEO metadata is refreshed when content changes.
-- [ ] Avoid indexing temporary loading states.
+- [~] Use ISR/revalidation where content updates frequently. _N/A today: all content lives in `data/*` and changes only on deploy; add `cacheLife`/revalidation when a CMS or API is connected_
+- [~] Ensure cached SEO metadata is refreshed when content changes. _metadata is rebuilt on every deploy; revisit with a CMS_
+- [x] Avoid indexing temporary loading states. _no loading states are served; error state is `noindex`_
 
 ## 3.3 Next.js SEO Files
 - [x] app/robots.ts
@@ -145,9 +145,9 @@
 - [x] app/opengraph-image.tsx or static Open Graph image
 - [ ] app/twitter-image.tsx or static Twitter image
 - [x] Root layout metadata configuration
-- [ ] Appropriate not-found.tsx
-- [ ] Appropriate error.tsx
-- [ ] Appropriate loading.tsx
+- [x] Appropriate not-found.tsx _`app/not-found.jsx`_
+- [x] Appropriate error.tsx _`app/error.jsx` and `app/global-error.jsx`_
+- [x] Appropriate loading.tsx _deliberately none, see 3.2_
 
 For Pages Router projects, implement equivalent functionality using the appropriate Next.js APIs.
 

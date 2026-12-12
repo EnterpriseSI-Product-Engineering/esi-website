@@ -145,3 +145,21 @@ The desktop menu is now a `<nav aria-label="Main navigation">` landmark, and the
 - `scripts/check-status.mjs` extended: old-to-new redirects, uppercase redirects and encoded-URL checks. All checks pass and all 34 sitemap URLs return 200.
 
 **Left as is:** the long product-innovation slugs (up to ~55 characters) were not shortened, to avoid a second round of redirects. Shorten them later only with a redirect per slug.
+
+
+---
+
+## Phase 6: Rendering and server-side SEO (checklist 3.2, 3.3)
+
+**Verified**
+- Raw server HTML (no JavaScript) of all 34 sitemap URLs has exactly one `<h1>`, 150+ words of content, no `noindex` and no loading placeholder. This is now an automated check in `scripts/check-status.mjs` (188 checks, all pass).
+- Client islands start from the server-rendered state, so hydration does not remove SEO content: catalog filter defaults to "all", accordion content is `hidden` rather than unmounted, prices render in INR, footer year is set in an effect.
+- Browser APIs and `Math.random` run only in effects or animation frames, so no render-time mismatches were found by code review.
+
+**Changed**
+- `app/error.jsx` and `app/global-error.jsx` now emit `<meta name="robots" content="noindex">` so an error state can never be indexed.
+- Deliberately no `loading.jsx`: the pages are prerendered, and a root loading file would place a fallback ahead of the content in the streamed HTML.
+
+**Not applicable yet:** ISR/revalidation and metadata refresh. All content lives in `data/*` and changes only on deploy. Add `cacheLife` or revalidation when a CMS or API is connected.
+
+**Not done:** hydration warnings were not checked in a browser console. Currency flips to USD after hydration for visitors outside India, so prices differ between raw HTML (INR) and the rendered page for them.

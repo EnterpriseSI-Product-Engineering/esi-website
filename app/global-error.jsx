@@ -25,6 +25,7 @@ export default function GlobalError({ error, retry }) {
       >
         <div>
           <title>Something went wrong | EnterpriseSI</title>
+          <meta name="robots" content="noindex" />
           <h1>Something went wrong</h1>
           <p>Please try again in a moment.</p>
           <button onClick={() => retry()}>Try again</button>

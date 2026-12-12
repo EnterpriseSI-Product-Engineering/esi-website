@@ -11,7 +11,10 @@ export default function Error({ error, retry }) {
   }, [error]);
 
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
+    <>
+      {/* hoisted to <head> by React: an error state must never be indexed */}
+      <meta name="robots" content="noindex" />
+      <main className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
       <p className="text-sm font-semibold tracking-widest text-neutral-500">
         ERROR 500
       </p>
@@ -35,6 +38,7 @@ export default function Error({ error, retry }) {
           Homepage
         </Link>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
