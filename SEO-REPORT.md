@@ -127,3 +127,21 @@ The desktop menu is now a `<nav aria-label="Main navigation">` landmark, and the
 **Policy:** never redirect removed pages to the homepage; redirect to the closest equivalent (301/308) or return 410.
 
 **Not applicable in code:** 400/401/403 (no API or private area), 429 (no own endpoints; configure at host/WAF), 500 monitoring (connect an error tracker).
+
+
+---
+
+## Phase 5: URL structure (checklist 2.3)
+
+**Flattened URLs** (slugs unchanged, one redirect level removed):
+| Old | New |
+|---|---|
+| `/thought-leadership/blogs` and `/<slug>` | `/blog` and `/blog/<slug>` |
+| `/thought-leadership/product-innovation` and `/<slug>` | `/product-innovation` and `/<slug>` |
+
+- Folders moved under `app/`; all internal links, navbar, footer data, sitemap, program data, canonicals and the blog `proxy.js` check use the new URLs.
+- Two wildcard permanent (308) redirects in `lib/redirects.js` cover the index pages and every child URL in one hop.
+- `proxy.js` now also: 308-redirects any path containing capitals to lowercase (percent-escapes untouched), and returns 400 for malformed percent-encoding.
+- `scripts/check-status.mjs` extended: old-to-new redirects, uppercase redirects and encoded-URL checks. All checks pass and all 34 sitemap URLs return 200.
+
+**Left as is:** the long product-innovation slugs (up to ~55 characters) were not shortened, to avoid a second round of redirects. Shorten them later only with a redirect per slug.

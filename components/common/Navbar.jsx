@@ -283,7 +283,7 @@ const Navbar = () => {
                 onOpenChange={thoughtLeadershipMenu.setOpen}
               >
                 <DropdownMenuTrigger
-                  className={navClass(pathname.startsWith("/thought-leadership"))}
+                  className={navClass(pathname.startsWith("/blog") || pathname.startsWith("/product-innovation"))}
                 >
                   Resources
                   <ChevronDown className="w-4 h-4" />
@@ -294,14 +294,14 @@ const Navbar = () => {
                   className="w-[400px] p-6 shadow-xl border-neutral-200"
                 >
                   <div className="space-y-2">
-                    <Link href="/thought-leadership/blogs">
+                    <Link href="/blog">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
                         <span className="text-neutral-900 font-medium">
                           Agentic AI Blogs
                         </span>
                       </DropdownMenuItem>
                     </Link>
-                    <Link href="/thought-leadership/product-innovation">
+                    <Link href="/product-innovation">
                       <DropdownMenuItem className="group text-md p-3 rounded-lg hover:bg-[#1569a9]/5 transition-all duration-300 cursor-pointer border border-transparent hover:border-[#1569a9]/20">
                         <span className="text-neutral-900 font-medium">
                           Product Innovations
@@ -474,14 +474,14 @@ const Navbar = () => {
                 Resources
               </div>
               <Link
-                href="/thought-leadership/blogs"
+                href="/blog"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block pl-4 py-3 text-base"
               >
                 Agentic AI Blogs
               </Link>
               <Link
-                href="/thought-leadership/product-innovation"
+                href="/product-innovation"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block pl-4 py-3 text-base"
               >

@@ -6,7 +6,7 @@ export default function NotFound() {
   const links = [
     { href: "/courses", label: "Explore AI courses" },
     { href: "/pricing", label: "View pricing" },
-    { href: "/thought-leadership/blogs", label: "Read the blog" },
+    { href: "/blog", label: "Read the blog" },
     { href: "/about-us", label: "About EnterpriseSI" },
   ];
   return (

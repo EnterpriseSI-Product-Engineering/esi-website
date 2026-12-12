@@ -75,7 +75,7 @@
 - [x] 301: Permanent redirects are implemented correctly. _www → apex; future moves go in `lib/redirects.js` (`LEGACY_REDIRECTS`)_
 - [x] 302: Temporary redirects are used only when appropriate. _none used_
 - [x] 307/308: Redirect methods and permanence are intentional. _`permanent: true` = 308; trailing slash = single 308_
-- [~] 400: Invalid requests are handled properly. _N/A today: no API routes, forms post to formsubmit.co_
+- [x] 400: Invalid requests are handled properly. _malformed percent-encoded URLs return 400 from `proxy.js`; no API routes or own forms to validate_
 - [~] 401: Private content requires authentication. _N/A today: no private area_
 - [~] 403: Restricted resources remain inaccessible. _N/A today: no restricted resources_
 - [x] 404: Missing pages return genuine 404 status codes. _unknown routes, courses and blog slugs return 404; `proxy.js` fixes unknown blog slugs, which otherwise returned 200_
@@ -95,13 +95,13 @@
 - [x] Avoid unnecessary URL parameters.
 - [x] Avoid duplicate URL paths.
 - [x] Ensure dynamic routes generate predictable URLs.
-- [ ] Avoid unnecessary nested URL structures.
+- [x] Avoid unnecessary nested URL structures. _`/thought-leadership/blogs/*` → `/blog/*`, `/thought-leadership/product-innovation/*` → `/product-innovation/*`; max depth is now 2_
 - [x] Configure canonical URLs for filtered pages.
-- [ ] Handle URL capitalization consistently.
+- [x] Handle URL capitalization consistently. _`proxy.js` 308-redirects any path with capitals to lowercase (verified)_
 - [x] Handle trailing slashes consistently.
-- [ ] Handle URL-encoded characters correctly.
+- [x] Handle URL-encoded characters correctly. _valid escapes (`%C3%A9`) are preserved and 404; malformed ones (`%A`) return 400; verified_
 - [x] Prevent duplicate content from multiple URL variations.
-- [ ] Preserve existing URL equity when changing slugs through redirects.
+- [x] Preserve existing URL equity when changing slugs through redirects. _wildcard 308s in `lib/redirects.js`, one hop each, verified by `scripts/check-status.mjs`_
 
 # 3. Next.js SEO Implementation
 

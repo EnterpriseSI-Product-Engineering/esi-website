@@ -21,7 +21,7 @@ const Blogs = () => {
 
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {blogs.map((post) => (
-          <Link key={post.slug} href={`/thought-leadership/blogs/${post.slug}`}>
+          <Link key={post.slug} href={`/blog/${post.slug}`}>
             <GradientCard className="group h-full transition-all duration-300 hover:scale-[1.02] hover:-translate-y-2 rounded-xl">
               <div className="p-6 flex flex-col h-full">
                 <div className="flex items-center gap-2 mb-4">

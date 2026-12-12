@@ -47,8 +47,8 @@ export const footerGroups = [
   {
     title: "Resources",
     links: [
-      ["Agentic AI Blogs", "/thought-leadership/blogs"],
-      ["Product Innovations", "/thought-leadership/product-innovation"],
+      ["Agentic AI Blogs", "/blog"],
+      ["Product Innovations", "/product-innovation"],
     ],
   },
 ];

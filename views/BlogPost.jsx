@@ -104,7 +104,7 @@ const BlogPost = ({ slug }) => {
     notFound();
   }
 
-  const url = `${SITE_URL}/thought-leadership/blogs/${post.slug}`;
+  const url = `${SITE_URL}/blog/${post.slug}`;
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -118,7 +118,7 @@ const BlogPost = ({ slug }) => {
   };
   const crumbs = breadcrumbLd([
     ["Home", SITE_URL],
-    ["Blogs", `${SITE_URL}/thought-leadership/blogs`],
+    ["Blogs", `${SITE_URL}/blog`],
     [post.title, url],
   ]);
 
@@ -128,7 +128,7 @@ const BlogPost = ({ slug }) => {
       <JsonLd data={crumbs} />
       <div className="max-w-3xl mx-auto mt-20">
         <Link
-          href="/thought-leadership/blogs"
+          href="/blog"
           className="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-[#1569a9] transition-colors mb-8"
         >
           <ArrowLeft className="w-4 h-4" />

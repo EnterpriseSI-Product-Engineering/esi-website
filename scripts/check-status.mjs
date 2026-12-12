@@ -27,7 +27,7 @@ for (const p of urls) {
 for (const p of [
   "/this-page-does-not-exist",
   "/courses/not-a-course",
-  "/thought-leadership/blogs/not-a-post",
+  "/blog/not-a-post",
 ]) {
   const r = await get(p);
   check(`404 ${p}`, r.status === 404, r.status);
@@ -42,6 +42,26 @@ check(
 );
 
 // fetch() cannot override Host, so use node:http for the www check
+const moves = [
+  ["/thought-leadership/blogs", "/blog"],
+  ["/thought-leadership/blogs/agentic-ai-playground-bfsi-fintech", "/blog/agentic-ai-playground-bfsi-fintech"],
+  ["/thought-leadership/product-innovation", "/product-innovation"],
+  ["/thought-leadership/product-innovation/aitech-webinar-series", "/product-innovation/aitech-webinar-series"],
+  ["/Courses", "/courses"],
+  ["/Courses/AI-Deployment-Strategist", "/courses/ai-deployment-strategist"],
+];
+for (const [from, to] of moves) {
+  const r = await get(from);
+  const l = r.headers.get("location") ?? "";
+  const dest = l.startsWith("http") ? new URL(l).pathname : l;
+  const final = await get(to);
+  check(`308 ${from} -> ${to} (single hop)`, r.status === 308 && dest === to && final.status === 200, `${r.status} ${l} / target ${final.status}`);
+}
+for (const p of ["/courses/%20", "/courses/caf%C3%A9", "/%E0%A4%A", "/blog/%00"]) {
+  const r = await get(p);
+  check(`clean 404/400 for ${p}`, [400, 404].includes(r.status), r.status);
+}
+
 const www = await new Promise((resolve, reject) => {
   const u = new URL(base);
   http

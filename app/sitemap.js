@@ -30,7 +30,7 @@ export default function sitemap() {
       priority: r === "" ? 1 : r.startsWith("/courses") ? 0.9 : 0.7,
     })),
     ...blogs.map((b) => ({
-      url: `${SITE_URL}/thought-leadership/blogs/${b.slug}`,
+      url: `${SITE_URL}/blog/${b.slug}`,
       lastModified: b.publishedAt,
       changeFrequency: "monthly",
       priority: 0.6,

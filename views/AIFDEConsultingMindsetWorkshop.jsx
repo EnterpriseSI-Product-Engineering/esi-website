@@ -23,7 +23,7 @@ const AIFDEConsultingMindsetWorkshop = () => {
       <div className="max-w-3xl mx-auto mt-4 sm:mt-8 md:mt-12">
         {/* Back Link */}
         <Link
-          href="/thought-leadership/product-innovation"
+          href="/product-innovation"
           className="inline-flex items-center text-xs sm:text-sm font-medium text-neutral-500 hover:text-[#1569a9] transition-colors mb-6 sm:mb-8"
         >
           &larr; Back to Product Innovations
