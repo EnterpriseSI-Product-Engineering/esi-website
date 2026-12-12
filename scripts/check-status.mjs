@@ -37,6 +37,24 @@ for (const p of urls) {
   check(`  no loading placeholder ${p}`, !/>\s*Loading\.{0,3}\s*</i.test(html), "Loading...");
 }
 
+// Next.js SEO files: robots, sitemap, manifest, icons, share images
+for (const [path, type] of [
+  ["/robots.txt", "text/plain"],
+  ["/sitemap.xml", "xml"],
+  ["/manifest.webmanifest", "json"],
+  ["/favicon.ico", "icon"],
+  ["/opengraph-image", "image/png"],
+  ["/twitter-image", "image/png"],
+]) {
+  const r = await get(path);
+  const ct = r.headers.get("content-type") ?? "";
+  check(`${path} is 200 ${type}`, r.status === 200 && ct.includes(type.replace("icon", "")), `${r.status} ${ct}`);
+}
+const home = await (await get("/")).text();
+check("home links /manifest.webmanifest", home.includes("/manifest.webmanifest"), "missing");
+check("home twitter:image is /twitter-image", /twitter:image"[^>]*twitter-image/.test(home), "missing");
+check("home og:image is /opengraph-image", /og:image"[^>]*opengraph-image/.test(home), "missing");
+
 // error pages must never be indexable
 for (const f of ["app/error.jsx", "app/global-error.jsx"]) {
   const src = (await import("node:fs")).readFileSync(f, "utf8");

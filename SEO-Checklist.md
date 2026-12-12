@@ -140,10 +140,10 @@
 ## 3.3 Next.js SEO Files
 - [x] app/robots.ts
 - [x] app/sitemap.ts
-- [~] app/manifest.ts where needed
-- [x] app/icon.tsx or favicon.ico
+- [x] app/manifest.ts where needed _`app/manifest.js` (replaces `public/manifest.json`), served as `/manifest.webmanifest` and auto-linked_
+- [x] app/icon.tsx or favicon.ico _`app/favicon.ico` plus 16/32 px PNG and apple-touch icons in layout metadata_
 - [x] app/opengraph-image.tsx or static Open Graph image
-- [ ] app/twitter-image.tsx or static Twitter image
+- [x] app/twitter-image.tsx or static Twitter image _`app/twitter-image.jsx` (1200x630, shared artwork); `buildMetadata` and every page point `twitter:image` at it_
 - [x] Root layout metadata configuration
 - [x] Appropriate not-found.tsx _`app/not-found.jsx`_
 - [x] Appropriate error.tsx _`app/error.jsx` and `app/global-error.jsx`_

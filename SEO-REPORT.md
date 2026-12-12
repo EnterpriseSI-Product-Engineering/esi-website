@@ -163,3 +163,14 @@ The desktop menu is now a `<nav aria-label="Main navigation">` landmark, and the
 **Not applicable yet:** ISR/revalidation and metadata refresh. All content lives in `data/*` and changes only on deploy. Add `cacheLife` or revalidation when a CMS or API is connected.
 
 **Not done:** hydration warnings were not checked in a browser console. Currency flips to USD after hydration for visitors outside India, so prices differ between raw HTML (INR) and the rendered page for them.
+
+
+---
+
+## Phase 7: Next.js SEO files (checklist 3.3)
+
+All ten items are now in place:
+- `app/manifest.js` replaces `public/manifest.json` (name, id, scope, lang, categories, icons, theme from `lib/site.js`). Next serves it as `/manifest.webmanifest` and links it automatically, so the manual `manifest` entry was removed from `app/layout.jsx`.
+- `app/twitter-image.jsx` re-uses the Open Graph artwork under its own route; `lib/seo.js` points `twitter:image` at `/twitter-image`.
+- `app/favicon.ico` added so crawlers requesting `/favicon.ico` at the root get an icon (previously 404); the duplicate `.ico` entry in layout metadata was removed.
+- `scripts/check-status.mjs` now also checks `robots.txt`, `sitemap.xml`, the manifest, favicon and both share images (status and content type), plus the home page's manifest, `og:image` and `twitter:image` tags. All checks pass.
