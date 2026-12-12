@@ -174,3 +174,22 @@ All ten items are now in place:
 - `app/twitter-image.jsx` re-uses the Open Graph artwork under its own route; `lib/seo.js` points `twitter:image` at `/twitter-image`.
 - `app/favicon.ico` added so crawlers requesting `/favicon.ico` at the root get an icon (previously 404); the duplicate `.ico` entry in layout metadata was removed.
 - `scripts/check-status.mjs` now also checks `robots.txt`, `sitemap.xml`, the manifest, favicon and both share images (status and content type), plus the home page's manifest, `og:image` and `twitter:image` tags. All checks pass.
+
+
+---
+
+## Phase 8: Homepage (checklist 4.1)
+
+**Changed**
+- `app/page.jsx`: keyword-led title "Enterprise AI Training & Agentic AI Platform | EnterpriseSI" (absolute, so the brand is not repeated), a matching description, and Open Graph/Twitter tags built from them.
+- `components/home/AudiencePaths.jsx` (new, server component): two separate entry points. "For companies" links to the four solutions pages with a "Request a demo" CTA; "For individuals" links to the three live courses with "Explore all courses". B2B and B2C stay apart.
+- `components/home/LatestBlogs.jsx` (new, server component): the three newest posts as crawlable links, plus "All articles".
+- `views/Home.jsx`: both sections added.
+- Navbar and footer logo now use `next/image` (32 px) instead of a 237 KB 512 px PNG.
+- Slider dots (hero and testimonials) keep their look but got a larger invisible tap area.
+
+**Verified (production build, headless Chrome)**
+- At 375, 768 and 1280 px: no horizontal scroll, one h1, no console errors or hydration warnings on /, /courses, /pricing, /about-us and /blog.
+- `scripts/check-status.mjs` still passes every check.
+
+**Left as is:** inline text links in the footer and the new cards are about 18-30 px tall, below the 44 px touch guideline; they are readable but not ideal for thumbs. Design-hook findings on gradient text and similar are pre-existing and untouched.

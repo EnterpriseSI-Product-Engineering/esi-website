@@ -1,6 +1,8 @@
 import HeroSlider from "@/components/home/HeroSlider";
 import { About3DSection } from "@/components/about";
 import OurVision from "@/components/home/OurVision";
+import AudiencePaths from "@/components/home/AudiencePaths";
+import LatestBlogs from "@/components/home/LatestBlogs";
 import CoursesOverview from "@/components/home/CoursesOverview";
 import PricingSection from "@/components/pricing/PricingSection";
 import TestimonialsSlider from "@/components/home/TestimonialsSlider";
@@ -18,6 +20,9 @@ export default function Home() {
       {/* 3. Our Vision */}
       <OurVision />
 
+      {/* 3b. Who we help: enterprise teams vs individual professionals */}
+      <AudiencePaths />
+
       {/* 4. Courses Overview */}
       <CoursesOverview />
 
@@ -26,6 +31,9 @@ export default function Home() {
 
       {/* 6. Testimonials Auto Slider */}
       <TestimonialsSlider />
+
+      {/* 6b. Latest blog posts */}
+      <LatestBlogs />
 
       {/* 7. Book a Call Section */}
       <BookACall />

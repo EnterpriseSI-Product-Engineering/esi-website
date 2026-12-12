@@ -127,7 +127,7 @@
 - [x] Avoid depending entirely on client-side rendering for page content.
 - [x] Verify dynamic content is rendered correctly. _`check-status.mjs` fetches raw HTML of all 34 pages: one h1 and 150+ words each, incl. blog posts, course pages, pricing and course catalog_
 - [x] Verify JavaScript hydration does not remove SEO content. _client islands start from the server-rendered state (catalog filter "all", accordions `hidden` not unmounted, footer year, INR prices)_
-- [~] Avoid hydration errors. _code review: browser APIs and `Math.random` only run inside effects or animation frames; not yet confirmed in a browser console_
+- [x] Avoid hydration errors. _no console errors or warnings in headless Chrome on /, /courses, /pricing, /about-us and /blog at 375/768/1280 px (production build)_
 - [x] Ensure important internal links are actual HTML links.
 - [x] Handle loading.tsx correctly. _intentionally no `loading.jsx`: pages are prerendered, and a root one would put a fallback in front of the content_
 - [x] Ensure Suspense fallbacks do not become the only content crawlers receive. _only `FluidCursor` is lazy (decorative); raw HTML has full content on every page_
@@ -156,21 +156,21 @@ For Pages Router projects, implement equivalent functionality using the appropri
 Every public-facing page must have a page-specific SEO review.
 
 ## 4.1 Homepage (/)
-- [x] Unique SEO title.
+- [x] Unique SEO title. _"Enterprise AI Training & Agentic AI Platform | EnterpriseSI" (59 chars)_
 - [x] Unique meta description.
 - [x] One primary H1.
 - [x] Clear company value proposition.
-- [~] Introduction to corporate training services.
-- [~] Introduction to individual courses.
-- [~] Links to important training categories.
+- [x] Introduction to corporate training services. _`AudiencePaths` "For companies" card_
+- [x] Introduction to individual courses. _`AudiencePaths` "For individuals" card_
+- [x] Links to important training categories. _links to all 4 `/solutions/*` pages and the 3 live courses_
 - [x] Links to popular courses.
-- [ ] Links to important blogs.
+- [x] Links to important blogs. _`LatestBlogs` shows the 3 newest posts + link to `/blog`_
 - [x] Clear B2B CTA.
-- [~] Clear B2C CTA.
+- [x] Clear B2C CTA. _"Explore all courses" plus plan subscribe buttons; separate from the B2B "Request a demo"_
 - [x] Organization schema.
-- [~] Optimized hero image.
-- [~] Descriptive image alt text.
-- [ ] Mobile responsiveness.
+- [x] Optimized hero image. _`next/image` with `sizes`, `priority` on the first slides; logo now resized by `next/image` (was a 237 KB PNG shown at 32 px)_
+- [x] Descriptive image alt text. _hero and logo have descriptive alt; the footer logo is decorative (empty alt)_
+- [x] Mobile responsiveness. _headless Chrome at 375/768/1280 px: no horizontal scroll, no console errors; slider dots got a larger tap area_
 - [x] Canonical URL.
 - [x] Open Graph metadata.
 

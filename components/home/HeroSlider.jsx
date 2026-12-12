@@ -307,7 +307,7 @@ export default function HeroSlider() {
                         type="button"
                         onClick={() => goTo(idx)}
                         aria-label={`Go to slide ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
+                        className={`relative before:absolute before:-inset-2.5 h-2 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
                           isActive
                             ? "w-6 bg-[#1569a9]"
                             : "w-2 bg-neutral-400/40 hover:bg-neutral-500"

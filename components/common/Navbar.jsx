@@ -7,6 +7,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   DropdownMenu,
@@ -73,10 +74,11 @@ const Navbar = () => {
         <div>
           <Link href={"/"}>
             <div className="flex items-center gap-2">
-              <img
-                src={"/logo/android-chrome-512x512.png"}
-                alt={"EnterpriseSI logo"}
-                title={"EnterpriseSI Logo"}
+              <Image
+                src="/logo/android-chrome-512x512.png"
+                alt="EnterpriseSI logo"
+                width={32}
+                height={32}
                 className="h-7 w-7 sm:h-8 sm:w-8"
               />
               <span className="text-lg sm:text-xl font-semibold tracking-tight leading-none text-esi-primary">

@@ -315,7 +315,7 @@ export default function TestimonialsSlider() {
                 type="button"
                 onClick={() => snapTo(idx)}
                 aria-label={`Go to testimonial ${idx + 1}`}
-                className="h-2 rounded-full transition-all duration-300 cursor-pointer"
+                className="relative before:absolute before:-inset-2.5 h-2 rounded-full transition-all duration-300 cursor-pointer"
                 style={{
                   width: isAct ? "24px" : "8px",
                   backgroundColor: isAct ? "#1569a9" : "rgba(71, 91, 85, 0.25)",

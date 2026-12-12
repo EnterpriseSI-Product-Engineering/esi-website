@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Linkedin } from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
 import Link from "next/link";
+import Image from "next/image";
 import { Reveal } from "@/components/common/ScrollEffects";
 import { footerGroups as GROUPS } from "@/data/navigation";
 import { SOCIAL_PROFILES, SITE_NAME, LEGAL_NAME } from "@/lib/site";
@@ -27,9 +28,11 @@ const Footer = () => {
               className="flex items-center gap-2"
               aria-label="EnterpriseSI home"
             >
-              <img
+              <Image
                 src="/logo/android-chrome-512x512.png"
                 alt=""
+                width={32}
+                height={32}
                 className="h-8 w-8"
               />
               <span className="font-heading text-xl font-semibold">
