@@ -51,7 +51,7 @@ const SLIDES = [
 const CAREER_JOURNEYS = [
   "AI Business Strategist",
   "AI Forward Deployed Engineer",
-  "Deployment Manager",
+  "AI Deployment Manager",
   "AI Business Operator",
 ];
 
