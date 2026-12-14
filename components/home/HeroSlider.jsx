@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit } from "next/font/google";
 
-const chapterFont = Plus_Jakarta_Sans({
+const chapterFont = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const SLIDES = [
@@ -48,39 +48,47 @@ const SLIDES = [
   },
 ];
 
-const CHAPTERS = [
-  {
-    id: 0,
-    label: "Chapter 1",
-    renderTitle: (isFront) => {
-      const cls = isFront ? "kinetic-shimmer font-black" : "text-[#1569a9] font-black";
-      return (
-        <>
-          <span className={cls}>AI Rapid Skilling</span> for business &amp;
-          technical practitioners powered by our{" "}
-          <span className={cls}>Agentic AI Playground</span>
-        </>
-      );
-    },
-    startIndex: 0,
-  },
-  {
-    id: 1,
-    label: "Chapter 2",
-    renderTitle: (isFront) => (
-      <>
-        Enable your enterprise with our{" "}
-        <span className={isFront ? "kinetic-shimmer font-black" : "text-[#1569a9] font-black"}>
-          use cases implementation accelerators
-        </span>
-      </>
-    ),
-    startIndex: 3,
-  },
+const CAREER_JOURNEYS = [
+  "AI Business Strategist",
+  "AI Forward Deployed Engineer",
+  "Deployment Manager",
+  "AI Business Operator",
 ];
+
+const HERO_CARD = {
+  id: 1,
+  label: "Chapter 2",
+  startIndex: 3,
+};
 
 export default function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [drumRoles, setDrumRoles] = useState(CAREER_JOURNEYS);
+  const [isDrumStepping, setIsDrumStepping] = useState(false);
+
+  useEffect(() => {
+    let resetTimeoutId = null;
+    let intervalId = null;
+
+    const stepDrum = () => {
+      setIsDrumStepping(true);
+      resetTimeoutId = setTimeout(() => {
+        setIsDrumStepping(false);
+        setDrumRoles((prev) => [...prev.slice(1), prev[0]]);
+      }, 1140);
+    };
+
+    const startTimeoutId = setTimeout(() => {
+      stepDrum();
+      intervalId = setInterval(stepDrum, 3400);
+    }, 1200);
+
+    return () => {
+      clearTimeout(startTimeoutId);
+      if (resetTimeoutId) clearTimeout(resetTimeoutId);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, []);
 
   const cardRefs = useRef([]);
   const activeRef = useRef(0);
@@ -184,13 +192,10 @@ export default function HeroSlider() {
     return () => cancelAnimationFrame(rafId);
   }, [total]);
 
-  const activeSlide = SLIDES[activeIndex];
-  const activeChapter = activeSlide.chapter;
-
   return (
     <section
-      aria-label="Platform synced 2-chapter showcase"
-      className="relative w-full min-h-[100dvh] lg:h-[100dvh] flex items-center pt-20 sm:pt-24 pb-6 border-b border-neutral-300/60 overflow-hidden bg-[#f9f7ef]"
+      aria-labelledby="hero-slider-heading"
+      className="relative w-full min-h-[100dvh] lg:min-h-[100dvh] flex items-center pt-24 sm:pt-28 pb-10 border-b border-neutral-300/60 overflow-hidden bg-[#f9f7ef]"
       style={{
         background: `radial-gradient(circle at 14% 18%, rgba(21, 105, 169, 0.11) 0%, rgba(249, 247, 239, 0) 46%),
           radial-gradient(circle at 82% 76%, rgba(6, 182, 212, 0.08) 0%, rgba(249, 247, 239, 0) 46%),
@@ -198,41 +203,78 @@ export default function HeroSlider() {
       }}
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[370px_1fr] gap-4 lg:gap-6 items-center">
-          {/* Left 2-Chapter Deck (Non-overlapping so both texts stay visible) */}
+        <header className="text-center max-w-4xl mx-auto mb-8 lg:mb-10">
+          <h1
+            id="hero-slider-heading"
+            className={`${chapterFont.className} text-3xl sm:text-4xl lg:text-[44px] font-extrabold leading-[1.16] tracking-tight text-neutral-900`}
+          >
+            Introducing World&apos;s No. 1{" "}
+            <span className="kinetic-shimmer font-black">Agentic AI</span>{" "}
+            Project based Skilling &amp;{" "}
+            <span className="kinetic-shimmer font-black">
+              Use Case Piloting Platform
+            </span>
+          </h1>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] xl:grid-cols-[410px_1fr] gap-5 lg:gap-7 items-center">
+          {/* Left Single Feature Card */}
           <aside className="relative z-20 flex flex-col justify-center">
             <div
-              className={`flex flex-col w-full max-w-[380px] mx-auto lg:mx-0 ${chapterFont.className}`}
+              className={`flex flex-col w-full max-w-[420px] mx-auto lg:mx-0 ${chapterFont.className}`}
             >
-              {CHAPTERS.map((ch, idx) => {
-                const isFront = activeChapter === ch.id;
+              {(() => {
+                const activeDrumIdx = isDrumStepping ? 2 : 1;
                 return (
-                  <div
-                    key={ch.id}
+                  <article
                     role="button"
                     tabIndex={0}
-                    onClick={() => goTo(ch.startIndex)}
+                    onClick={() => goTo(HERO_CARD.startIndex)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
-                        goTo(ch.startIndex);
+                        goTo(HERO_CARD.startIndex);
                       }
                     }}
-                    aria-label={ch.label}
-                    className={`relative rounded-[22px] border px-6 sm:px-7 cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1569a9] ${
-                      idx === 0 ? "pt-6 pb-12" : "-mt-8 pt-12 pb-6"
-                    } ${
-                      isFront
-                        ? "translate-x-2 scale-[1.02] z-20 opacity-100 bg-gradient-to-br from-[#f7faff] to-[#ebf3ff] border-[#1569a9]/45 shadow-[0_20px_40px_rgba(21,105,169,0.14)]"
-                        : "-translate-x-1 scale-[0.97] z-10 opacity-90 bg-gradient-to-br from-[#e7f1ff] to-[#dceaff] border-[#1569a9]/25 shadow-[0_10px_22px_rgba(21,105,169,0.06)] hover:opacity-100"
-                    }`}
+                    aria-label={HERO_CARD.label}
+                    className="w-full rounded-[20px] bg-[#EAF1FF] border border-[#C5DCFF] p-7 sm:p-8 cursor-pointer shadow-[0_14px_32px_rgba(22,104,178,0.12)] hover:shadow-[0_18px_36px_rgba(22,104,178,0.16)] transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1668B2]"
                   >
-                    <h1 className="text-[19px] sm:text-[22px] font-extrabold leading-[1.3] tracking-tight text-neutral-900">
-                      {ch.renderTitle(isFront)}
-                    </h1>
-                  </div>
+                    <header className="mb-2">
+                      <h2 className="text-[21px] sm:text-[23px] leading-[1.3] font-bold tracking-tight text-[#191C21] text-left">
+                        Build World Class Teams | Career Journeys:
+                      </h2>
+                    </header>
+                    <div className="role-drum-viewport w-full" aria-live="polite">
+                      <div
+                        className={`role-drum-track ${
+                          isDrumStepping ? "is-animating" : ""
+                        }`}
+                        style={{
+                          transform: isDrumStepping
+                            ? "translateY(-44px)"
+                            : "translateY(0)",
+                        }}
+                      >
+                        {drumRoles.map((role, idx) => {
+                          const isActive = idx === activeDrumIdx;
+                          return (
+                            <p
+                              key={role}
+                              className={`role-drum-item text-[19px] sm:text-[20px] leading-[28px] font-semibold tracking-tight text-left ${
+                                isActive
+                                  ? "is-active text-[#1668B2] font-bold"
+                                  : "is-adjacent text-[#191C21]"
+                              }`}
+                            >
+                              {role}
+                            </p>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </article>
                 );
-              })}
+              })()}
             </div>
           </aside>
 

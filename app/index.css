@@ -1241,13 +1241,91 @@ html {
   }
 }
 
+@keyframes heroRoleEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-role-enter {
+  display: inline-block;
+  animation: heroRoleEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.role-drum-viewport {
+  height: 132px;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+.role-drum-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.role-drum-track.is-animating {
+  transition: transform 1100ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.role-drum-item {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  transition:
+    opacity 1100ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    filter 1100ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 1100ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    color 1100ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: opacity, filter, transform;
+}
+
+.role-drum-item.is-active {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+}
+
+.role-drum-item.is-adjacent {
+  opacity: 0.72;
+  filter: blur(0.9px);
+  transform: scale(0.96);
+  transform-origin: left center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slide-card,
   .editorial-row::before {
     transition: none;
   }
-  .kinetic-shimmer {
+  .kinetic-shimmer,
+  .hero-role-enter {
     animation: none;
+  }
+  .role-drum-track.is-animating,
+  .role-drum-item {
+    transition: none;
   }
   .slide-card[data-slot="0"] .frame-progress-fill.is-running {
     animation: none;
