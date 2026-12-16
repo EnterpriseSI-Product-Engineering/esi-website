@@ -61,6 +61,7 @@ export default function CourseCatalog({ intro, programCards, domainSection }) {
 
       {showPrograms && (
         <section id="programs" className="scroll-mt-28 bg-[#f9f7ef]">
+          <h2 className="sr-only">Programs</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-neutral-300/80 bg-white max-w-5xl mx-auto">
             {visibleCards.map((c) => (
               <div key={c.id} className="contents">

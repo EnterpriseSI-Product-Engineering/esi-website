@@ -94,6 +94,7 @@ const Product = () => {
             />
           </svg>
 
+          <h2 className="sr-only">Platform capabilities</h2>
           {/* Child Nodes */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 relative z-10">
             {platformFeatures.map((feature, index) => {

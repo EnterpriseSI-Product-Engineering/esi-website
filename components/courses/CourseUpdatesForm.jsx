@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
@@ -23,7 +24,9 @@ export default function CourseUpdatesForm({ course }) {
         }
       );
       const data = await res.json();
-      setStatus(res.ok && String(data.success) === "true" ? "sent" : "error");
+      const ok = res.ok && String(data.success) === "true";
+      if (ok) track("generate_lead", { form: "course_updates", course });
+      setStatus(ok ? "sent" : "error");
     } catch {
       setStatus("error");
     }
@@ -44,6 +47,7 @@ export default function CourseUpdatesForm({ course }) {
           onSubmit={handleSubmit}
           className="flex gap-2 rounded-xl border border-neutral-200 p-1 focus-within:border-[#1569a9]"
         >
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <input
             type="email"
             name="email"

@@ -25,7 +25,8 @@ import {
   X,
 } from "lucide-react";
 import { GradientCard } from "@/components/ui/animatedcard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 
 // ─── Program Data ────────────────────────────────────────────────────────────
 
@@ -197,11 +198,35 @@ const StageAccordion = ({ stage }) => {
 const AIForwardDeployedArchitect = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleDownloadSubmit = (e) => {
-    e.preventDefault(); // Prevents page reload
+  const [sendState, setSendState] = useState("idle"); // idle | sending | failed
 
-    // Simulate sending data to backend / CRM
-    console.log("Form submitted, triggering download...");
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsModalOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isModalOpen]);
+
+  const handleDownloadSubmit = async (e) => {
+    e.preventDefault();
+    const body = new FormData(e.currentTarget);
+    body.append("_subject", "Syllabus download: AI Forward Deployed Architect - EnterpriseSI");
+    body.append("_template", "table");
+    setSendState("sending");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/abhiroop@enterprisesi.co", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error("send failed");
+    } catch {
+      setSendState("failed");
+      return;
+    }
+    setSendState("idle");
+    track("generate_lead", { form: "syllabus_download" });
 
     // Create a temporary link to download the document stored in the public folder
     const link = document.createElement("a");
@@ -470,11 +495,12 @@ const AIForwardDeployedArchitect = () => {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm" 
             onClick={() => setIsModalOpen(false)}
           ></div>
-          <div className="relative w-full max-w-2xl bg-[#f9f7ef] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+          <div role="dialog" aria-modal="true" aria-label="Download the curriculum" className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#f9f7ef] rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#9333ea] to-[#1569a9]"></div>
             
             <button 
               onClick={() => setIsModalOpen(false)}
+              aria-label="Close"
               className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 rounded-full transition-colors"
             >
               <X className="w-5 h-5" />
@@ -496,12 +522,20 @@ const AIForwardDeployedArchitect = () => {
               </div>
 
               <form className="space-y-4" onSubmit={handleDownloadSubmit}>
+                <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                {sendState === "failed" && (
+                  <p role="alert" className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                    We could not send your details. Please try again, or email sales@enterprisesi.co.
+                  </p>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-1">
+                    <label htmlFor="syllabus-email" className="block text-sm font-medium text-neutral-700 mb-1">
                       Email Address *
                     </label>
                     <input
+                      id="syllabus-email"
+                      name="email"
                       type="email"
                       required
                       className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-[#1569a9] focus:border-transparent outline-none transition-all"
@@ -509,10 +543,12 @@ const AIForwardDeployedArchitect = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-1">
+                    <label htmlFor="syllabus-phone" className="block text-sm font-medium text-neutral-700 mb-1">
                       Phone Number *
                     </label>
                     <input
+                      id="syllabus-phone"
+                      name="phone"
                       type="tel"
                       required
                       className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-[#1569a9] focus:border-transparent outline-none transition-all"
@@ -522,10 +558,12 @@ const AIForwardDeployedArchitect = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-1">
+                  <label htmlFor="syllabus-linkedin" className="block text-sm font-medium text-neutral-700 mb-1">
                     LinkedIn Profile URL *
                   </label>
                   <input
+                    id="syllabus-linkedin"
+                    name="linkedin"
                     type="url"
                     required
                     className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-[#1569a9] focus:border-transparent outline-none transition-all"
@@ -534,10 +572,12 @@ const AIForwardDeployedArchitect = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-neutral-700 mb-1">
+                  <label htmlFor="syllabus-organization" className="block text-sm font-medium text-neutral-700 mb-1">
                     Current Company / University *
                   </label>
                   <input
+                    id="syllabus-organization"
+                    name="organization"
                     type="text"
                     required
                     className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-[#1569a9] focus:border-transparent outline-none transition-all"
@@ -547,10 +587,12 @@ const AIForwardDeployedArchitect = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-1">
+                    <label htmlFor="syllabus-city" className="block text-sm font-medium text-neutral-700 mb-1">
                       City *
                     </label>
                     <input
+                      id="syllabus-city"
+                      name="city"
                       type="text"
                       required
                       className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-[#1569a9] focus:border-transparent outline-none transition-all"
@@ -558,10 +600,12 @@ const AIForwardDeployedArchitect = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-neutral-700 mb-1">
+                    <label htmlFor="syllabus-country" className="block text-sm font-medium text-neutral-700 mb-1">
                       Country *
                     </label>
                     <input
+                      id="syllabus-country"
+                      name="country"
                       type="text"
                       required
                       className="w-full px-4 py-2.5 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-[#1569a9] focus:border-transparent outline-none transition-all"
@@ -573,6 +617,7 @@ const AIForwardDeployedArchitect = () => {
                 <div className="pt-2">
                   <button
                     type="submit"
+                    disabled={sendState === "sending"}
                     className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#1569a9] to-[#06b6d4] px-6 py-3.5 text-base font-semibold text-white shadow-md hover:shadow-lg hover:opacity-90 transition-all duration-300"
                   >
                     Download Curriculum Document <Download className="w-4 h-4" />

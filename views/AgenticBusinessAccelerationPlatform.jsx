@@ -174,9 +174,9 @@ const AgenticBusinessAccelerationPlatform = () => {
           <div className="space-y-4 my-6">
             {enterprisePoints.map((item, index) => (
               <div key={index} className={`border-l-4 ${item.borderColor} pl-4 sm:pl-5 py-2`}>
-                <h4 className="text-base sm:text-lg font-semibold text-neutral-900 mb-1">
+                <h3 className="text-base sm:text-lg font-semibold text-neutral-900 mb-1">
                   {item.goal}
-                </h4>
+                </h3>
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
                   {item.text}
                 </p>

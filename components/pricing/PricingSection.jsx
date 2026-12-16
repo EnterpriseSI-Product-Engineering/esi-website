@@ -155,6 +155,7 @@ export default function PricingSection({ isHomePage = false }) {
           </p>
         </div>
 
+        <h2 className="sr-only">Plans</h2>
         {/* 4-Column Pricing Cards (HubSpot / Claude / Codex layout) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {PLANS.map((plan) => {

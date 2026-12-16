@@ -25,7 +25,6 @@ const PILLARS = [
     points: [
       "Instant A100/V100 sandboxes with zero local DevOps setup",
       "Pre-wired LangGraph, LangFlow, Claude, OpenAI, and Bedrock",
-      "StacBot companion for 1-on-1 live debugging and code guidance",
       "Practical skill scoring across real implementation tasks",
     ],
     href: "/product/agentic-ai-builder-playground",

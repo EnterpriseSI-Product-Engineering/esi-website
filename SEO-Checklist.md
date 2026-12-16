@@ -6,7 +6,7 @@
 **Primary Objective:** Improve organic search visibility, Google rankings, organic traffic, and qualified conversions.
 
 
-> **Status legend (audited against the repo on 2026-12-10; sections 4.3-9 updated 2026-12-16, code only, not the live site):**
+> **Status legend (audited against the repo on 2026-12-10; sections 4.3-21 updated 2026-12-16, code only, not the live site):**
 > `[x]` implemented in code and verified · `[~]` partly done or not fully verified · `[ ]` not done, or needs live/process work (Search Console, GA4, hosting, redirects, new pages).
 > Items about Search Console, Analytics, hosting (HTTPS, www redirect, security headers) and ongoing monitoring cannot be verified from the repo and are left unticked.
 
@@ -63,7 +63,7 @@
 - [x] Exclude staging and development URLs.
 - [x] Verify sitemap is accessible. _`/sitemap.xml` and `/robots.txt` return 200 locally_
 - [~] Submit sitemap to Google Search Console. _manual step: submit https://enterprisesi.co/sitemap.xml after deploy_
-- [~] Verify important pages are discovered by Google. _manual (Search Console). In code: every sitemap page is linked from the site except `/labs`, `/stacbot` and the coming-soon course_
+- [~] Verify important pages are discovered by Google. _manual (Search Console). In code: the `/labs` and `/stacbot` pages were removed and now redirect_
 - [x] Check for accidental noindex directives. _only `/team` (intentional); no noindex on any sitemap URL_
 - [x] Check for accidental robots.txt disallow rules. _no Disallow rules_
 - [x] Check for conflicting robots meta tags and X-Robots-Tag headers. _no X-Robots-Tag headers; one robots meta at most_
@@ -510,179 +510,179 @@ Additional checks:
 
 # 10. Content Quality and On-Page SEO
 
-- [ ] Every indexable page has a clear search intent.
-- [ ] Every page targets a defined primary topic.
-- [ ] Avoid keyword cannibalization.
-- [ ] Avoid duplicate content.
-- [ ] Avoid automatically generated thin pages.
-- [ ] Write original and useful content.
-- [ ] Include practical information.
-- [ ] Include relevant expertise.
-- [ ] Maintain accurate information.
-- [x] Use descriptive headings.
-- [ ] Avoid excessive keyword repetition.
-- [ ] Include related semantic terms naturally.
-- [ ] Keep content updated when necessary.
-- [ ] Show genuine author or company expertise.
-- [ ] Add supporting references where appropriate.
-- [ ] Avoid misleading claims.
-- [ ] Ensure content matches the search intent.
-- [ ] Ensure CTA matches the page's audience.
+- [~] Every indexable page has a clear search intent. _unique titles; intent not mapped per page_
+- [~] Every page targets a defined primary topic. _no approved keyword map per page_
+- [~] Avoid keyword cannibalization. _no duplicate titles; keyword overlap not analysed_
+- [~] Avoid duplicate content. _no duplicate titles or descriptions; body text not compared_
+- [x] Avoid automatically generated thin pages. _no auto-generated pages; all have 150+ words_
+- [ ] Write original and useful content. _needs editorial review_
+- [ ] Include practical information. _needs editorial review_
+- [~] Include relevant expertise. _expertise statements exist; no named trainers_
+- [ ] Maintain accurate information. _needs the business owner to confirm_
+- [x] Use descriptive headings. _heading order passes on all sitemap pages_
+- [ ] Avoid excessive keyword repetition. _needs editorial review_
+- [ ] Include related semantic terms naturally. _needs editorial review_
+- [ ] Keep content updated when necessary. _needs editorial review_
+- [~] Show genuine author or company expertise. _publisher box and CEO profile only_
+- [ ] Add supporting references where appropriate. _needs editorial review_
+- [ ] Avoid misleading claims. _needs the business owner to confirm (see training numbers and "Fortune 2000" claims)_
+- [~] Ensure content matches the search intent. _not reviewed page by page_
+- [~] Ensure CTA matches the page's audience. _B2B and course pages have their own CTAs; the global "Book a demo" banner also shows on some learner pages_
 
 # 11. B2B SEO and Lead Generation
 
-- [~] Dedicated corporate training landing page.
-- [ ] Dedicated enterprise AI training pages.
-- [ ] Dedicated technology training pages.
-- [ ] Industry-specific landing pages where justified.
-- [ ] Customized training information.
-- [ ] Enterprise training delivery information.
-- [ ] Genuine customer case studies.
-- [ ] Corporate testimonials.
-- [ ] Trainer credentials.
-- [~] Corporate inquiry forms.
-- [ ] Relevant conversion tracking.
-- [~] Clear business contact information. _`/contact` page added; still no phone or address_
-- [ ] Internal links between related enterprise services.
-- [ ] Unique keywords for each enterprise service.
-- [ ] Avoid duplicate pages targeting identical corporate search intent.
+- [x] Dedicated corporate training landing page. _`/corporate-training`_
+- [x] Dedicated enterprise AI training pages. _`/solutions/*` and `/corporate-training`_
+- [ ] Dedicated technology training pages. _technology pages removed on request_
+- [ ] Industry-specific landing pages where justified. _no industry content_
+- [x] Customized training information.
+- [~] Enterprise training delivery information. _online/on-site not stated_
+- [ ] Genuine customer case studies. _needs real client work_
+- [ ] Corporate testimonials. _needs permitted quotes_
+- [~] Trainer credentials. _no named trainers_
+- [x] Corporate inquiry forms. _activate FormSubmit with one test submission_
+- [~] Relevant conversion tracking. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Clear business contact information. _email only; no phone or address published_
+- [x] Internal links between related enterprise services.
+- [~] Unique keywords for each enterprise service. _no approved keyword map_
+- [~] Avoid duplicate pages targeting identical corporate search intent. _unique titles; overlap not analysed_
 
 # 12. B2C SEO and Course Enrollment
 
 - [x] Dedicated course landing pages.
-- [ ] Course category landing pages.
-- [ ] Course-specific keyword research.
+- [x] Course category landing pages.
+- [~] Course-specific keyword research. _`KEYWORD-DISCOVERY.md` covers competitors, not per course_
 - [x] Detailed curriculum.
 - [x] Learning outcomes.
 - [x] Course duration.
-- [ ] Prerequisites.
-- [ ] Course format.
-- [ ] Instructor details.
-- [ ] Certification information where applicable.
-- [ ] Pricing information where appropriate.
-- [~] Enrollment CTA.
+- [ ] Prerequisites. _not published_
+- [~] Course format. _live cohort; online/on-site not stated_
+- [ ] Instructor details. _not published_
+- [ ] Certification information where applicable. _none stated_
+- [~] Pricing information where appropriate. _"Price on request"_
+- [~] Enrollment CTA. _goes to `/demo`; no enrolment flow_
 - [x] Related course recommendations.
-- [ ] Genuine learner reviews.
+- [ ] Genuine learner reviews. _none published_
 - [x] Course structured data.
-- [ ] Enrollment conversion tracking.
-- [ ] Handle discontinued courses.
-- [ ] Handle sold-out or unavailable courses.
-- [ ] Avoid indexing empty course pages.
+- [~] Enrollment conversion tracking. _lead events only; there is no enrolment to track_
+- [~] Handle discontinued courses. _remove the page and add a redirect in `lib/redirects.js`_
+- [~] Handle sold-out or unavailable courses. _coming-soon state handled; no sold-out state_
+- [x] Avoid indexing empty course pages. _build fails on missing content_
 
 # 13. International and Multilingual SEO
 
 If the website serves multiple countries or languages:
 
-- [ ] Configure language-specific URLs.
-- [ ] Implement hreflang correctly.
-- [ ] Add self-referencing hreflang.
-- [ ] Configure x-default where appropriate.
-- [ ] Ensure reciprocal hreflang references.
-- [ ] Use correct language and regional codes.
-- [ ] Avoid incorrect language targeting.
-- [ ] Use region-specific canonical strategies.
-- [ ] Ensure translated content is genuinely translated.
-- [ ] Include localized metadata.
-- [ ] Avoid automatic redirection that prevents crawling.
+- [~] Configure language-specific URLs. _N/A today: single language (English)_
+- [~] Implement hreflang correctly. _N/A today: single language (English)_
+- [~] Add self-referencing hreflang. _N/A today: single language (English)_
+- [~] Configure x-default where appropriate. _N/A today: single language (English)_
+- [~] Ensure reciprocal hreflang references. _N/A today: single language (English)_
+- [~] Use correct language and regional codes. _N/A today: single language (English)_
+- [~] Avoid incorrect language targeting. _N/A today: single language (English)_
+- [~] Use region-specific canonical strategies. _N/A today: single language (English)_
+- [~] Ensure translated content is genuinely translated. _N/A today: single language (English)_
+- [~] Include localized metadata. _N/A today: single language (English)_
+- [~] Avoid automatic redirection that prevents crawling. _N/A today: single language (English)_
 
 # 14. Security and SEO
 
-- [ ] Enforce HTTPS.
-- [ ] Avoid mixed content.
-- [ ] Protect private API endpoints.
-- [ ] Prevent unauthorized access to admin routes.
-- [ ] Avoid leaking staging URLs.
+- [x] Enforce HTTPS. _verified live: HTTP 308 to HTTPS, HSTS set_
+- [x] Avoid mixed content. _no `http://` resources on any sitemap page_
+- [~] Protect private API endpoints. _N/A today: no private API_
+- [~] Prevent unauthorized access to admin routes. _N/A today: no admin routes_
+- [~] Avoid leaking staging URLs. _the live copilot demo links to a `master.*.amplifyapp.com` address_
 - [x] Prevent sensitive information in public metadata.
-- [ ] Configure security headers appropriately.
-- [ ] Prevent spam-generated indexable pages.
-- [~] Protect public forms against spam. _contact form has a honeypot; `/demo` and the other forms have none_
-- [ ] Avoid exposing database identifiers or private information in SEO content.
+- [~] Configure security headers appropriately. _nosniff, frame, referrer and permissions headers added; no CSP yet_
+- [x] Prevent spam-generated indexable pages. _no user-generated pages_
+- [x] Protect public forms against spam. _honeypot on every form; no CAPTCHA_
+- [x] Avoid exposing database identifiers or private information in SEO content. _no database_
 
 # 15. Google Search Console and Analytics
 
 ## Google Search Console
-- [ ] Verify domain ownership.
-- [ ] Submit XML sitemap.
-- [ ] Monitor indexing status.
-- [ ] Monitor crawl errors.
-- [ ] Monitor page indexing.
-- [ ] Check URL Inspection results.
-- [ ] Monitor Core Web Vitals.
-- [ ] Monitor mobile usability signals where available.
-- [ ] Check manual actions.
-- [ ] Check security issues.
-- [ ] Monitor impressions.
-- [ ] Monitor clicks.
-- [ ] Monitor CTR.
-- [ ] Monitor average position.
-- [ ] Monitor keyword queries.
-- [ ] Monitor indexed and excluded URLs.
+- [ ] Verify domain ownership. _needs Search Console access_
+- [ ] Submit XML sitemap. _needs Search Console access_
+- [ ] Monitor indexing status. _needs Search Console access_
+- [ ] Monitor crawl errors. _needs Search Console access_
+- [ ] Monitor page indexing. _needs Search Console access_
+- [ ] Check URL Inspection results. _needs Search Console access_
+- [ ] Monitor Core Web Vitals. _needs Search Console access_
+- [ ] Monitor mobile usability signals where available. _needs Search Console access_
+- [ ] Check manual actions. _needs Search Console access_
+- [ ] Check security issues. _needs Search Console access_
+- [ ] Monitor impressions. _needs Search Console access_
+- [ ] Monitor clicks. _needs Search Console access_
+- [ ] Monitor CTR. _needs Search Console access_
+- [ ] Monitor average position. _needs Search Console access_
+- [ ] Monitor keyword queries. _needs Search Console access_
+- [ ] Monitor indexed and excluded URLs. _needs Search Console access_
 
 ## Google Analytics 4
-- [ ] Install GA4.
-- [ ] Configure consent requirements where applicable.
-- [ ] Track organic traffic.
-- [ ] Track course page visits.
-- [ ] Track course enrollments.
-- [ ] Track corporate inquiry submissions.
-- [ ] Track CTA clicks.
-- [ ] Track form completion.
-- [ ] Track conversion events.
-- [ ] Avoid duplicate event tracking.
-- [ ] Exclude internal traffic where appropriate.
-- [ ] Verify conversion events.
+- [~] Install GA4. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [x] Configure consent requirements where applicable. _GA loads only after the visitor accepts_
+- [~] Track organic traffic. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Track course page visits. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [ ] Track course enrollments. _no enrolment flow exists_
+- [~] Track corporate inquiry submissions. _code ready; needs `NEXT_PUBLIC_GA_ID`; `generate_lead`_
+- [~] Track CTA clicks. _code ready; needs `NEXT_PUBLIC_GA_ID`; `cta_click`_
+- [~] Track form completion. _code ready; needs `NEXT_PUBLIC_GA_ID`; `generate_lead`_
+- [~] Track conversion events. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Avoid duplicate event tracking. _one event per action; verify in DebugView_
+- [ ] Exclude internal traffic where appropriate. _set in GA4 admin_
+- [ ] Verify conversion events. _verify in GA4 after deploy_
 
 # 16. Accessibility and SEO
 
-- [~] Semantic HTML structure.
+- [x] Semantic HTML structure. _nav, main and footer landmarks; skip link_
 - [x] Correct heading hierarchy.
-- [ ] Descriptive link text.
-- [ ] Image alt text.
-- [~] Accessible forms. _contact form done; the other forms are unchecked_
-- [ ] Keyboard navigation.
-- [ ] Sufficient color contrast.
-- [ ] Accessible mobile navigation.
-- [ ] Meaningful button labels.
+- [x] Descriptive link text.
+- [x] Image alt text.
+- [x] Accessible forms. _all fields labelled, including the syllabus form_
+- [~] Keyboard navigation. _skip link and Escape on the dialog added; no manual keyboard pass_
+- [~] Sufficient color contrast. _muted text darkened to pass AA; light grey `neutral-400` text remains_
+- [~] Accessible mobile navigation. _menu button state and close label added; not tested with a screen reader_
+- [~] Meaningful button labels. _not audited button by button_
 - [x] Correct language attribute.
-- [ ] No inaccessible content hidden behind interactions.
-- [ ] Ensure important information is available to assistive technologies.
+- [x] No inaccessible content hidden behind interactions.
+- [~] Ensure important information is available to assistive technologies. _not tested with a screen reader_
 
 # 17. SEO Testing and Validation
 
 ## Automated Testing
-- [ ] Validate title tags.
-- [ ] Validate meta descriptions.
-- [ ] Validate canonical URLs.
-- [ ] Validate robots directives.
-- [ ] Validate sitemap URLs.
-- [ ] Validate internal links.
-- [ ] Validate broken links.
-- [ ] Validate image alt attributes.
-- [ ] Validate heading structure.
-- [ ] Validate structured data.
-- [ ] Validate HTTP status codes.
-- [ ] Validate redirects.
-- [ ] Validate dynamic routes.
-- [ ] Validate duplicate metadata.
-- [ ] Validate indexability.
+- [x] Validate title tags. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate meta descriptions. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate canonical URLs. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate robots directives. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate sitemap URLs. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate internal links. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate broken links. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate image alt attributes. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate heading structure. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate structured data. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate HTTP status codes. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate redirects. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate dynamic routes. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate duplicate metadata. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Validate indexability. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
 
 ## Manual Testing
-- [ ] Test homepage.
-- [ ] Test all B2B landing pages.
-- [ ] Test all B2C course pages.
-- [ ] Test all category pages.
-- [ ] Test all blog pages.
-- [ ] Test all static pages.
-- [ ] Test dynamic routes.
-- [ ] Test deleted pages.
-- [ ] Test unpublished pages.
-- [ ] Test invalid URLs.
-- [ ] Test pagination.
-- [ ] Test search and filters.
-- [ ] Test mobile rendering.
-- [ ] Test desktop rendering.
-- [ ] Test production HTML.
-- [ ] Test Google URL Inspection.
+- [~] Test homepage. _automated checks and earlier browser checks_
+- [~] Test all B2B landing pages. _automated checks only_
+- [~] Test all B2C course pages. _automated checks only_
+- [~] Test all category pages. _automated checks only_
+- [~] Test all blog pages. _automated checks only_
+- [~] Test all static pages. _automated checks only_
+- [x] Test dynamic routes. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [x] Test deleted pages. _unknown URLs return 404_
+- [~] Test unpublished pages. _no drafts exist to test_
+- [x] Test invalid URLs. _covered by `npm run test:seo` and `scripts/check-status.mjs`_
+- [~] Test pagination. _N/A today: no pagination_
+- [~] Test search and filters. _query strings tested; course filter not clicked through_
+- [~] Test mobile rendering. _not fully re-tested on a phone_
+- [~] Test desktop rendering. _spot-checked with screenshots_
+- [~] Test production HTML. _local production build only; the live site is older_
+- [ ] Test Google URL Inspection. _needs Search Console access_
 
 # 18. SEO Edge Case Testing Matrix
 
@@ -723,25 +723,25 @@ If the website serves multiple countries or languages:
 
 Before every production release:
 
-- [ ] Production domain is configured correctly.
-- [ ] HTTPS is working.
-- [ ] No staging domain references remain.
-- [ ] Sitemap is generated correctly.
-- [ ] Robots.txt is correct.
-- [ ] Production pages are indexable.
-- [ ] No accidental noindex directives.
-- [ ] Canonical URLs use production domain.
-- [ ] Metadata is correct.
-- [ ] Structured data is valid.
-- [ ] Redirects are working.
-- [ ] 404 pages return correct status codes.
-- [ ] Important internal links work.
-- [ ] Images load correctly.
-- [ ] Mobile responsiveness is verified.
-- [ ] Core Web Vitals are checked.
-- [ ] Google Search Console is configured.
-- [ ] Analytics events are working.
-- [ ] No critical SEO regressions.
+- [~] Production domain is configured correctly. _apex works; `www` serves 200 instead of redirecting on the live site_
+- [x] HTTPS is working. _verified live_
+- [~] No staging domain references remain. _one `amplifyapp.com` demo link_
+- [ ] Sitemap is generated correctly. _live `/sitemap.xml` returns 404_
+- [ ] Robots.txt is correct. _live `/robots.txt` returns 404_
+- [~] Production pages are indexable. _verified in the local build only_
+- [~] No accidental noindex directives. _verified in the local build only_
+- [~] Canonical URLs use production domain. _verified in the local build only_
+- [~] Metadata is correct. _verified in the local build only_
+- [~] Structured data is valid. _run Rich Results Test after deploy_
+- [ ] Redirects are working. _live `www` does not redirect yet_
+- [~] 404 pages return correct status codes. _verified in the local build only_
+- [~] Important internal links work. _verified in the local build only_
+- [~] Images load correctly. _remote media host did not resolve_
+- [~] Mobile responsiveness is verified. _not fully re-tested on a phone_
+- [ ] Core Web Vitals are checked. _not measured_
+- [ ] Google Search Console is configured. _needs Search Console access_
+- [ ] Analytics events are working. _needs GA ID_
+- [~] No critical SEO regressions. _local tests pass; production not validated_
 
 # 20. Ongoing SEO Monitoring
 
@@ -779,19 +779,19 @@ Before every production release:
 
 SEO implementation is considered complete only when:
 
-- [ ] All indexable pages have unique metadata.
-- [ ] All important pages have correct canonical URLs.
-- [ ] All public pages have intentional indexing rules.
-- [ ] All private pages are protected.
-- [ ] Sitemap and robots.txt work correctly.
-- [ ] All important dynamic routes are handled.
-- [ ] Structured data is valid.
-- [ ] No critical crawl or indexing issues remain.
-- [ ] Images and media are optimized.
-- [ ] Internal linking is complete.
-- [ ] Performance targets have been evaluated.
-- [ ] B2B and B2C pages have appropriate SEO strategies.
-- [ ] Edge case tests pass.
+- [x] All indexable pages have unique metadata.
+- [x] All important pages have correct canonical URLs.
+- [x] All public pages have intentional indexing rules.
+- [~] All private pages are protected. _N/A today: no private pages_
+- [~] Sitemap and robots.txt work correctly. _works in code; live site returns 404 for both_
+- [x] All important dynamic routes are handled.
+- [~] Structured data is valid. _passes local checks; external validators not run_
+- [ ] No critical crawl or indexing issues remain. _live site needs this deploy_
+- [~] Images and media are optimized. _remote media unverified_
+- [x] Internal linking is complete.
+- [ ] Performance targets have been evaluated. _speed not measured_
+- [~] B2B and B2C pages have appropriate SEO strategies. _pages exist; no approved keyword strategy_
+- [x] Edge case tests pass. _local build_
 - [ ] Production deployment has been validated.
 - [ ] Search Console and Analytics are configured.
 

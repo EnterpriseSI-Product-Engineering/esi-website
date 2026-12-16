@@ -50,9 +50,9 @@ const ContentBlock = ({ block }) => {
     case "feature":
       return (
         <div className="border-l-4 border-[#1569a9] pl-5 py-1 mb-6">
-          <h4 className="text-lg font-semibold text-neutral-900 mb-1">
+          <h3 className="text-lg font-semibold text-neutral-900 mb-1">
             {block.title}
-          </h4>
+          </h3>
           <p className="text-neutral-600 leading-relaxed">{block.text}</p>
         </div>
       );

@@ -121,9 +121,9 @@ const AIFDEAcademyToolkit = () => {
                 key={index}
                 className="p-5 rounded-xl border border-neutral-200 bg-[#f2efe4]/50"
               >
-                <h4 className="text-base font-bold text-neutral-900 mb-1.5">
+                <h3 className="text-base font-bold text-neutral-900 mb-1.5">
                   {feat.title}
-                </h4>
+                </h3>
                 <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                   {feat.desc}
                 </p>

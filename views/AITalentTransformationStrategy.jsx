@@ -71,6 +71,7 @@ const AITalentTransformationStrategy = () => {
                 <div className="p-3 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 shadow-lg">
                   <AlertTriangle className="w-6 h-6 text-white" />
                 </div>
+                <h2 className="sr-only">The challenge and our approach</h2>
                 <h3 className="text-2xl font-semibold text-neutral-900 group-hover:bg-gradient-to-r group-hover:from-red-500 group-hover:to-orange-500 group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300">
                   The Challenge
                 </h3>

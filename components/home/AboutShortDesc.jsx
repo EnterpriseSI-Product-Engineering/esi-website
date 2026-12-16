@@ -14,7 +14,7 @@ const PILLARS = [
     icon: Cpu,
     title: "Instant Sandboxes",
     description:
-      "Secure cloud environments with A100/V100 GPUs, enterprise templates and our StacBot AI companion.",
+      "Secure cloud environments with A100/V100 GPUs and enterprise templates.",
   },
   {
     icon: ShieldCheck,

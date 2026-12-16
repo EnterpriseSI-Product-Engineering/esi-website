@@ -18,8 +18,6 @@ export const footerGroups = [
     title: "Products",
     links: [
       ["Platform Overview", "/product"],
-      ["AI Labs", "/labs"],
-      ["StacBot", "/stacbot"],
       ["AI Builder Playground", "/product/agentic-ai-builder-playground"],
       [
         "Business Pilot Accelerators",

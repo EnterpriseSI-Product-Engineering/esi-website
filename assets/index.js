@@ -13,7 +13,6 @@ import VSCodeLogo from "./company/vscode.png";
 import BusinessVector from "./landing/Business.svg";
 import AbhiroopImg from "./abhiroop.jpg";
 
-import LabsVector from "./labs/Labs.svg";
 
 import AWSScreenshot from "./labs/learner/AWS.png";
 import JupyterScreenshot from "./labs/learner/Jupyter.png";
@@ -67,13 +66,6 @@ import TimesheetDashboard from "./PilotAccelerators/TimesheetDashboard.png";
 import VatAgent from "./PilotAccelerators/VatAgent.png";
 
 
-export const IMGS = {
-  STABOT:
-    "https://genailabs.blob.core.windows.net/website-kloudstac/stacbot/avatar-model.png?sp=r&st=2025-08-05T05:51:03Z&se=2028-10-01T14:06:03Z&sv=2024-11-04&sr=b&sig=f0g%2FvCPWrdXLeH6mUbNlB7PArzjSq0dn5uvlkQtbS80%3D",
-  STACBOT_GIF:
-    "https://genailabs.blob.core.windows.net/website-kloudstac/stacbot/stacbot-gif-unscreen.gif?sp=r&st=2025-08-05T06:52:14Z&se=2028-07-01T15:07:14Z&sv=2024-11-04&sr=b&sig=ya3K2WgIWeWX2I8UdULXXrU426NrsYxM7YZfgvgeGug%3D",
-};
-
 export const TEAMS = {
   ABHIROOP:
     "https://genailabs.blob.core.windows.net/website-kloudstac/teams/abhiroop-roy.avif?sp=r&st=2025-08-05T06:14:59Z&se=2027-10-01T14:29:59Z&sv=2024-11-04&sr=b&sig=R3YyEc%2BqOm5hSDimHZY0FxxOm%2BOZ8kTi00iJ7Qz%2BLj4%3D",
@@ -107,7 +99,6 @@ export {
   LegalVector,
   LegalVector2,
   BusinessVector,
-  LabsVector,
   Builder1,
   Builder2,
   Builder3,

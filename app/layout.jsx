@@ -1,3 +1,4 @@
+import Analytics from "@/components/common/Analytics";
 import "./index.css";
 import { Space_Grotesk } from "next/font/google";
 import Navbar from "@/components/common/Navbar";
@@ -63,11 +64,18 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body className="font-sans antialiased bg-[#f9f7ef]" suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main className="w-full min-h-screen bg-[#f9f7ef]">{children}</main>
+        <main id="main" tabIndex={-1} className="w-full min-h-screen bg-[#f9f7ef]">{children}</main>
         <CTA />
         <Footer />
         <ClientProviders />
+        <Analytics />
         <JsonLd
           data={{
             "@context": "https://schema.org",

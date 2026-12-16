@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import { useState } from "react";
 import {
   CheckCircle2,
@@ -45,6 +46,7 @@ export default function BookACall() {
 
       setIsLoading(false);
       setIsSubmitted(true);
+      track("generate_lead", { form: "book_a_call" });
       form.reset();
     } catch {
       setIsLoading(false);
@@ -75,9 +77,9 @@ export default function BookACall() {
 
             {/* What to Expect */}
             <div className="space-y-4 pt-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
                 What you can expect on the call
-              </h4>
+              </h3>
 
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
@@ -85,9 +87,9 @@ export default function BookACall() {
                     <Clock className="w-4 h-4 text-[#1569a9]" />
                   </div>
                   <div>
-                    <h5 className="text-sm font-semibold text-neutral-900">
+                    <h4 className="text-sm font-semibold text-neutral-900">
                       30-Minute Targeted Architecture Review
-                    </h5>
+                    </h4>
                     <p className="text-xs text-neutral-500 leading-relaxed">
                       Evaluate your current AI stack, compute requirements, and high-impact automation targets.
                     </p>
@@ -99,9 +101,9 @@ export default function BookACall() {
                     <Sparkles className="w-4 h-4 text-[#1569a9]" />
                   </div>
                   <div>
-                    <h5 className="text-sm font-semibold text-neutral-900">
+                    <h4 className="text-sm font-semibold text-neutral-900">
                       Live Pilot Accelerator Test Drive
-                    </h5>
+                    </h4>
                     <p className="text-xs text-neutral-500 leading-relaxed">
                       Explore interactive copilots in Finance, Auditing, or Risk customized to your domain workflows.
                     </p>
@@ -113,9 +115,9 @@ export default function BookACall() {
                     <Shield className="w-4 h-4 text-[#1569a9]" />
                   </div>
                   <div>
-                    <h5 className="text-sm font-semibold text-neutral-900">
+                    <h4 className="text-sm font-semibold text-neutral-900">
                       Enterprise Governance & Security Blueprint
-                    </h5>
+                    </h4>
                     <p className="text-xs text-neutral-500 leading-relaxed">
                       Review isolated sandbox security, data isolation, and audit compliance protocols.
                     </p>
@@ -157,9 +159,9 @@ export default function BookACall() {
                   <div className="w-16 h-16 rounded-full bg-blue-100 text-[#1569a9] flex items-center justify-center mx-auto shadow-xs">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h4 className="text-2xl font-bold text-neutral-900">
+                  <h3 className="text-2xl font-bold text-neutral-900">
                     Call Request Received!
-                  </h4>
+                  </h3>
                   <p className="text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
                     Thank you for reaching out. A senior solutions architect from EnterpriseSI will review your request and send calendar coordinates to your email.
                   </p>
@@ -172,6 +174,7 @@ export default function BookACall() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                  <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   {/* Name Row: First Name & Last Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Send, AlertCircle } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -72,6 +73,7 @@ export default function ContactForm({ defaultTopic = TOPICS[0], source = "Contac
       );
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) === "false") throw new Error("failed");
+      track("generate_lead", { form: source.toLowerCase().replace(/ /g, "_") });
       form.reset();
       setState("sent");
     } catch {

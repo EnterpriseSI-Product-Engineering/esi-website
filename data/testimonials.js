@@ -23,7 +23,7 @@ export const testimonials = [
     tag: "Builder Playground & Sandboxes",
     metric: "4.5x Agent Iteration Speed",
     quote:
-      "The instant A100/V100 GPU sandboxes with StacBot AI companion made prototyping multi-agent workflows frictionless. The pre-configured LangGraph and Claude toolchains allowed our engineers to ship production-ready copilots without devops overhead.",
+      "The instant A100/V100 GPU sandboxes made prototyping multi-agent workflows frictionless. The pre-configured LangGraph and Claude toolchains allowed our engineers to ship production-ready copilots without devops overhead.",
   },
   {
     id: 3,
@@ -75,6 +75,6 @@ export const testimonials = [
     tag: "FDE Factory Series",
     metric: "68% Less Pilot Failure Rate",
     quote:
-      "EnterpriseSI gives product leaders the confidence to commit to ambitious AI roadmaps. The StacBot guidance and CASH scoring framework ensure every deliverable meets strict enterprise performance benchmarks.",
+      "EnterpriseSI gives product leaders the confidence to commit to ambitious AI roadmaps. The CASH scoring framework ensures every deliverable meets strict enterprise performance benchmarks.",
   },
 ];

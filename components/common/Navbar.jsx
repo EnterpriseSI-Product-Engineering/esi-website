@@ -359,6 +359,7 @@ const Navbar = () => {
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
           className="lg:hidden p-2"
         >
           {isMobileMenuOpen ? (
@@ -375,6 +376,7 @@ const Navbar = () => {
           <div className="container mx-auto px-4 py-4">
             <button
               onClick={() => setIsMobileMenuOpen(false)}
+              aria-label="Close menu"
               className="absolute top-6 right-4 p-2"
             >
               <X className="w-6 h-6 text-esi-primary" />

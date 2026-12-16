@@ -117,6 +117,7 @@ const ProductInnovation = () => {
         </h1>
       </Reveal>
 
+      <h2 className="sr-only">All innovations</h2>
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {innovations.map((item, index) => {
           const cardBody = (

@@ -165,6 +165,7 @@ const AgenticAIBuilderPlayground = () => {
                 <div className="p-2 md:p-3 rounded-lg bg-red-50 border border-red-200">
                   <AlertTriangle className="w-5 h-5 md:w-6 md:h-6 text-red-600" />
                 </div>
+                <h2 className="sr-only">Why the playground</h2>
                 <h3 className="text-xl md:text-2xl font-semibold text-neutral-900">
                   Problem Statement
                 </h3>

@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { useState } from "react";
 import {
@@ -45,6 +46,7 @@ const Demo = () => {
 
       setIsLoading(false);
       setIsSubmitted(true);
+      track("generate_lead", { form: "demo" });
       form.reset();
     } catch {
       setIsLoading(false);
@@ -95,6 +97,7 @@ const Demo = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
+              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               {/* Name Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-2">
