@@ -28,7 +28,6 @@ export const footerGroups = [
   {
     title: "Enterprise AI Training",
     links: [
-      ["Corporate Training", "/corporate-training"],
       ["AI Talent Strategy", "/solutions/ai-talent-transformation-strategy"],
       ["Business AI Programs", "/solutions/business-ai-programs"],
       ["Technical AI Programs", "/solutions/ai-technical-programs"],

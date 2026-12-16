@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
 const COMPANIES = [
   ["What corporate training do you offer?", "Generative and agentic AI programs for business leaders, business practitioners and technical teams."],
   ["Can a program be tailored?", "Yes. We build learning paths around your employee personas and outcomes."],
-  ["How do we get a quote?", "Send the inquiry form on the corporate training page or book a demo."],
+  ["How do we get a quote?", "Book a demo or send us a message from the contact page."],
 ];
 const LEARNERS = [
   ["Which courses are open?", "AI Deployment Strategist, AI Forward Deployed Engineer and AI Business Operator. AI-Native Software Development is coming soon."],
@@ -42,7 +42,7 @@ export default function Page() {
         </dl>
       </section>
       <p className="text-neutral-700">
-        More: <TextLink href="/corporate-training">corporate training</TextLink>, <TextLink href="/courses">courses</TextLink>,{" "}
+        More: <TextLink href="/solutions/business-ai-programs">business AI programs</TextLink>, <TextLink href="/courses">courses</TextLink>,{" "}
         <TextLink href="/pricing">pricing</TextLink> and <TextLink href="/contact">contact us</TextLink>.
       </p>
     </Shell>

@@ -35,7 +35,7 @@ export default function CourseCategory({ id }) {
       <p className="text-neutral-700">
         Also see {other.map((c) => <TextLink key={c.path} href={c.path}>{c.name} courses</TextLink>)},{" "}
         <TextLink href="/courses">the full catalog</TextLink> and{" "}
-        <TextLink href="/corporate-training">training for your whole team</TextLink>.
+        <TextLink href="/solutions/business-ai-programs">training for your whole team</TextLink>.
       </p>
     </Page>
   );

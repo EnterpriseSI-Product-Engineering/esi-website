@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 const SOLUTIONS = [
-  ["Corporate AI training", "/corporate-training"],
   ["AI talent transformation strategy", "/solutions/ai-talent-transformation-strategy"],
   ["Business AI programs", "/solutions/business-ai-programs"],
   ["Technical AI programs", "/solutions/ai-technical-programs"],

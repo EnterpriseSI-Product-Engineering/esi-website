@@ -189,7 +189,7 @@ const BlogPost = ({ slug }) => {
           <ul className="mt-3 list-disc space-y-2 pl-5">
             {[
               ...related.map((r) => [r.title, `/blog/${r.slug}`]),
-              ["Corporate AI training", "/corporate-training"],
+              ["AI training programs for teams", "/solutions/business-ai-programs"],
               ["AI Forward Deployed Engineer course", "/courses/ai-forward-deployed-engineer"],
               ["Agentic AI Builder Playground", "/product/agentic-ai-builder-playground"],
             ].map(([label, href]) => (

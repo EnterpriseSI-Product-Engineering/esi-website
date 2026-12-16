@@ -202,27 +202,27 @@ Every public-facing page must have a page-specific SEO review.
 ## 4.4 B2B Corporate Training Pages
 Example: /corporate-training
 
-- [x] Unique SEO title.
-- [x] Unique meta description.
-- [x] Target enterprise training keywords. _`/corporate-training` targets "corporate AI training"; no search-volume data used_
-- [x] Clear H1 targeting corporate training intent.
-- [x] Explain corporate training services.
-- [x] Explain available technologies.
-- [x] Explain customization options.
-- [x] Include enterprise use cases.
-- [~] Include training delivery models. _instructor-led, labs, assessment; online/on-site is not stated anywhere_
-- [~] Include industry-specific solutions where applicable. _only BFSI/fintech (use case + blog)_
-- [ ] Include genuine case studies. _none exist in the repo_
-- [~] Include trainer expertise. _general instructor expertise; no named trainer profiles_
-- [ ] Include client testimonials with permission. _none with verified permission_
-- [x] Include corporate inquiry CTA.
-- [x] Include inquiry form. _reuses the contact form; needs the same FormSubmit activation_
-- [x] Add relevant internal links.
-- [x] Add breadcrumb navigation.
-- [x] Add appropriate structured data. _`Service` + `BreadcrumbList`_
-- [x] Optimize images. _page uses no images_
-- [x] Add contextual FAQs. _visible FAQ_
-- [x] Ensure B2B content is not mixed with individual enrollment messaging.
+- [ ] Unique SEO title. _`/corporate-training` removed on request; the `/solutions/*` pages remain_
+- [ ] Unique meta description.
+- [ ] Target enterprise training keywords.
+- [ ] Clear H1 targeting corporate training intent.
+- [ ] Explain corporate training services.
+- [ ] Explain available technologies.
+- [ ] Explain customization options.
+- [ ] Include enterprise use cases.
+- [ ] Include training delivery models.
+- [ ] Include industry-specific solutions where applicable.
+- [ ] Include genuine case studies.
+- [ ] Include trainer expertise.
+- [ ] Include client testimonials with permission.
+- [ ] Include corporate inquiry CTA.
+- [ ] Include inquiry form.
+- [ ] Add relevant internal links.
+- [ ] Add breadcrumb navigation.
+- [ ] Add appropriate structured data.
+- [ ] Optimize images.
+- [ ] Add contextual FAQs.
+- [ ] Ensure B2B content is not mixed with individual enrollment messaging.
 
 ## 4.5 Individual Course Pages
 Example: /courses/[slug]
@@ -531,8 +531,8 @@ Additional checks:
 
 # 11. B2B SEO and Lead Generation
 
-- [x] Dedicated corporate training landing page. _`/corporate-training`_
-- [x] Dedicated enterprise AI training pages. _`/solutions/*` and `/corporate-training`_
+- [~] Dedicated corporate training landing page. _removed on request; `/solutions/*` covers B2B_
+- [x] Dedicated enterprise AI training pages. _`/solutions/*`_
 - [ ] Dedicated technology training pages. _technology pages removed on request_
 - [ ] Industry-specific landing pages where justified. _no industry content_
 - [x] Customized training information.

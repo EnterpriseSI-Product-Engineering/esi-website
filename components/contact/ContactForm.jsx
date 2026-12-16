@@ -39,7 +39,7 @@ function FieldError({ id, text }) {
   );
 }
 
-export default function ContactForm({ defaultTopic = TOPICS[0], source = "Contact" }) {
+export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [state, setState] = useState("idle"); // idle | sending | sent | failed
 
@@ -63,7 +63,7 @@ export default function ContactForm({ defaultTopic = TOPICS[0], source = "Contac
     }
 
     setState("sending");
-    data.append("_subject", `New ${source} Message (${values.topic}) - EnterpriseSI`);
+    data.append("_subject", `New Contact Message (${values.topic}) - EnterpriseSI`);
     data.append("_template", "table");
     data.append("_captcha", "false");
     try {
@@ -73,7 +73,7 @@ export default function ContactForm({ defaultTopic = TOPICS[0], source = "Contac
       );
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) === "false") throw new Error("failed");
-      track("generate_lead", { form: source.toLowerCase().replace(/ /g, "_") });
+      track("generate_lead", { form: "contact" });
       form.reset();
       setState("sent");
     } catch {
@@ -177,7 +177,7 @@ export default function ContactForm({ defaultTopic = TOPICS[0], source = "Contac
             id="contact-topic"
             name="topic"
             required
-            defaultValue={defaultTopic}
+            defaultValue={TOPICS[0]}
             className="h-11 w-full rounded-md border border-neutral-300 bg-[#f9f7ef] px-3 text-sm focus:border-[#1569a9] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             {TOPICS.map((t) => (
