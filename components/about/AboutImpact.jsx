@@ -28,7 +28,7 @@ const focusAreas = [
 const AboutImpact = () => {
   return (
     <div className="container mx-auto mt-20 px-4">
-      <h2 className="text-center text-3xl md:text-5xl mb-3">Our Vision & Focus Areas</h2>
+      <h2 className="text-center text-3xl md:text-5xl mb-3">Our focus areas</h2>
       <p className="mx-auto max-w-5xl text-center mb-10 text-base md:text-lg">
         At the core of our business is a commitment to bringing cutting-edge AI
         solutions to enterprises, driving innovation and transformation across

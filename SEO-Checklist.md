@@ -177,14 +177,14 @@ Every public-facing page must have a page-specific SEO review.
 ## 4.2 About Us (/about)
 - [x] Unique metadata.
 - [x] Company introduction.
-- [ ] Company mission and vision.
-- [ ] Company expertise and experience.
+- [x] Company mission and vision. _`AboutMission`; wording drawn from existing site copy, please confirm_
+- [x] Company expertise and experience. _`AboutExperience` (5 facts from the CEO bio) plus the focus areas_
 - [x] Team information where applicable.
-- [ ] Genuine company achievements.
-- [~] Relevant internal links.
+- [~] Genuine company achievements. _only CEO career facts already on the page; no client names, awards or metrics exist in the repo to add_
+- [x] Relevant internal links. _`AboutExplore` links to platform, solutions, courses, pricing, blog and demo_
 - [x] Organization schema consistency.
-- [ ] Optimized images.
-- [ ] Contact CTA.
+- [x] Optimized images. _CEO photo now via `next/image` (WebP, responsive `sizes`, descriptive alt)_
+- [x] Contact CTA. _"Talk to our experts" link + sales email in `AboutExplore`, plus the site-wide Book a demo banner_
 
 ## 4.3 Contact Us (/contact)
 - [ ] Unique metadata.
@@ -419,7 +419,7 @@ Implement valid JSON-LD structured data.
 - [x] BreadcrumbList schema.
 - [x] Course schema for eligible course pages.
 - [x] Article schema for blog posts.
-- [ ] Person schema for genuine author profiles.
+- [~] Person schema for genuine author profiles. _CEO `Person` on `/about-us` (name, title, LinkedIn, worksFor); blog author profiles do not exist yet_
 - [ ] Event schema for eligible public events.
 - [ ] VideoObject schema for qualifying videos.
 - [ ] LocalBusiness schema only if applicable.

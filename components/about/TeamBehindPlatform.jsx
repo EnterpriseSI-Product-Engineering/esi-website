@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Tabs } from "@/components/ui/vercel-tabs";
 import { Linkedin } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import Teams from "@/data/teams.json";
 import { AbhiroopImg } from "@/assets";
 
@@ -20,11 +21,20 @@ const foundersContent = ({ founders }) => {
       {founders.map((founder, index) => (
         <div key={index} className="border rounded-xl bg-[#f9f7ef] p-3">
           <div className="h-[300px] md:h-[350px] bg-gray-200 rounded-lg flex items-center justify-center">
-            <img
-              src={founder.profileImageUrl || AbhiroopImg?.src || AbhiroopImg}
-              alt={founder.name}
-              className="h-full object-cover object-top w-full rounded-lg border"
-            />
+            {founder.profileImageUrl ? (
+              <img
+                src={founder.profileImageUrl}
+                alt={`${founder.name}, ${founder.title}`}
+                className="h-full object-cover object-top w-full rounded-lg border"
+              />
+            ) : (
+              <Image
+                src={AbhiroopImg}
+                alt={`${founder.name}, ${founder.title} of EnterpriseSI`}
+                sizes="(min-width: 768px) 400px, 100vw"
+                className="h-full object-cover object-top w-full rounded-lg border"
+              />
+            )}
           </div>
           <div className="text-center items-center my-3">
             <h3 className="text-xl md:text-2xl">{founder.name}</h3>
@@ -84,6 +94,7 @@ const TeamBehindPlatform = () => {
 
   return (
     <div id="teams" className="container mx-auto px-4 py-8">
+      <h2 className="text-center text-3xl md:text-5xl mb-10">Meet our CEO</h2>
       {/* <h2 className="text-center text-5xl mb-10">
         The People Behind the Platform
       </h2> */}

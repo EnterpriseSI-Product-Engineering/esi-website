@@ -193,3 +193,21 @@ All ten items are now in place:
 - `scripts/check-status.mjs` still passes every check.
 
 **Left as is:** inline text links in the footer and the new cards are about 18-30 px tall, below the 44 px touch guideline; they are readable but not ideal for thumbs. Design-hook findings on gradient text and similar are pre-existing and untouched.
+
+
+---
+
+## Phase 9: About page (checklist 4.2)
+
+**Changed** (`/about-us`)
+- H1 is now "About EnterpriseSI" (was "Meet Our CEO", which described a person, not the page); "Meet our CEO" became an h2 above the founder card.
+- New server components: `AboutMission` (mission and vision), `AboutExperience` (five CEO career facts), `AboutExplore` (internal links to platform, solutions, courses, pricing, blog, demo, plus a contact CTA with the sales email).
+- CEO photo served through `next/image` with a descriptive alt; focus-areas heading renamed "Our focus areas" so there is one vision section.
+- JSON-LD on the page: `Person` (CEO, linked to the Organization by `@id`) and `BreadcrumbList`.
+
+**Verified** (production build): one h1; headings in order; 6 JSON-LD blocks parse; no horizontal scroll at 375/768/1280 px; no hydration errors; `scripts/check-status.mjs` passes. Chrome reports two harmless "resource preloaded but not used" notices for a font and a stylesheet.
+
+**Needs your input**
+- `data/teams.json` says "19 yrs in software products ... ex CTO/founder in 5 startups"; the page copy and meta description say "22+ years ... 3 AI startups". I used the page copy and kept the Person schema free of numbers. Please confirm the correct figures and make both sources match.
+- Mission and vision wording was written from existing site copy; confirm it reflects how the company describes itself.
+- No client names, awards or measurable results exist in the repo, so "genuine achievements" stays partial until real ones are supplied.
