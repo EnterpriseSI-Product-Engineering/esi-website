@@ -6,7 +6,8 @@ import {
   AboutImpact,
   AboutExplore,
 } from "@/components/about";
-import JsonLd, { breadcrumbLd } from "@/components/common/JsonLd";
+import JsonLd, { webPageLd } from "@/components/common/JsonLd";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import Teams from "@/data/teams.json";
 import { SITE_URL } from "@/lib/site";
 
@@ -15,6 +16,7 @@ const ceo = Teams.founders[0];
 const About = () => {
   return (
     <>
+      <JsonLd data={webPageLd("AboutPage", "/about-us", "About EnterpriseSI")} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -27,13 +29,10 @@ const About = () => {
           worksFor: { "@id": `${SITE_URL}/#organization` },
         }}
       />
-      <JsonLd
-        data={breadcrumbLd([
-          ["Home", SITE_URL],
-          ["About Us", `${SITE_URL}/about-us`],
-        ])}
-      />
       <div className="py-20 md:py-28 bg-[#f9f7ef]">
+        <div className="container mx-auto mb-6 max-w-6xl px-4">
+          <Breadcrumbs className="" items={[["About Us", "/about-us"]]} />
+        </div>
         <AboutHero />
         <TeamBehindPlatform />
         <AboutMission />

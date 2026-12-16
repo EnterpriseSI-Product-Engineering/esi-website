@@ -10,12 +10,16 @@ export const footerGroups = [
       ["About us", "/about-us"],
       ["Pricing", "/pricing"],
       ["Schedule a Demo", "/demo"],
+      ["Contact us", "/contact"],
+      ["FAQ", "/faq"],
     ],
   },
   {
     title: "Products",
     links: [
       ["Platform Overview", "/product"],
+      ["AI Labs", "/labs"],
+      ["StacBot", "/stacbot"],
       ["AI Builder Playground", "/product/agentic-ai-builder-playground"],
       [
         "Business Pilot Accelerators",
@@ -26,6 +30,7 @@ export const footerGroups = [
   {
     title: "Enterprise AI Training",
     links: [
+      ["Corporate Training", "/corporate-training"],
       ["AI Talent Strategy", "/solutions/ai-talent-transformation-strategy"],
       ["Business AI Programs", "/solutions/business-ai-programs"],
       ["Technical AI Programs", "/solutions/ai-technical-programs"],
@@ -39,6 +44,8 @@ export const footerGroups = [
     title: "Courses",
     links: [
       ["All Courses", "/courses"],
+      ["AI Engineering Courses", "/courses/ai-engineering"],
+      ["AI Strategy Courses", "/courses/ai-strategy"],
       ...programs
         .filter((p) => !p.comingSoon)
         .map((p) => [p.title, `/courses/${p.slug}`]),

@@ -8,7 +8,9 @@ import { getProgram } from "@/data/programs";
 import CourseHero from "@/components/courses/CourseHero";
 import Curriculum from "@/components/courses/Curriculum";
 import CourseUpdatesForm from "@/components/courses/CourseUpdatesForm";
-import JsonLd, { breadcrumbLd } from "@/components/common/JsonLd";
+import JsonLd from "@/components/common/JsonLd";
+import Faq from "@/components/common/Faq";
+import { categoryOf } from "@/data/categories";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 const ProgramDetail = ({ slug }) => {
@@ -73,16 +75,19 @@ const ProgramDetail = ({ slug }) => {
     provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     ...(hours && { timeRequired: `PT${hours}H` }),
   };
-  const crumbs = breadcrumbLd([
-    ["Home", SITE_URL],
-    ["Courses", `${SITE_URL}/courses`],
-    [program.title, `${SITE_URL}/courses/${program.slug}`],
-  ]);
+  const category = categoryOf(program.slug);
+  const faqs = [
+    program.overview?.duration && ["How long is the course?", `${program.overview.duration}.`],
+    ["Who is this course for?", `${program.audience.join(", ")}.`],
+    ["How is it delivered?", "As an instructor-led live cohort."],
+    program.comingSoon
+      ? ["When does it start?", "This course is coming soon. Leave your email to get updates."]
+      : ["What does it cost and when does it start?", `${program.price ?? "Pricing is on request"}. ${program.dates ?? "Cohort dates are to be announced"}.`],
+  ].filter(Boolean);
 
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen">
       {!program.comingSoon && <JsonLd data={courseLd} />}
-      <JsonLd data={crumbs} />
       <CourseHero program={program} />
 
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_22rem] bg-[#f9f7ef]">
@@ -288,6 +293,19 @@ const ProgramDetail = ({ slug }) => {
               ))}
             </div>
           </section>
+
+          <section id="faq" className="scroll-mt-28 border-t border-neutral-200 pt-12">
+            <Faq items={faqs} />
+            {category && (
+              <p className="mt-6 text-neutral-700">
+                More in{" "}
+                <Link href={category.path} className="font-medium text-[#1569a9] underline underline-offset-4">
+                  {category.name} courses
+                </Link>
+                .
+              </p>
+            )}
+          </section>
         </div>
 
         {/* Sticky Sidebar Right */}
@@ -295,7 +313,9 @@ const ProgramDetail = ({ slug }) => {
           <div className="space-y-4 lg:sticky lg:top-28">
             <div className="rounded-2xl border border-neutral-300/80 bg-[#f9f7ef] p-6 sm:p-7 shadow-xs">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-xl font-bold text-neutral-900">Live Cohort</h3>
+                <h3 className="text-xl font-bold text-neutral-900">
+                  {program.comingSoon ? "Coming Soon" : "Live Cohort"}
+                </h3>
                 <p className="text-right text-lg font-bold text-neutral-900">
                   {program.price ?? "Price on request"}
                 </p>
@@ -315,10 +335,10 @@ const ProgramDetail = ({ slug }) => {
               </p>
 
               <Link
-                href="/demo"
+                href={program.comingSoon ? "#updates" : "/demo"}
                 className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1569a9] py-3.5 text-center font-semibold text-white shadow-sm transition-colors hover:bg-[#0d5a8f]"
               >
-                Enroll in Program
+                {program.comingSoon ? "Get course updates" : "Enroll in Program"}
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
@@ -360,7 +380,9 @@ const ProgramDetail = ({ slug }) => {
               </div>
             </div>
 
-            <CourseUpdatesForm course={program.title} />
+            <div id="updates" className="scroll-mt-28">
+              <CourseUpdatesForm course={program.title} />
+            </div>
           </div>
         </aside>
       </div>

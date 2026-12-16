@@ -6,7 +6,7 @@
 **Primary Objective:** Improve organic search visibility, Google rankings, organic traffic, and qualified conversions.
 
 
-> **Status legend (audited against the repo on 2026-12-10, code only, not the live site):**
+> **Status legend (audited against the repo on 2026-12-10; sections 4.3-9 updated 2026-12-16, code only, not the live site):**
 > `[x]` implemented in code and verified · `[~]` partly done or not fully verified · `[ ]` not done, or needs live/process work (Search Console, GA4, hosting, redirects, new pages).
 > Items about Search Console, Analytics, hosting (HTTPS, www redirect, security headers) and ongoing monitoring cannot be verified from the repo and are left unticked.
 
@@ -187,42 +187,42 @@ Every public-facing page must have a page-specific SEO review.
 - [x] Contact CTA. _"Talk to our experts" link + sales email in `AboutExplore`, plus the site-wide Book a demo banner_
 
 ## 4.3 Contact Us (/contact)
-- [ ] Unique metadata.
-- [ ] Correct company contact details.
-- [ ] Functional contact form.
-- [ ] Form validation.
-- [ ] Accessible form labels.
-- [ ] Clear success and error messages.
-- [ ] Spam protection.
-- [ ] Relevant business information.
-- [ ] Internal links.
-- [ ] Appropriate contact CTA.
-- [ ] Noindex only if there is a deliberate business or search strategy reason.
+- [x] Unique metadata. _`app/contact/page.jsx`: unique title, 151-char description, canonical, OG/Twitter via `buildMetadata`_
+- [x] Correct company contact details. _only published facts: sales@enterprisesi.co, LinkedIn, legal entity; no phone or address is published, so none is invented_
+- [x] Functional contact form. _`components/contact/ContactForm.jsx`, posts via the same FormSubmit service as `/demo`; **activate by submitting once and confirming the FormSubmit email**_
+- [x] Form validation. _name, email format and message length, checked in JS; focus moves to the first invalid field_
+- [x] Accessible form labels. _every field has a `<label>`, `aria-invalid` and `aria-describedby` to the error text_
+- [x] Clear success and error messages. _`role="status"` on success; `role="alert"` on failure with an email fallback (does not report success when the send fails, unlike `/demo`)_
+- [x] Spam protection. _hidden honeypot field; no CAPTCHA, so add one if spam appears_
+- [x] Relevant business information. _brand and legal entity, reply time, "find the right team" B2B/B2C split_
+- [x] Internal links. _links to business AI programs, demo, courses, pricing and blog; footer now links to `/contact`_
+- [x] Appropriate contact CTA. _"Send message" button; the global "Book a demo" banner is hidden on this page_
+- [x] Noindex only if there is a deliberate business or search strategy reason. _indexable; in the sitemap; no noindex_
 
 ## 4.4 B2B Corporate Training Pages
 Example: /corporate-training
 
 - [x] Unique SEO title.
 - [x] Unique meta description.
-- [~] Target enterprise training keywords.
-- [~] Clear H1 targeting corporate training intent.
-- [~] Explain corporate training services.
-- [ ] Explain available technologies.
-- [ ] Explain customization options.
-- [ ] Include enterprise use cases.
-- [ ] Include training delivery models.
-- [ ] Include industry-specific solutions where applicable.
-- [ ] Include genuine case studies.
-- [ ] Include trainer expertise.
-- [ ] Include client testimonials with permission.
-- [ ] Include corporate inquiry CTA.
-- [ ] Include inquiry form.
-- [ ] Add relevant internal links.
-- [ ] Add breadcrumb navigation.
-- [ ] Add appropriate structured data.
-- [ ] Optimize images.
-- [ ] Add contextual FAQs.
-- [ ] Ensure B2B content is not mixed with individual enrollment messaging.
+- [x] Target enterprise training keywords. _`/corporate-training` targets "corporate AI training"; no search-volume data used_
+- [x] Clear H1 targeting corporate training intent.
+- [x] Explain corporate training services.
+- [x] Explain available technologies.
+- [x] Explain customization options.
+- [x] Include enterprise use cases.
+- [~] Include training delivery models. _instructor-led, labs, assessment; online/on-site is not stated anywhere_
+- [~] Include industry-specific solutions where applicable. _only BFSI/fintech (use case + blog)_
+- [ ] Include genuine case studies. _none exist in the repo_
+- [~] Include trainer expertise. _general instructor expertise; no named trainer profiles_
+- [ ] Include client testimonials with permission. _none with verified permission_
+- [x] Include corporate inquiry CTA.
+- [x] Include inquiry form. _reuses the contact form; needs the same FormSubmit activation_
+- [x] Add relevant internal links.
+- [x] Add breadcrumb navigation.
+- [x] Add appropriate structured data. _`Service` + `BreadcrumbList`_
+- [x] Optimize images. _page uses no images_
+- [x] Add contextual FAQs. _visible FAQ_
+- [x] Ensure B2B content is not mixed with individual enrollment messaging.
 
 ## 4.5 Individual Course Pages
 Example: /courses/[slug]
@@ -235,42 +235,42 @@ Example: /courses/[slug]
 - [x] Learning objectives.
 - [x] Detailed curriculum.
 - [x] Course modules.
-- [ ] Prerequisites.
+- [ ] Prerequisites. _not published for any course_
 - [x] Target audience.
 - [x] Course duration.
-- [~] Delivery format.
+- [~] Delivery format. _"instructor-led live cohort"; online/on-site not stated_
 - [ ] Trainer information.
-- [ ] Certification details where applicable.
-- [ ] Course pricing where applicable.
-- [~] Course availability.
-- [~] Enrollment CTA.
+- [ ] Certification details where applicable. _no certification stated_
+- [~] Course pricing where applicable. _"Price on request"_
+- [x] Course availability. _coming-soon course is labelled and offers updates instead of enrolment_
+- [~] Enrollment CTA. _"Enroll" goes to `/demo`; there is no enrolment flow_
 - [x] Related courses.
 - [ ] Student reviews where genuine.
-- [~] Course FAQ.
-- [ ] Course images with descriptive alt text.
-- [~] Breadcrumb navigation.
+- [x] Course FAQ.
+- [ ] Course images with descriptive alt text. _no course images exist_
+- [x] Breadcrumb navigation.
 - [x] Appropriate Course structured data.
-- [ ] Ensure deleted courses return 404 or 410.
-- [ ] Ensure unpublished courses are not publicly indexed.
-- [~] Ensure unavailable courses have an intentional availability strategy.
-- [ ] Ensure private course content is not exposed through public metadata.
+- [x] Ensure deleted courses return 404 or 410. _static routes; unknown course URL returns 404_
+- [~] Ensure unpublished courses are not publicly indexed. _the coming-soon course is indexed on purpose; there are no drafts_
+- [x] Ensure unavailable courses have an intentional availability strategy.
+- [x] Ensure private course content is not exposed through public metadata. _no private content in the repo_
 
 ## 4.6 Course Category Pages
 Example: /courses/artificial-intelligence
 
-- [ ] Unique metadata.
-- [ ] Descriptive H1.
-- [ ] Category introduction.
-- [ ] Relevant category keywords.
-- [ ] List of relevant courses.
-- [ ] Unique course descriptions.
-- [ ] Internal links to individual courses.
-- [ ] Pagination if necessary.
-- [ ] Breadcrumbs.
-- [ ] Category-specific FAQs where useful.
-- [ ] Avoid thin category pages.
-- [ ] Avoid duplicate category and course content.
-- [ ] Ensure empty categories are handled correctly.
+- [x] Unique metadata. _`/courses/ai-engineering`, `/courses/ai-strategy`_
+- [x] Descriptive H1.
+- [x] Category introduction.
+- [x] Relevant category keywords.
+- [x] List of relevant courses.
+- [x] Unique course descriptions.
+- [x] Internal links to individual courses.
+- [x] Pagination if necessary. _not needed: 2 courses per category_
+- [x] Breadcrumbs.
+- [x] Category-specific FAQs where useful.
+- [x] Avoid thin category pages.
+- [x] Avoid duplicate category and course content.
+- [x] Ensure empty categories are handled correctly. _domain categories with no open courses have no page_
 
 ## 4.7 Technology Training Pages
 Examples:
@@ -281,7 +281,7 @@ Examples:
 - /training/devops
 - /training/data-science
 
-- [ ] Unique metadata per technology.
+- [ ] Unique metadata per technology. _technology training pages removed on request_
 - [ ] Unique H1.
 - [ ] Technology-specific introduction.
 - [ ] Related training programs.
@@ -300,57 +300,55 @@ Examples:
 ## 4.8 Blog Listing Page (/blog)
 - [x] Unique title and description.
 - [x] Descriptive H1.
-- [ ] Blog categories.
-- [ ] Search functionality where appropriate.
-- [ ] Pagination.
+- [~] Blog categories. _category label only; one post_
+- [x] Search functionality where appropriate. _not appropriate with one post_
+- [~] Pagination. _not needed with one post_
 - [x] Blog card titles.
 - [x] Descriptive excerpts.
-- [ ] Featured images.
+- [ ] Featured images. _no artwork in the repo_
 - [x] Correct article links.
 - [x] Avoid duplicate blog URLs.
-- [ ] Ensure pagination URLs are crawlable.
-- [ ] Handle empty blog categories.
+- [~] Ensure pagination URLs are crawlable. _not needed with one post_
+- [x] Handle empty blog categories. _empty-state message_
 
 ## 4.9 Individual Blog Pages (/blog/[slug])
 - [x] Unique SEO title.
 - [x] Unique meta description.
 - [x] One primary H1.
-- [ ] Author information.
+- [~] Author information. _"EnterpriseSI team" byline; no named author_
 - [x] Publication date.
 - [~] Modified date when genuinely updated.
-- [ ] Relevant introduction.
+- [x] Relevant introduction. _excerpt shown as lead paragraph_
 - [x] Logical H2/H3 structure.
-- [ ] Table of contents for long articles where useful.
-- [ ] Internal links.
-- [ ] External references to reliable sources.
-- [ ] Featured image.
-- [ ] Descriptive alt text.
+- [x] Table of contents for long articles where useful. _generated from H2s on long posts_
+- [x] Internal links.
+- [ ] External references to reliable sources. _needs editorial sources_
+- [ ] Featured image. _no artwork in the repo_
+- [ ] Descriptive alt text. _no article images yet_
 - [x] Article structured data.
 - [x] Breadcrumb structured data.
-- [ ] Relevant FAQs when useful.
-- [ ] Related articles.
-- [ ] Author credibility information.
+- [ ] Relevant FAQs when useful. _optional_
+- [~] Related articles. _lists other posts once there is more than one_
+- [~] Author credibility information. _publisher box; no author bio_
 - [x] Social sharing metadata.
 - [x] Correct canonical URL.
-- [ ] Avoid keyword stuffing.
-- [ ] Avoid duplicate content.
-- [ ] Ensure draft articles are not indexable.
+- [ ] Avoid keyword stuffing. _needs editorial review_
+- [x] Avoid duplicate content. _one post_
+- [x] Ensure draft articles are not indexable. _`draft: true` in `data/blogs.js` removes a post (404, not in sitemap)_
 - [x] Ensure deleted articles are handled correctly.
 
 ## 4.10 Other Pages
-- [ ] Services page.
-- [ ] Training solutions page.
-- [ ] Industry-specific training pages.
-- [ ] Certification pages.
+- [ ] Industry-specific training pages. _no industry content yet_
+- [ ] Certification pages. _no certification is offered in the repo_
 - [ ] Learning paths.
 - [~] Events and webinars.
-- [ ] Case studies.
-- [ ] Testimonials.
-- [ ] Careers.
-- [ ] Privacy policy.
-- [ ] Terms and conditions.
-- [ ] Refund policy.
-- [ ] FAQ page.
+- [ ] Case studies. _needs real client work_
+- [ ] Testimonials. _needs verified, permitted quotes_
+- [ ] Careers. _needs hiring information_
+- [ ] Privacy policy. _needs legal text_
+- [ ] Terms and conditions. _needs legal text_
+- [ ] Refund policy. _needs the business refund policy_
+- [x] FAQ page. _`/faq`_
 
 Every page must have an intentional indexability, metadata, canonical, and internal linking strategy.
 
@@ -358,109 +356,109 @@ Every page must have an intentional indexability, metadata, canonical, and inter
 
 ## 5.1 Dynamic Routes
 - [x] Verify every dynamic slug resolves correctly.
-- [ ] Validate missing slugs.
+- [x] Validate missing slugs. _`/blog/` redirects to `/blog`; unknown slugs 404_
 - [x] Handle invalid slugs.
-- [ ] Handle special characters in slugs.
-- [ ] Handle uppercase slugs.
-- [ ] Handle duplicate slugs.
-- [ ] Handle deleted database records.
-- [ ] Handle unpublished content.
-- [ ] Handle API failures.
-- [ ] Handle missing images.
-- [~] Handle missing descriptions.
-- [ ] Handle missing course pricing.
-- [ ] Handle missing author information.
-- [ ] Handle content with extremely long titles.
-- [ ] Handle empty content.
+- [x] Handle special characters in slugs. _encoded characters 404, malformed encoding 400; content slugs are validated_
+- [x] Handle uppercase slugs. _`proxy.js` 308 to lowercase_
+- [x] Handle duplicate slugs. _`lib/validateContent.js` fails the build on duplicate or malformed slugs_
+- [x] Handle deleted database records. _N/A today: no database; removed posts go in `REMOVED_BLOG_SLUGS` (410)_
+- [x] Handle unpublished content. _`draft: true` posts are excluded and 404_
+- [x] Handle API failures. _the four forms that send data show an error instead of a false success; the Forward Deployed Architect syllabus form sends nothing_
+- [~] Handle missing images. _local media all loads; team photos and product videos on `genailabs.blob.core.windows.net` did not resolve from the audit machine, and there is no fallback_
+- [x] Handle missing descriptions. _build fails if a post or course has no excerpt/summary_
+- [x] Handle missing course pricing. _shows "Price on request"_
+- [x] Handle missing author information. _articles use the organisation as author_
+- [x] Handle content with extremely long titles. _blog metadata titles are clipped; H1 wraps_
+- [x] Handle empty content. _build fails on empty content_
 - [x] Ensure invalid pages return proper 404 responses.
 - [x] Ensure metadata does not become undefined or duplicated.
 
 ## 5.2 Pagination
-- [ ] Implement crawlable pagination links.
-- [ ] Use stable page URLs.
-- [ ] Handle page=1 consistently.
-- [ ] Handle invalid page numbers.
-- [ ] Handle empty result pages.
-- [ ] Handle pagination beyond the final page.
-- [ ] Avoid infinite pagination.
-- [ ] Use appropriate canonical strategy for each paginated page.
-- [ ] Ensure paginated pages have discoverable links.
-- [ ] Avoid indexing meaningless parameter combinations.
+- [~] Implement crawlable pagination links. _N/A today: no paginated pages (one blog post)_
+- [~] Use stable page URLs. _N/A today: no paginated pages (one blog post)_
+- [x] Handle page=1 consistently. _query strings canonicalise to the base URL_
+- [x] Handle invalid page numbers. _`?page=999` returns the normal page with the base canonical_
+- [~] Handle empty result pages. _N/A today: no paginated pages (one blog post)_
+- [~] Handle pagination beyond the final page. _N/A today: no paginated pages (one blog post)_
+- [x] Avoid infinite pagination. _no infinite scroll_
+- [x] Use appropriate canonical strategy for each paginated page. _canonical strips `?page`_
+- [~] Ensure paginated pages have discoverable links. _N/A today: no paginated pages (one blog post)_
+- [x] Avoid indexing meaningless parameter combinations. _canonical strips parameters_
 
 ## 5.3 Search and Filtering
-- [ ] Internal search results are handled intentionally.
+- [~] Internal search results are handled intentionally. _N/A today: no internal search_
 - [x] Filter combinations do not create uncontrolled crawl spaces.
 - [x] Sorting parameters do not create duplicate indexable pages.
 - [x] Search query parameters do not generate unnecessary sitemap URLs.
-- [ ] Empty search results are handled properly.
-- [ ] Invalid filters are handled correctly.
-- [ ] Filtered URLs have an intentional canonical/noindex strategy.
+- [x] Empty search results are handled properly. _course filter shows an empty-state message_
+- [x] Invalid filters are handled correctly. _filtering is client state, not URL; unknown query parameters are ignored_
+- [x] Filtered URLs have an intentional canonical/noindex strategy. _filters create no URLs_
 - [x] Important category pages remain crawlable.
 
 ## 5.4 Authentication and Private Pages
-- [ ] Login pages have intentional indexability.
-- [ ] Registration pages have intentional indexability.
-- [ ] Dashboard pages are private.
-- [ ] Student course dashboards are private.
-- [ ] Admin pages are private.
-- [ ] API routes do not expose private data.
-- [ ] Private pages are protected through authentication and authorization.
-- [ ] Sensitive information is never placed in public metadata.
-- [ ] Private pages are excluded from XML sitemap.
-- [ ] Robots.txt is not treated as an access-control mechanism.
+- [~] Login pages have intentional indexability. _N/A today: no login page_
+- [~] Registration pages have intentional indexability. _N/A today: no registration page_
+- [~] Dashboard pages are private. _N/A today: no dashboard in this app_
+- [~] Student course dashboards are private. _N/A today: no student dashboard in this app_
+- [~] Admin pages are private. _N/A today: no admin pages_
+- [x] API routes do not expose private data. _no API routes_
+- [~] Private pages are protected through authentication and authorization. _N/A today: no private pages_
+- [x] Sensitive information is never placed in public metadata. _only public facts in metadata_
+- [x] Private pages are excluded from XML sitemap. _no private pages exist_
+- [x] Robots.txt is not treated as an access-control mechanism. _robots.txt has no Disallow rules_
 
 # 6. Structured Data and Schema Markup
 
 Implement valid JSON-LD structured data.
 
 - [x] Organization schema.
-- [ ] WebSite schema.
-- [ ] WebPage schema where appropriate.
+- [x] WebSite schema. _site-wide `WebSite` in `app/layout.jsx`_
+- [x] WebPage schema where appropriate. _`AboutPage`, `ContactPage`, `CollectionPage` (courses, categories, blog)_
 - [x] BreadcrumbList schema.
 - [x] Course schema for eligible course pages.
 - [x] Article schema for blog posts.
 - [~] Person schema for genuine author profiles. _CEO `Person` on `/about-us` (name, title, LinkedIn, worksFor); blog author profiles do not exist yet_
-- [ ] Event schema for eligible public events.
-- [ ] VideoObject schema for qualifying videos.
-- [ ] LocalBusiness schema only if applicable.
-- [ ] EducationalOrganization schema only if the organization qualifies.
-- [ ] Review schema only when eligible and compliant.
-- [ ] FAQ content structured data only where appropriate.
+- [~] Event schema for eligible public events. _N/A today: no dated public events_
+- [~] VideoObject schema for qualifying videos. _N/A today: videos have no thumbnail or upload date, and their host did not resolve_
+- [~] LocalBusiness schema only if applicable. _N/A today: no public business address_
+- [~] EducationalOrganization schema only if the organization qualifies. _deliberately not used_
+- [~] Review schema only when eligible and compliant. _N/A today: no genuine reviews_
+- [x] FAQ content structured data only where appropriate. _deliberately no FAQPage markup_
 
 Validation:
-- [~] No malformed JSON-LD.
-- [ ] No missing required properties.
+- [x] No malformed JSON-LD. _every block on all sitemap pages parses_
+- [x] No missing required properties. _checked key fields per type; blog posts now include `image`_
 - [x] No fabricated ratings.
 - [x] No misleading pricing.
 - [x] No duplicate conflicting schemas.
 - [x] Structured data matches visible page content.
-- [ ] Validate using Google Rich Results Test.
-- [ ] Validate using Schema.org Validator.
+- [ ] Validate using Google Rich Results Test. _run after deploy_
+- [ ] Validate using Schema.org Validator. _run after deploy_
 
 # 7. Image and Media SEO
 
-- [ ] Use descriptive image filenames.
-- [~] Add descriptive alt text.
+- [~] Use descriptive image filenames. _mostly descriptive; a few are not (`esi-02.png`, `Loss-copiliot.png`)_
+- [x] Add descriptive alt text. _all 156 rendered images have an alt attribute_
 - [x] Use empty alt text for purely decorative images.
-- [~] Use next/image where appropriate.
-- [ ] Serve appropriately sized images.
-- [ ] Prefer modern formats such as WebP and AVIF where supported.
-- [ ] Configure responsive image sizes.
-- [ ] Avoid unnecessarily large images.
-- [ ] Avoid lazy loading the LCP image.
+- [~] Use next/image where appropriate. _product images converted; the remote team photo and StacBot GIF remain plain `<img>`_
+- [x] Serve appropriately sized images. _`next/image` resizes local images_
+- [x] Prefer modern formats such as WebP and AVIF where supported. _AVIF/WebP enabled in `next.config.ts`; the remote GIF is unchanged_
+- [x] Configure responsive image sizes.
+- [~] Avoid unnecessarily large images. _remote media could not be checked_
+- [~] Avoid lazy loading the LCP image. _home hero has priority; other pages not measured_
 - [x] Use priority loading or fetchPriority appropriately for the LCP image.
-- [ ] Lazy-load below-the-fold images.
-- [ ] Set image width and height.
-- [ ] Prevent layout shifts.
-- [ ] Optimize hero banners.
-- [ ] Optimize course thumbnails.
-- [ ] Optimize blog featured images.
-- [ ] Optimize logos.
+- [x] Lazy-load below-the-fold images. _`next/image` lazy-loads by default; videos use `preload="none"`_
+- [~] Set image width and height. _all converted images; a few remote ones remain_
+- [~] Prevent layout shifts. _not measured_
+- [x] Optimize hero banners.
+- [~] Optimize course thumbnails. _N/A today: no course thumbnails_
+- [~] Optimize blog featured images. _N/A today: no blog featured images_
+- [x] Optimize logos.
 - [x] Add Open Graph images.
-- [ ] Ensure important images are crawlable.
-- [ ] Avoid broken image URLs.
-- [ ] Add video transcripts or descriptions where useful.
-- [ ] Add VideoObject schema when eligible.
+- [~] Ensure important images are crawlable. _local images crawlable; remote media host did not resolve_
+- [~] Avoid broken image URLs. _39 links and 53 local media files all load; `genailabs.blob.core.windows.net` did not resolve_
+- [ ] Add video transcripts or descriptions where useful. _needs transcripts written from the videos_
+- [~] Add VideoObject schema when eligible. _N/A today, see section 6_
 
 # 8. Core Web Vitals and Performance
 
@@ -468,24 +466,24 @@ Measure real performance using PageSpeed Insights and Chrome UX Report where dat
 
 Target Google's current good thresholds:
 
-- [ ] LCP: 2.5 seconds or less.
-- [ ] INP: 200 milliseconds or less.
-- [ ] CLS: 0.1 or less.
+- [ ] LCP: 2.5 seconds or less. _not measured: needs PageSpeed Insights or Lighthouse_
+- [ ] INP: 200 milliseconds or less. _needs field data from real users_
+- [ ] CLS: 0.1 or less. _not measured: needs PageSpeed Insights or Lighthouse_
 
 Additional checks:
-- [ ] Optimize server response time.
+- [~] Optimize server response time. _pages are prerendered; production timing not measured_
 - [~] Reduce unnecessary JavaScript.
-- [ ] Reduce unused CSS.
+- [x] Reduce unused CSS. _Tailwind generates only the classes in use_
 - [x] Optimize font loading.
-- [ ] Avoid excessive third-party scripts.
-- [ ] Optimize image delivery.
-- [ ] Use caching appropriately.
-- [ ] Use CDN delivery where appropriate.
+- [x] Avoid excessive third-party scripts. _no third-party scripts in the HTML_
+- [x] Optimize image delivery. _`next/image` with AVIF/WebP_
+- [x] Use caching appropriately. _prerendered pages send `s-maxage`_
+- [ ] Use CDN delivery where appropriate. _hosting setting_
 - [~] Avoid excessive client components.
-- [ ] Avoid layout shifts.
-- [ ] Optimize navigation responsiveness.
-- [ ] Optimize mobile performance.
-- [ ] Check slow API dependencies.
+- [ ] Avoid layout shifts. _not measured: needs PageSpeed Insights or Lighthouse_
+- [ ] Optimize navigation responsiveness. _not measured: needs PageSpeed Insights or Lighthouse_
+- [ ] Optimize mobile performance. _not measured: needs PageSpeed Insights or Lighthouse_
+- [x] Check slow API dependencies. _pages call no API while rendering_
 - [ ] Check performance on low-end mobile devices.
 - [ ] Test important pages individually.
 - [ ] Verify production performance rather than relying only on localhost.
@@ -493,22 +491,22 @@ Additional checks:
 # 9. Internal Linking and Website Architecture
 
 - [x] Homepage links to major business sections.
-- [ ] B2B pages link to related enterprise solutions.
-- [~] Course pages link to relevant categories.
-- [ ] Category pages link to individual courses.
-- [ ] Blogs link to relevant courses.
-- [ ] Blogs link to relevant training services.
-- [ ] Related articles are displayed where useful.
-- [~] Breadcrumbs are implemented.
+- [x] B2B pages link to related enterprise solutions. _"Related enterprise solutions" block on solution and product pages_
+- [x] Course pages link to relevant categories.
+- [x] Category pages link to individual courses.
+- [x] Blogs link to relevant courses.
+- [x] Blogs link to relevant training services.
+- [~] Related articles are displayed where useful. _shows other posts once there is more than one_
+- [x] Breadcrumbs are implemented. _every page except the homepage_
 - [x] Navigation links are crawlable.
 - [x] Footer links are relevant.
-- [~] Avoid orphan pages.
-- [ ] Avoid excessive internal links.
-- [ ] Avoid broken internal links.
-- [x] Use descriptive anchor text.
-- [ ] Avoid repetitive exact-match anchors.
+- [x] Avoid orphan pages. _no orphaned sitemap pages_
+- [x] Avoid excessive internal links. _at most 46 links on a page_
+- [x] Avoid broken internal links. _no broken internal links_
+- [x] Use descriptive anchor text. _replaced a "click here" link_
+- [~] Avoid repetitive exact-match anchors. _not analysed beyond navigation and footer_
 - [x] Important pages should be reachable through logical navigation.
-- [ ] Maintain a sensible site hierarchy.
+- [x] Maintain a sensible site hierarchy. _URLs are at most two levels deep_
 
 # 10. Content Quality and On-Page SEO
 
@@ -544,7 +542,7 @@ Additional checks:
 - [ ] Trainer credentials.
 - [~] Corporate inquiry forms.
 - [ ] Relevant conversion tracking.
-- [ ] Clear business contact information.
+- [~] Clear business contact information. _`/contact` page added; still no phone or address_
 - [ ] Internal links between related enterprise services.
 - [ ] Unique keywords for each enterprise service.
 - [ ] Avoid duplicate pages targeting identical corporate search intent.
@@ -597,7 +595,7 @@ If the website serves multiple countries or languages:
 - [x] Prevent sensitive information in public metadata.
 - [ ] Configure security headers appropriately.
 - [ ] Prevent spam-generated indexable pages.
-- [ ] Protect public forms against spam.
+- [~] Protect public forms against spam. _contact form has a honeypot; `/demo` and the other forms have none_
 - [ ] Avoid exposing database identifiers or private information in SEO content.
 
 # 15. Google Search Console and Analytics
@@ -640,7 +638,7 @@ If the website serves multiple countries or languages:
 - [x] Correct heading hierarchy.
 - [ ] Descriptive link text.
 - [ ] Image alt text.
-- [~] Accessible forms.
+- [~] Accessible forms. _contact form done; the other forms are unchecked_
 - [ ] Keyboard navigation.
 - [ ] Sufficient color contrast.
 - [ ] Accessible mobile navigation.

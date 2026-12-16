@@ -9,6 +9,7 @@ const VideoPlayer = ({ url }) => {
       <video
         ref={videoRef}
         src={url}
+        preload="none"
         className="w-full h-full object-contain"
         controls={playing}
         onEnded={pause}

@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import {
   BookOpen,
   Clock,
@@ -216,6 +217,7 @@ const AIForwardDeployedArchitect = () => {
 
   return (
     <div className="container mx-auto px-4 py-20 md:py-32 relative">
+      <Breadcrumbs items={[["AI Forward Deployed Architect", "/solutions/ai-forward-deployed-architect"]]} />
       {/* ── Hero ── */}
       <div className="max-w-5xl mx-auto text-center mb-16 mt-16 md:mt-20">
         <div className="inline-flex items-center gap-2 px-5 py-2 mb-8 rounded-full bg-[#1569a9]/5 border border-[#1569a9]/20">

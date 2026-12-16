@@ -1,3 +1,5 @@
+import JsonLd, { webPageLd } from "@/components/common/JsonLd";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { Sparkles, Calendar, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { GradientCard } from "@/components/ui/animatedcard";
@@ -6,6 +8,8 @@ import { blogs } from "@/data/blogs";
 const Blogs = () => {
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
+      <JsonLd data={webPageLd("CollectionPage", "/blog", "Agentic AI Blogs")} />
+      <Breadcrumbs items={[["Blog", "/blog"]]} />
       <div className="max-w-5xl mx-auto text-center mb-16 mt-20">
         <div className="inline-flex items-center gap-2 px-5 py-2 mb-8 rounded-full bg-[#1569a9]/5 border border-[#1569a9]/20">
           <Sparkles className="w-4 h-4 text-[#1569a9]" />
@@ -15,9 +19,16 @@ const Blogs = () => {
         </div>
 
         <h1 className="text-4xl md:text-6xl font-bold mb-6">
-          <span>Blogs</span>
+          <span>Agentic AI Blogs</span>
         </h1>
+        <p className="mx-auto max-w-2xl text-lg text-neutral-600">
+          Articles on agentic AI, enterprise adoption and building an AI-native workforce.
+        </p>
       </div>
+
+      {blogs.length === 0 && (
+        <p className="text-center text-neutral-600">No articles published yet.</p>
+      )}
 
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {blogs.map((post) => (

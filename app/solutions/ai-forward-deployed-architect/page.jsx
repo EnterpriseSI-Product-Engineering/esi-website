@@ -1,4 +1,5 @@
 import AIForwardDeployedArchitect from "@/views/AIForwardDeployedArchitect";
+import RelatedSolutions from "@/components/common/RelatedSolutions";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -9,5 +10,10 @@ export const metadata = buildMetadata({
 });
 
 export default function Page() {
-  return <AIForwardDeployedArchitect />;
+  return (
+    <>
+      <AIForwardDeployedArchitect />
+      <RelatedSolutions current="/solutions/ai-forward-deployed-architect" />
+    </>
+  );
 }

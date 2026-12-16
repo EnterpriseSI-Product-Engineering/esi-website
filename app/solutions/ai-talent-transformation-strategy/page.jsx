@@ -1,4 +1,5 @@
 import AITalentTransformationStrategy from "@/views/AITalentTransformationStrategy";
+import RelatedSolutions from "@/components/common/RelatedSolutions";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -9,5 +10,10 @@ export const metadata = buildMetadata({
 });
 
 export default function Page() {
-  return <AITalentTransformationStrategy />;
+  return (
+    <>
+      <AITalentTransformationStrategy />
+      <RelatedSolutions current="/solutions/ai-talent-transformation-strategy" />
+    </>
+  );
 }

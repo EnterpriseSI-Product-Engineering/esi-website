@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import {
   BookOpen,
   Clock,
@@ -256,6 +257,7 @@ const usps = [
 const AITechnicalPrograms = () => {
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
+      <Breadcrumbs items={[["Technical AI Programs", "/solutions/ai-technical-programs"]]} />
       <div className="max-w-5xl mx-auto text-center mb-20 mt-20">
         <div className="inline-flex items-center gap-2 px-5 py-2 mb-8 rounded-full bg-[#1569a9]/5 border border-[#1569a9]/20">
           <BookOpen className="h-5 w-5 text-esi-primary" />

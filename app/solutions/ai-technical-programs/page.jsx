@@ -1,4 +1,5 @@
 import AITechnicalPrograms from "@/views/AITechnicalPrograms";
+import RelatedSolutions from "@/components/common/RelatedSolutions";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -9,5 +10,10 @@ export const metadata = buildMetadata({
 });
 
 export default function Page() {
-  return <AITechnicalPrograms />;
+  return (
+    <>
+      <AITechnicalPrograms />
+      <RelatedSolutions current="/solutions/ai-technical-programs" />
+    </>
+  );
 }

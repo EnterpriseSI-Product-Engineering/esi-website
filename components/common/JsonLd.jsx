@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site";
+
 // Server component: renders a JSON-LD structured data block.
 // "<" is escaped so content can never close the script tag early.
 export default function JsonLd({ data }) {
@@ -20,4 +22,14 @@ export const breadcrumbLd = (items) => ({
     name,
     item: url,
   })),
+});
+
+// AboutPage, CollectionPage etc., tied to the site-wide WebSite entity.
+export const webPageLd = (type, path, name) => ({
+  "@context": "https://schema.org",
+  "@type": type,
+  "@id": `${SITE_URL}${path}#webpage`,
+  url: `${SITE_URL}${path}`,
+  name,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
 });

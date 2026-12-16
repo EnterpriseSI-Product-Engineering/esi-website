@@ -1,15 +1,19 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Sparkles, Calendar, ArrowLeft, Mail, Phone } from "lucide-react";
-import { getBlogBySlug } from "@/data/blogs";
-import JsonLd, { breadcrumbLd } from "@/components/common/JsonLd";
+import { getBlogBySlug, blogs } from "@/data/blogs";
+import JsonLd from "@/components/common/JsonLd";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+
+const toId = (text) =>
+  text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const ContentBlock = ({ block }) => {
   switch (block.type) {
     case "heading":
       return (
-        <h2 className="text-2xl md:text-3xl font-bold text-neutral-900 mt-12 mb-4">
+        <h2 id={toId(block.text)} className="scroll-mt-28 text-2xl md:text-3xl font-bold text-neutral-900 mt-12 mb-4">
           {block.text}
         </h2>
       );
@@ -113,20 +117,18 @@ const BlogPost = ({ slug }) => {
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     mainEntityOfPage: url,
+    image: `${SITE_URL}/opengraph-image`,
     author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
-  const crumbs = breadcrumbLd([
-    ["Home", SITE_URL],
-    ["Blogs", `${SITE_URL}/blog`],
-    [post.title, url],
-  ]);
+  const headings = post.content.filter((b) => b.type === "heading");
+  const related = blogs.filter((b) => b.slug !== post.slug).slice(0, 3);
 
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
       <JsonLd data={articleLd} />
-      <JsonLd data={crumbs} />
       <div className="max-w-3xl mx-auto mt-20">
+        <Breadcrumbs items={[["Blog", "/blog"], [post.title, `/blog/${post.slug}`]]} />
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 text-sm font-medium text-neutral-500 hover:text-[#1569a9] transition-colors mb-8"
@@ -142,20 +144,61 @@ const BlogPost = ({ slug }) => {
           </span>
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-6 leading-tight">
+        <h1 className="break-words text-3xl md:text-4xl font-bold text-neutral-900 mb-6 leading-tight">
           {post.title}
         </h1>
 
         <div className="flex items-center gap-2 text-sm text-neutral-500 mb-10 pb-8 border-b border-neutral-200">
           <Calendar className="w-4 h-4" />
           <time dateTime={post.publishedAt}>{post.date}</time>
+          <span aria-hidden="true">·</span>
+          <span>By the {SITE_NAME} team</span>
         </div>
+
+        <p className="mb-8 text-lg leading-relaxed text-neutral-700">{post.excerpt}</p>
+
+        {headings.length > 3 && (
+          <nav aria-label="Table of contents" className="mb-10 rounded-xl border border-neutral-200 p-5">
+            <p className="font-semibold text-neutral-900">In this article</p>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+              {headings.map((h) => (
+                <li key={h.text}>
+                  <a href={`#${toId(h.text)}`} className="text-[#1569a9] hover:underline">{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         <div>
           {post.content.map((block, index) => (
             <ContentBlock key={index} block={block} />
           ))}
         </div>
+
+        <aside aria-labelledby="about-author" className="mt-12 rounded-xl border border-neutral-200 p-6">
+          <h2 id="about-author" className="text-lg font-bold text-neutral-900">About the publisher</h2>
+          <p className="mt-2 text-sm leading-6 text-neutral-600">
+            {SITE_NAME} builds agentic AI platforms and runs AI training for enterprises and
+            professionals. <Link href="/about-us" className="text-[#1569a9] underline">Meet our leadership</Link>.
+          </p>
+        </aside>
+
+        <nav aria-labelledby="keep-exploring" className="mt-10">
+          <h2 id="keep-exploring" className="text-lg font-bold text-neutral-900">Keep exploring</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            {[
+              ...related.map((r) => [r.title, `/blog/${r.slug}`]),
+              ["Corporate AI training", "/corporate-training"],
+              ["AI Forward Deployed Engineer course", "/courses/ai-forward-deployed-engineer"],
+              ["Agentic AI Builder Playground", "/product/agentic-ai-builder-playground"],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="text-[#1569a9] hover:underline">{label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </div>
   );

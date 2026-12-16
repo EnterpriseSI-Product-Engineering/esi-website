@@ -37,6 +37,29 @@ for (const p of urls) {
   check(`  no loading placeholder ${p}`, !/>\s*Loading\.{0,3}\s*</i.test(html), "Loading...");
 }
 
+// Dynamic-route and query-string edge cases
+for (const [path, status] of [
+  ["/blog/does-not-exist", 404],
+  ["/courses/does-not-exist", 404],
+  ["/blog/%C3%A9", 404],
+  ["/blog/%A", 400],
+  ["/Blog", 308],
+  ["/blog/", 308],
+  ["/blog?page=999", 200],
+  ["/courses?filter=bogus", 200],
+]) {
+  const r = await get(path);
+  check(`${status} ${path}`, r.status === status, r.status);
+}
+for (const p of ["/blog", "/courses"]) {
+  const html = await (await get(`${p}?page=1&filter=x`)).text();
+  check(
+    `canonical ignores query on ${p}`,
+    html.includes(`rel="canonical" href="https://enterprisesi.co${p}"`),
+    "other canonical",
+  );
+}
+
 // Next.js SEO files: robots, sitemap, manifest, icons, share images
 for (const [path, type] of [
   ["/robots.txt", "text/plain"],

@@ -1,5 +1,7 @@
 "use client";
 
+import Breadcrumbs from "@/components/common/Breadcrumbs";
+import Image from "next/image";
 import {
   Sparkles,
   AlertTriangle,
@@ -56,6 +58,33 @@ import {
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { useState, useEffect } from "react";
 
+// alt text for the tool-logo marquee
+const LOGO_NAMES = new Map([
+  [OpenAILogo, "OpenAI"],
+  [ClaudeAILogo, "Claude"],
+  [ClaudeCodeLogo, "Claude Code"],
+  [GoogleGeminiLogo, "Google Gemini"],
+  [MetaLogo, "Meta"],
+  [VisualStudioCodeLogo, "Visual Studio Code"],
+  [JupyterLogo, "Jupyter"],
+  [GoogleAIStudioLogo, "Google AIStudio"],
+  [AmazonWebServicesLogo, "Amazon Web Services"],
+  [AWSBedrockLogo, "AWSBedrock"],
+  [AzureFoundryLogo, "Azure Foundry"],
+  [VertexAILogo, "Vertex AI"],
+  [GoogleADKLogo, "Google ADK"],
+  [MicrosoftAgentFrameworkLogo, "Microsoft Agent Framework"],
+  [Microsoft365CopilotLogo, "Microsoft365Copilot"],
+  [LangflowLogo, "Langflow"],
+  [N8nLogo, "N8n"],
+  [GalileoLogo, "Galileo"],
+  [GitHubCopilotLogo, "Git Hub Copilot"],
+  [StrandsAgentsLogo, "Strands Agents"],
+  [LanggraphLogo, "Langgraph"],
+  [KoreaiLogo, "Koreai"],
+  [LovableLogo, "Lovable"],
+]);
+
 const learnerSlides = [
   { id: 1, image: AWSScreenshot, label: "AWS Lab" },
   { id: 2, image: JupyterScreenshot, label: "Jupyter Lab" },
@@ -104,6 +133,7 @@ const AgenticAIBuilderPlayground = () => {
   }, []);
   return (
     <div className="container mx-auto py-20 md:py-32 px-4 mt-20 md:mt-0">
+      <Breadcrumbs items={[["Platform", "/product"], ["AI Builder Playground", "/product/agentic-ai-builder-playground"]]} />
       <div className="max-w-5xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-4 md:px-5 py-2 mb-6 md:mb-8 rounded-full bg-[#1569a9]/5 border border-[#1569a9]/20">
           <Sparkles className="w-4 h-4 text-[#1569a9]" />
@@ -214,38 +244,38 @@ const AgenticAIBuilderPlayground = () => {
             {/* Platform Logos */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 md:gap-4 my-6 md:my-8">
               <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
-                <img
-                  src={JupyterLogo?.src || JupyterLogo}
+                <Image
+                  src={JupyterLogo}
                   alt="Jupyter"
-                  className="h-8 md:h-10 object-contain"
+                  className="h-8 md:h-10 w-auto object-contain"
                 />
               </div>
               <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
-                <img
-                  src={AmazonWebServicesLogo?.src || AmazonWebServicesLogo}
+                <Image
+                  src={AmazonWebServicesLogo}
                   alt="AWS"
-                  className="h-8 md:h-10 object-contain"
+                  className="h-8 md:h-10 w-auto object-contain"
                 />
               </div>
               <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
-                <img
-                  src={VisualStudioCodeLogo?.src || VisualStudioCodeLogo}
+                <Image
+                  src={VisualStudioCodeLogo}
                   alt="VS Code"
-                  className="h-8 md:h-10 object-contain"
+                  className="h-8 md:h-10 w-auto object-contain"
                 />
               </div>
               <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
-                <img
-                  src={LangflowLogo?.src || LangflowLogo}
+                <Image
+                  src={LangflowLogo}
                   alt="Langflow"
-                  className="h-8 md:h-10 object-contain"
+                  className="h-8 md:h-10 w-auto object-contain"
                 />
               </div>
               <div className="flex items-center justify-center p-3 md:p-4 bg-[#f2efe4] rounded-xl md:rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-300 hover:scale-105">
-                <img
-                  src={N8nLogo?.src || N8nLogo}
+                <Image
+                  src={N8nLogo}
                   alt="n8n"
-                  className="h-8 md:h-10 object-contain"
+                  className="h-8 md:h-10 w-auto object-contain"
                 />
               </div>
             </div>
@@ -254,11 +284,13 @@ const AgenticAIBuilderPlayground = () => {
             <div className="relative rounded-xl border-2 border-neutral-200 bg-[#f9f7ef] overflow-hidden">
               <div className="relative aspect-video">
                 {learnerSlides.map((slide, index) => (
-                  <img
+                  <Image
                     key={slide.id}
-                    src={slide.image?.src || slide.image}
+                    src={slide.image}
                     alt={slide.label}
-                    className={`absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 ${
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className={`object-contain p-3 transition-opacity duration-500 ${
                       index === activeSlide ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -324,11 +356,13 @@ const AgenticAIBuilderPlayground = () => {
             <div className="relative rounded-xl border-2 border-neutral-200 bg-[#f9f7ef] overflow-hidden">
               <div className="relative aspect-video">
                 {builderSlides.map((slide, index) => (
-                  <img
+                  <Image
                     key={slide.id}
-                    src={slide.image?.src || slide.image}
+                    src={slide.image}
                     alt={slide.label}
-                    className={`absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 ${
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className={`object-contain p-3 transition-opacity duration-500 ${
                       index === activeBuilderSlide ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -390,11 +424,13 @@ const AgenticAIBuilderPlayground = () => {
             <div className="relative rounded-xl border-2 border-neutral-200 bg-[#f9f7ef] overflow-hidden">
               <div className="relative aspect-video">
                 {adminSlides.map((slide, index) => (
-                  <img
+                  <Image
                     key={slide.id}
-                    src={slide.image?.src || slide.image}
+                    src={slide.image}
                     alt={slide.label}
-                    className={`absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 ${
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className={`object-contain p-3 transition-opacity duration-500 ${
                       index === activeAdminSlide ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -571,10 +607,11 @@ const AgenticAIBuilderPlayground = () => {
                       key={idx}
                       className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-[#f9f7ef] border-2 border-neutral-200 rounded-xl hover:border-[#1569a9]/40 hover:shadow-lg transition-all duration-300"
                     >
-                      <img
-                        src={logo?.src || logo}
-                        alt="AI Tool Logo"
-                        className="max-h-14 max-w-[130px] object-contain opacity-70 hover:opacity-100 transition-opacity"
+                      <Image
+                        src={logo}
+                        alt={LOGO_NAMES.get(logo) ?? ""}
+                        sizes="130px"
+                        className="w-auto h-auto max-h-14 max-w-[130px] object-contain opacity-70 hover:opacity-100 transition-opacity"
                       />
                     </div>
                   ))}
@@ -601,10 +638,11 @@ const AgenticAIBuilderPlayground = () => {
                       key={idx}
                       className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-[#f9f7ef] border-2 border-neutral-200 rounded-xl hover:border-[#1569a9]/40 hover:shadow-lg transition-all duration-300"
                     >
-                      <img
-                        src={logo?.src || logo}
-                        alt="AI Tool Logo"
-                        className="max-h-14 max-w-[130px] object-contain opacity-70 hover:opacity-100 transition-opacity"
+                      <Image
+                        src={logo}
+                        alt={LOGO_NAMES.get(logo) ?? ""}
+                        sizes="130px"
+                        className="w-auto h-auto max-h-14 max-w-[130px] object-contain opacity-70 hover:opacity-100 transition-opacity"
                       />
                     </div>
                   ))}
@@ -632,10 +670,11 @@ const AgenticAIBuilderPlayground = () => {
                       key={idx}
                       className="h-24 w-40 flex-shrink-0 flex items-center justify-center bg-[#f9f7ef] border-2 border-neutral-200 rounded-xl hover:border-[#1569a9]/40 hover:shadow-lg transition-all duration-300"
                     >
-                      <img
-                        src={logo?.src || logo}
-                        alt="AI Tool Logo"
-                        className="max-h-14 max-w-[130px] object-contain opacity-70 hover:opacity-100 transition-opacity"
+                      <Image
+                        src={logo}
+                        alt={LOGO_NAMES.get(logo) ?? ""}
+                        sizes="130px"
+                        className="w-auto h-auto max-h-14 max-w-[130px] object-contain opacity-70 hover:opacity-100 transition-opacity"
                       />
                     </div>
                   ))}

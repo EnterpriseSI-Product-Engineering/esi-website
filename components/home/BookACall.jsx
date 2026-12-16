@@ -20,11 +20,14 @@ import { Textarea } from "@/components/ui/textarea";
 export default function BookACall() {
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
   const [status, setStatus] = useState("employee"); // 'employee' | 'student'
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setHasFailed(false);
+    const form = e.target;
 
     try {
       const formData = new FormData(e.target);
@@ -32,17 +35,20 @@ export default function BookACall() {
       formData.append("_template", "table");
       formData.append("userStatus", status === "employee" ? "Employee" : "Student");
 
-      await fetch("https://formsubmit.co/abhiroop@enterprisesi.co", {
+      const res = await fetch("https://formsubmit.co/ajax/abhiroop@enterprisesi.co", {
         method: "POST",
+        headers: { Accept: "application/json" },
         body: formData,
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error("send failed");
 
       setIsLoading(false);
       setIsSubmitted(true);
-      e.target.reset();
+      form.reset();
     } catch {
       setIsLoading(false);
-      setIsSubmitted(true);
+      setHasFailed(true);
     }
   };
 
@@ -337,6 +343,11 @@ export default function BookACall() {
 
                   {/* Submit Button */}
                   <div className="pt-2">
+                    {hasFailed && (
+                      <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                        We could not send your request. Please try again, or email sales@enterprisesi.co.
+                      </p>
+                    )}
                     <button
                       type="submit"
                       disabled={isLoading}

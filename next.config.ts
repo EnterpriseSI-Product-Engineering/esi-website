@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     qualities: [75, 100],
+    formats: ["image/avif", "image/webp"],
   },
   cacheComponents: true,
   partialPrefetching: true,

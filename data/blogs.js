@@ -1,4 +1,7 @@
-export const blogs = [
+import { validateContent } from "../lib/validateContent.js";
+
+// Set `draft: true` on a post to keep it unpublished (404, not in the sitemap).
+const posts = [
   {
     slug: "agentic-ai-playground-bfsi-fintech",
     title:
@@ -177,5 +180,11 @@ export const blogs = [
     ],
   },
 ];
+
+export const blogs = validateContent(
+  "blog",
+  posts.filter((p) => !p.draft),
+  ["title", "excerpt", "publishedAt", "content"],
+);
 
 export const getBlogBySlug = (slug) => blogs.find((post) => post.slug === slug);

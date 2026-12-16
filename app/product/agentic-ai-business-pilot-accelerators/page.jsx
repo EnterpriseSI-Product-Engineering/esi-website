@@ -1,4 +1,5 @@
 import AgenticAIBusinessPilotAccelerators from "@/views/AgenticAIBusinessPilotAccelerators";
+import RelatedSolutions from "@/components/common/RelatedSolutions";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -9,5 +10,10 @@ export const metadata = buildMetadata({
 });
 
 export default function Page() {
-  return <AgenticAIBusinessPilotAccelerators />;
+  return (
+    <>
+      <AgenticAIBusinessPilotAccelerators />
+      <RelatedSolutions current="/product/agentic-ai-business-pilot-accelerators" />
+    </>
+  );
 }

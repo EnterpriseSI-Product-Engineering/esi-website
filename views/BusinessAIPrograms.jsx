@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { Sparkles, Users, Target, TrendingUp, Layers, CheckCircle, Clock, BookOpen, Brain, Award, Zap } from "lucide-react";
 import { GradientCard } from "@/components/ui/animatedcard";
 
@@ -91,6 +92,7 @@ const usps = [
 const BusinessAIPrograms = () => {
   return (
     <div className="w-full bg-[#f9f7ef] min-h-screen container mx-auto px-4 py-32">
+      <Breadcrumbs items={[["Business AI Programs", "/solutions/business-ai-programs"]]} />
       <div className="max-w-5xl mx-auto text-center mb-16 mt-20">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-5 py-2 mb-8 rounded-full bg-[#1569a9]/5 border border-[#1569a9]/20">

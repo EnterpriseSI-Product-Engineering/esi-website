@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -240,11 +241,12 @@ const CopilotCarousel = ({ copilots, areaKey }) => {
                   } ${styles.border} bg-[#f9f7ef] min-h-[320px] flex items-center justify-center overflow-hidden`}
                 >
                   {copilot.imageSource ? (
-                    <img
-                      src={copilot.imageSource?.src || copilot.imageSource}
+                    <Image
+                      src={copilot.imageSource}
                       alt={copilot.name}
-                      className="w-full h-full object-contain p-2"
-                      loading="lazy"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-contain p-2"
                     />
                   ) : (
                     <div className="text-center p-8">

@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import Link from "next/link";
 
 const agendas = [
@@ -68,6 +69,7 @@ const industries = [
 const AgenticBusinessAccelerationPlatform = () => {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28">
+      <Breadcrumbs items={[["Product Innovations", "/product-innovation"], ["Agentic Business Acceleration Platform", "/product-innovation/agentic-business-acceleration-platform"]]} />
       <div className="max-w-3xl mx-auto mt-4 sm:mt-8 md:mt-12">
         {/* Back Link */}
         <Link

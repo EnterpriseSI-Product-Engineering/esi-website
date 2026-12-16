@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { Rocket, Gamepad2, Zap, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -24,6 +25,7 @@ const platformFeatures = [
 const Product = () => {
   return (
     <div className="container mt-20 md:mt-0 mx-auto py-20 md:py-40 px-4">
+      <Breadcrumbs items={[["Platform", "/product"]]} />
       <h1 className="text-4xl md:text-6xl font-bold text-center">
         Overview of Our Platform
       </h1>

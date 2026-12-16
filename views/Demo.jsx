@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import { useState } from "react";
 import {
   Calendar,
@@ -16,11 +17,14 @@ import { Textarea } from "@/components/ui/textarea";
 const Demo = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
   const [status, setStatus] = useState("employee"); // 'employee' | 'student'
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setHasFailed(false);
+    const form = e.target;
 
     try {
       const formData = new FormData(e.target);
@@ -31,22 +35,26 @@ const Demo = () => {
       formData.append("_template", "table");
       formData.append("userStatus", status === "employee" ? "Employee" : "Student");
 
-      await fetch("https://formsubmit.co/abhiroop@enterprisesi.co", {
+      const res = await fetch("https://formsubmit.co/ajax/abhiroop@enterprisesi.co", {
         method: "POST",
+        headers: { Accept: "application/json" },
         body: formData,
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error("send failed");
 
       setIsLoading(false);
       setIsSubmitted(true);
-      e.target.reset();
+      form.reset();
     } catch {
       setIsLoading(false);
-      setIsSubmitted(true);
+      setHasFailed(true);
     }
   };
 
   return (
     <div className="min-h-screen bg-[#f9f7ef] pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+      <Breadcrumbs items={[["Schedule a Demo", "/demo"]]} />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
@@ -259,6 +267,11 @@ const Demo = () => {
 
               {/* Submit Button */}
               <div className="pt-2">
+                {hasFailed && (
+                  <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+                    We could not send your request. Please try again, or email sales@enterprisesi.co.
+                  </p>
+                )}
                 <button
                   type="submit"
                   disabled={isLoading}

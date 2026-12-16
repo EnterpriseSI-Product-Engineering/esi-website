@@ -68,6 +68,9 @@ export default function CourseCatalog({ intro, programCards, domainSection }) {
               </div>
             ))}
           </div>
+          {visibleCards.length === 0 && (
+            <p className="mt-6 text-center text-neutral-600">No courses in this category yet.</p>
+          )}
         </section>
       )}
 

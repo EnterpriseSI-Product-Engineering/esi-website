@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { OrbitingCircles } from "@/components/ui/orbiting-circles";
 import { VSCodeLogo, IMGS } from "@/assets";
 const StacbotUses = () => {
@@ -16,7 +17,7 @@ const StacbotUses = () => {
             delay={20}
             radius={80}
           >
-            <img src={VSCodeLogo?.src || VSCodeLogo} alt="vs code logo" />
+            <Image src={VSCodeLogo} alt="VS Code logo" />
           </OrbitingCircles>
           <OrbitingCircles
             className="size-[30px] border-none bg-transparent"
@@ -43,12 +44,12 @@ const StacbotUses = () => {
             delay={20}
             reverse
           >
-            <img src={VSCodeLogo?.src || VSCodeLogo} alt="vs code logo" />
+            <Image src={VSCodeLogo} alt="VS Code logo" />
           </OrbitingCircles>
         </div>
       </div>
       <div className="border  rounded-xl grid place-items-center bg-[#f9f7ef]">
-        <img src={IMGS.STACBOT_GIF} alt="" className="mt-15" />
+        <img src={IMGS.STACBOT_GIF} alt="" loading="lazy" className="mt-15" />
       </div>
     </div>
   );

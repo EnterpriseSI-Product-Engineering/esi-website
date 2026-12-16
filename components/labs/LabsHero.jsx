@@ -1,16 +1,10 @@
+import Image from "next/image";
 import { LabsVector } from "@/assets";
 
 export default function LabsHero() {
   return (
     <div className="bg-[#f2efe4]">
       <section className="relative lg:pb-40 bg-[#f9f7ef]">
-        <div className="absolute bottom-0 right-0 overflow-hidden">
-          <img
-            className="w-full h-auto origin-bottom-right transform scale-150 lg:w-auto lg:mx-auto lg:object-cover lg:scale-75"
-            src="https://cdn.rareblocks.xyz/collection/clarity/images/hero/1/background-pattern.png"
-            alt=""
-          />
-        </div>
 
         <div className="relative px-4 mx-auto container">
           <div className="grid grid-cols-1 gap-y-4 lg:items-center lg:grid-cols-2 xl:grid-cols-2">
@@ -19,7 +13,7 @@ export default function LabsHero() {
                 Empowering Your Teams with Practical Training Labs
               </h1>
               <p className="mt-2 text-lg text-gray-600 sm:mt-6 font-inter">
-                At Kloudstac, we provide hands-on training labs designed to
+                At EnterpriseSI, we provide hands-on training labs designed to
                 upskill professionals with real-world cloud and technology
                 solutions. Our training modules are crafted to ensure your teams
                 write clean, efficient, and production-ready code while
@@ -36,7 +30,7 @@ export default function LabsHero() {
             </div>
 
             <div className="xl:col-span-1">
-              <img className="w-full mx-auto" src={LabsVector?.src || LabsVector} alt="" />
+              <Image className="w-full h-auto mx-auto" src={LabsVector} alt="" sizes="(max-width: 1024px) 100vw, 50vw" />
             </div>
           </div>
         </div>

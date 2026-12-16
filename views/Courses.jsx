@@ -1,6 +1,9 @@
+import JsonLd, { webPageLd } from "@/components/common/JsonLd";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { programs } from "@/data/programs";
+import { categories } from "@/data/categories";
 import CourseCatalog from "@/components/courses/CourseCatalog";
 
 const domainInDepthCourses = [
@@ -209,12 +212,27 @@ const Courses = () => {
 
   return (
     <div className="pt-32 md:pt-40 pb-20 bg-[#f9f7ef] min-h-screen">
+      <JsonLd data={webPageLd("CollectionPage", "/courses", "AI courses")} />
+      <div className="container mx-auto mb-6 max-w-6xl px-4 sm:px-6 lg:px-8"><Breadcrumbs className="" items={[["Courses", "/courses"]]} /></div>
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-20">
         <CourseCatalog
           intro={intro}
           programCards={programCards}
           domainSection={domainSection}
         />
+
+        <nav aria-label="Course categories" className="text-center">
+          <h2 className="text-2xl font-bold text-neutral-900">Browse by category</h2>
+          <ul className="mt-4 flex flex-wrap justify-center gap-4">
+            {Object.values(categories).map((c) => (
+              <li key={c.path}>
+                <Link href={c.path} className="font-medium text-[#1569a9] underline underline-offset-4">
+                  {c.name} courses
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* WHY CHOOSE US */}
         <section id="why-choose-us" className="scroll-mt-28 border-t border-neutral-200 pt-16 bg-[#f9f7ef]">

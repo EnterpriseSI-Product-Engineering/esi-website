@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/common/Breadcrumbs";
 import {
   ArrowDown,
   ArrowRight,
@@ -45,12 +46,10 @@ export default function CourseHero({ program }) {
       />
 
       <div className="relative container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/courses"
-          className="text-sm font-medium text-[#1569a9] transition-colors hover:text-slate-900"
-        >
-          &larr; Back to Courses
-        </Link>
+        <Breadcrumbs
+          className=""
+          items={[["Courses", "/courses"], [program.title, `/courses/${program.slug}`]]}
+        />
 
         <div className="mt-6 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
           <div>
@@ -63,10 +62,10 @@ export default function CourseHero({ program }) {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/demo"
+                href={program.comingSoon ? "#updates" : "/demo"}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
               >
-                Enroll
+                {program.comingSoon ? "Get course updates" : "Enroll"}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               {/* Smooth scrolling comes from `scroll-behavior` on html */}
