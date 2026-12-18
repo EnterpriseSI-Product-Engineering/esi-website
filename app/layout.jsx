@@ -1,3 +1,4 @@
+import GoogleTagManager from "@/components/common/GoogleTagManager";
 import Analytics from "@/components/common/Analytics";
 import "./index.css";
 import { Space_Grotesk } from "next/font/google";
@@ -63,6 +64,9 @@ export default function RootLayout({ children }) {
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        <GoogleTagManager />
+      </head>
       <body className="font-sans antialiased bg-[#f9f7ef]" suppressHydrationWarning>
         <a
           href="#main"

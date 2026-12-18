@@ -541,7 +541,7 @@ Additional checks:
 - [ ] Corporate testimonials. _needs permitted quotes_
 - [~] Trainer credentials. _no named trainers_
 - [x] Corporate inquiry forms. _activate FormSubmit with one test submission_
-- [~] Relevant conversion tracking. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Relevant conversion tracking. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager_
 - [~] Clear business contact information. _email only; no phone or address published_
 - [x] Internal links between related enterprise services.
 - [~] Unique keywords for each enterprise service. _no approved keyword map_
@@ -619,15 +619,15 @@ If the website serves multiple countries or languages:
 - [ ] Monitor indexed and excluded URLs. _needs Search Console access_
 
 ## Google Analytics 4
-- [~] Install GA4. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Install GA4. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager_
 - [x] Configure consent requirements where applicable. _GA loads only after the visitor accepts_
-- [~] Track organic traffic. _code ready; needs `NEXT_PUBLIC_GA_ID`_
-- [~] Track course page visits. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Track organic traffic. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager_
+- [~] Track course page visits. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager_
 - [ ] Track course enrollments. _no enrolment flow exists_
-- [~] Track corporate inquiry submissions. _code ready; needs `NEXT_PUBLIC_GA_ID`; `generate_lead`_
-- [~] Track CTA clicks. _code ready; needs `NEXT_PUBLIC_GA_ID`; `cta_click`_
-- [~] Track form completion. _code ready; needs `NEXT_PUBLIC_GA_ID`; `generate_lead`_
-- [~] Track conversion events. _code ready; needs `NEXT_PUBLIC_GA_ID`_
+- [~] Track corporate inquiry submissions. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager; `generate_lead`_
+- [~] Track CTA clicks. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager; `cta_click`_
+- [~] Track form completion. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager; `generate_lead`_
+- [~] Track conversion events. _GTM `GTM-TD28WDPM` installed; needs a GA4 tag and triggers in Tag Manager_
 - [~] Avoid duplicate event tracking. _one event per action; verify in DebugView_
 - [ ] Exclude internal traffic where appropriate. _set in GA4 admin_
 - [ ] Verify conversion events. _verify in GA4 after deploy_

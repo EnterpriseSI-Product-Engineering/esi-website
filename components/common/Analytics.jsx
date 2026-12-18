@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import Script from "next/script";
 import { track } from "@/lib/analytics";
 
-// GA4 is off unless NEXT_PUBLIC_GA_ID is set, and loads only after consent.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// Consent banner and CTA tracking. The tag itself is in GoogleTagManager.jsx.
 const KEY = "analytics-consent"; // "granted" | "denied"
 
 const subscribe = (cb) => {
@@ -19,7 +17,6 @@ export default function Analytics() {
   const consent = useSyncExternalStore(subscribe, read, readOnServer);
 
   useEffect(() => {
-    if (!GA_ID) return;
     // One delegated listener for the calls to action.
     const onClick = (e) => {
       const href = e.target.closest?.("a[href]")?.getAttribute("href");
@@ -32,21 +29,15 @@ export default function Analytics() {
 
   const choose = (value) => {
     localStorage.setItem(KEY, value);
+    // gtag-style consent commands must be pushed as an `arguments` object
+    (function () {
+      window.dataLayer?.push(arguments);
+    })("consent", "update", { analytics_storage: value });
     window.dispatchEvent(new Event(KEY));
   };
 
-  if (!GA_ID) return null;
-
   return (
     <>
-      {consent === "granted" && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
-          </Script>
-        </>
-      )}
       {consent === "ask" && (
         <div
           role="region"
