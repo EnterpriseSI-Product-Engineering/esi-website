@@ -1,0 +1,49 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { CheckCircle2, Clock } from "lucide-react";
+
+export default function PaymentStatus() {
+  const orderId = useSearchParams().get("order_id");
+  const [state, setState] = useState({ loading: true });
+
+  const check = useCallback(() => {
+    setState({ loading: true });
+    fetch(`/api/payments/verify?order_id=${encodeURIComponent(orderId ?? "")}`)
+      .then(async (r) => setState({ ...(await r.json()), ok: r.ok }))
+      .catch(() => setState({ ok: false, error: "Could not check the payment." }));
+  }, [orderId]);
+  useEffect(check, [check]);
+
+  const paid = state.status === "PAID";
+  return (
+    <div className="mx-auto flex min-h-screen max-w-lg items-center px-4 pb-16 pt-32">
+      <div className="w-full rounded-3xl border border-neutral-300/80 bg-white p-8 text-center shadow-xl">
+        {state.loading ? (
+          <p className="text-neutral-600">Confirming your payment…</p>
+        ) : paid ? (
+          <>
+            <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" />
+            <h1 className="mt-4 text-2xl font-semibold">Payment successful</h1>
+            <p className="mt-2 text-neutral-600">You are enrolled. We will be in touch with next steps.</p>
+            <Link href={`/courses/${state.course}`} className="mt-6 inline-block rounded-lg bg-[#1569a9] px-6 py-3 text-sm font-medium text-white">
+              Go to course
+            </Link>
+          </>
+        ) : (
+          <>
+            <Clock className="mx-auto h-12 w-12 text-amber-500" />
+            <h1 className="mt-4 text-2xl font-semibold">Payment not confirmed yet</h1>
+            <p className="mt-2 text-neutral-600">{state.error ?? "If you were charged, it can take a minute to confirm."}</p>
+            <div className="mt-6 flex justify-center gap-3">
+              <button onClick={check} className="rounded-lg bg-[#1569a9] px-6 py-3 text-sm font-medium text-white">Check again</button>
+              <Link href="/courses" className="rounded-lg border border-neutral-300 px-6 py-3 text-sm font-medium">Back to courses</Link>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

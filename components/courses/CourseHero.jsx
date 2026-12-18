@@ -62,13 +62,19 @@ export default function CourseHero({ program }) {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/demo"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
-              >
-                Enroll
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              {program.comingSoon ? (
+                <span className="inline-flex items-center justify-center rounded-lg bg-neutral-300 px-8 py-3.5 font-semibold text-neutral-600">
+                  Coming Soon
+                </span>
+              ) : (
+                <Link
+                  href={`/checkout/${program.slug}`}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
+                >
+                  Enroll
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
               {/* Smooth scrolling comes from `scroll-behavior` on html */}
               <a
                 href="#syllabus"

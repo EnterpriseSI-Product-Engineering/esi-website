@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { programs } from "@/data/programs";
 
 const useHoverDropdown = () => {
@@ -34,6 +35,19 @@ const useHoverDropdown = () => {
 
 const Navbar = () => {
   const pathname = usePathname();
+  const router = useRouter();
+  const [user, setUser] = useState(null);
+  // Re-check on navigation so the button flips right after login/logout.
+  useEffect(() => {
+    fetch("/api/auth/me").then((r) => (r.ok ? r.json() : null)).then((d) => setUser(d?.user ?? null)).catch(() => {});
+  }, [pathname]);
+  const logout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    setIsMobileMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  };
   const productMenu = useHoverDropdown();
   const solutionsMenu = useHoverDropdown();
   const thoughtLeadershipMenu = useHoverDropdown();
@@ -342,6 +356,15 @@ const Navbar = () => {
         </div>
         {/* action button */}
         <div className="hidden lg:flex items-center gap-4">
+          {user ? (
+            <button onClick={logout} className="text-[15px] font-medium text-neutral-900 hover:text-[#1569a9]">
+              Log out
+            </button>
+          ) : (
+            <Link href="/login" className="text-[15px] font-medium text-neutral-900 hover:text-[#1569a9]">
+              Log in
+            </Link>
+          )}
           <Link href="/demo">
             <LiquidButton
               size={"default"}
@@ -501,7 +524,16 @@ const Navbar = () => {
             >
               About Us
             </Link>
-            <div className="pt-4">
+            <div className="pt-4 space-y-3">
+              {user ? (
+                <button onClick={logout} className="block w-full py-2 text-left text-lg font-semibold text-esi-primary">
+                  Log out
+                </button>
+              ) : (
+                <Link href="/login" onClick={() => setIsMobileMenuOpen(false)} className="block py-2 text-lg font-semibold text-esi-primary">
+                  Log in / Sign up
+                </Link>
+              )}
               <Link href="/demo" onClick={() => setIsMobileMenuOpen(false)}>
                 <LiquidButton size="lg" className="w-full">
                   Book a demo
