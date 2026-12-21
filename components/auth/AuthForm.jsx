@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { api, setToken } from "@/lib/api";
 import { Eye, EyeOff, Lock, Mail, Phone, User, CheckCircle2 } from "lucide-react";
 
 const perks = [
@@ -39,19 +40,23 @@ export default function AuthForm({ mode }) {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const res = await fetch(`/api/auth/${mode}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
-    }).catch(() => null);
-    if (res?.ok) {
+    const form = Object.fromEntries(new FormData(e.target));
+    let res = register ? await api("/auth/register", { method: "POST", body: form, auth: false }) : null;
+    // Register has no session of its own, so log in right after it succeeds.
+    if (!register || res.ok) res = await api("/auth/login", { method: "POST", body: { email: form.email, password: form.password }, auth: false });
+    if (res.ok && res.data?.accessToken) {
+      setToken(res.data.accessToken);
       // Only same-site relative redirects; default is the homepage.
       router.push(next?.startsWith("/") && !next.startsWith("//") ? next : "/");
       router.refresh();
       return; // keep the button disabled while navigating
     }
     setBusy(false);
-    setError((await res?.json().catch(() => null))?.error ?? "Something went wrong. Try again.");
+    setError(
+      res.data?.requires2FA
+        ? "This account uses two-factor login, which is not supported here yet."
+        : res.error ?? "Something went wrong. Try again."
+    );
   }
 
   return (
@@ -82,7 +87,12 @@ export default function AuthForm({ mode }) {
           </p>
 
           <form onSubmit={onSubmit} className="space-y-4">
-            {register && <Field icon={User} label="Full name" name="name" required autoComplete="name" placeholder="Jane Doe" />}
+            {register && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field icon={User} label="First name" name="firstName" required autoComplete="given-name" placeholder="Jane" />
+                <Field icon={User} label="Last name" name="lastName" required autoComplete="family-name" placeholder="Doe" />
+              </div>
+            )}
             <Field icon={Mail} label="Email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" />
             {register && (
               <Field icon={Phone} label="Phone (optional)" name="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" />

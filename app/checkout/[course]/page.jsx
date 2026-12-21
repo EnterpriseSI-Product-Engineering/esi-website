@@ -10,6 +10,6 @@ export default async function Page({ params }) {
   const program = getProgram((await params).course);
   if (!program || program.comingSoon) notFound();
   return (
-    <Checkout slug={program.slug} title={program.title} price={program.price} />
+    <Checkout slug={program.slug} title={program.title} />
   );
 }

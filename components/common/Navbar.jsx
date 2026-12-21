@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { getSession, logout as apiLogout } from "@/lib/api";
 import { programs } from "@/data/programs";
 
 const useHoverDropdown = () => {
@@ -39,10 +40,10 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
   // Re-check on navigation so the button flips right after login/logout.
   useEffect(() => {
-    fetch("/api/auth/me").then((r) => (r.ok ? r.json() : null)).then((d) => setUser(d?.user ?? null)).catch(() => {});
+    getSession().then(setUser);
   }, [pathname]);
   const logout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
+    await apiLogout();
     setUser(null);
     setIsMobileMenuOpen(false);
     router.push("/");

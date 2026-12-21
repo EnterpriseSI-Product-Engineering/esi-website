@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Clock } from "lucide-react";
+import { api, refresh } from "@/lib/api";
 
 export default function PaymentStatus() {
   const orderId = useSearchParams().get("order_id");
@@ -11,9 +12,11 @@ export default function PaymentStatus() {
 
   const check = useCallback(() => {
     setState({ loading: true });
-    fetch(`/api/payments/verify?order_id=${encodeURIComponent(orderId ?? "")}`)
-      .then(async (r) => setState({ ...(await r.json()), ok: r.ok }))
-      .catch(() => setState({ ok: false, error: "Could not check the payment." }));
+    api(`/payments/orders/${encodeURIComponent(orderId ?? "")}`).then(async (r) => {
+      // Enrollment changes the user's company/batch, so fetch a token carrying the new claims.
+      if (r.data?.status === "PAID") await refresh();
+      setState({ ...r.data, error: r.ok ? undefined : r.error ?? "Could not check the payment." });
+    });
   }, [orderId]);
   useEffect(check, [check]);
 

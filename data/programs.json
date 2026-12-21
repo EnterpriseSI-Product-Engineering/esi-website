@@ -1,7 +1,6 @@
 [
   {
     "slug": "ai-deployment-strategist",
-    "price": 399,
     "pathway": "Business + Technology",
     "title": "AI Deployment Strategist",
     "summary": "An intensive, 80-hour learning experience designed to develop professionals who can bridge business needs and AI engineering to deliver real-world enterprise AI solutions.",
@@ -141,7 +140,6 @@
   },
   {
     "slug": "ai-forward-deployed-engineer",
-    "price": 699,
     "pathway": "Technical / Engineering · 80 Hours · 40 Labs · 2 Capstones",
     "title": "AI Forward Deployed Engineer (FDE)",
     "summary": "Develop the technical and consulting capabilities to design, build, integrate and deploy production-oriented AI agents and RAG applications. Learn the complete AI implementation lifecycle through hands-on labs and capstone projects.",
@@ -257,7 +255,6 @@
   },
   {
     "slug": "ai-strategist-business-operator",
-    "price": 499,
     "pathway": "Non-Tech & Low-Tech Roles · 40 Hours",
     "title": "AI Business Operator | AI Deployment Strategist",
     "summary": "Learn to put AI Agents to work in real businesses, without writing code. Spot the right use cases, redesign processes around Agents, and take AI from pilot to production.",
@@ -369,7 +366,6 @@
   },
   {
     "slug": "ai-native-software-development",
-    "price": null,
     "comingSoon": true,
     "title": "Agentic Software Development Engineer",
     "summary": "Build software with AI coding agents such as Claude Code, Codex and GitHub Copilot.",

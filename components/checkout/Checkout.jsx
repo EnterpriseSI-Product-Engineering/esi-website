@@ -3,38 +3,36 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, ShieldCheck } from "lucide-react";
+import { api, getSession } from "@/lib/api";
 
-export default function Checkout({ slug, title, price }) {
+export default function Checkout({ slug, title }) {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
+  const [price, setPrice] = useState(null);
   const [busy, setBusy] = useState(false);
 
   // Not logged in (and refresh failed) -> login, then come straight back here.
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => (d?.user ? setUser(d.user) : router.replace(`/login?next=${encodeURIComponent(`/checkout/${slug}`)}`)))
-      .catch(() => setError("Could not check your login. Refresh the page."));
+    Promise.all([getSession(), api(`/payments/courses/${slug}`, { auth: false })])
+      .then(([u, c]) => {
+        if (!u) return router.replace(`/login?next=${encodeURIComponent(`/checkout/${slug}`)}`);
+        setUser(u);
+        setPrice(c.data?.price ?? 0);
+      })
+      .catch(() => setError("Could not reach the server. Refresh the page."));
   }, [slug, router]);
 
   async function pay(e) {
     e.preventDefault();
     setBusy(true);
     setError("");
-    try {
-      const res = await fetch("/api/payments/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ course: slug, phone: new FormData(e.target).get("phone") }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      window.location.href = data.url; // Cashfree's hosted payment page; it returns to /checkout/status
+    const res = await api("/payments/orders", { method: "POST", body: { course: slug, phone: new FormData(e.target).get("phone") } });
+    if (res.ok) {
+      window.location.href = res.data.url; // Cashfree's hosted payment page; it returns to /checkout/status
       return;
-    } catch (err) {
-      setError(err.message || "Something went wrong. Try again.");
     }
+    setError(res.error || "Something went wrong. Try again.");
     setBusy(false);
   }
 
@@ -59,9 +57,9 @@ export default function Checkout({ slug, title, price }) {
               </p>
             </div>
             <p className="text-sm text-neutral-600">
-              Enrolling as <span className="font-medium text-neutral-900">{user.name}</span> ({user.email})
+              Enrolling as <span className="font-medium text-neutral-900">{user.firstName} {user.lastName}</span> ({user.email})
             </p>
-            {!user.phone && (
+            {(
               <label className="block">
                 <span className="mb-1.5 block text-sm font-medium text-neutral-700">Mobile number (required by the payment gateway)</span>
                 <input
