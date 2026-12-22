@@ -23,7 +23,7 @@ export default function Checkout({ slug, title }) {
         setOwned(!!me.data?.courses?.includes(slug));
         setPhone(me.data?.phone ?? "");
         setUser(u);
-        setPrice(c.data?.price ?? 0);
+        setPrice(c.data?.available ? c.data.price : 0); // no batch yet = not for sale
       })
       .catch(() => setError("Could not reach the server. Refresh the page."));
   }, [slug, router]);
@@ -69,7 +69,7 @@ export default function Checkout({ slug, title }) {
               <p className="mt-3 flex items-baseline justify-between border-t border-neutral-300/70 pt-3">
                 <span className="text-sm text-neutral-600">Total</span>
                 <span className="text-2xl font-semibold text-[#1569a9]">
-                  {available ? `₹${price.toLocaleString("en-IN")}` : "Not priced yet"}
+                  {available ? `₹${price.toLocaleString("en-IN")}` : "Not open for enrollment yet"}
                 </span>
               </p>
             </div>
