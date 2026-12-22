@@ -11,12 +11,17 @@ export default function Checkout({ slug, title }) {
   const [error, setError] = useState("");
   const [price, setPrice] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [owned, setOwned] = useState(false);
+  const [phone, setPhone] = useState("");
 
   // Not logged in (and refresh failed) -> login, then come straight back here.
   useEffect(() => {
     Promise.all([getSession(), api(`/payments/courses/${slug}`, { auth: false })])
-      .then(([u, c]) => {
+      .then(async ([u, c]) => {
         if (!u) return router.replace(`/login?next=${encodeURIComponent(`/checkout/${slug}`)}`);
+        const me = await api("/payments/me");
+        setOwned(!!me.data?.courses?.includes(slug));
+        setPhone(me.data?.phone ?? "");
         setUser(u);
         setPrice(c.data?.price ?? 0);
       })
@@ -41,9 +46,21 @@ export default function Checkout({ slug, title }) {
   return (
     <div className="mx-auto flex min-h-screen max-w-lg items-center px-4 pb-16 pt-32">
       <div className="w-full rounded-3xl border border-neutral-300/80 bg-white p-6 shadow-xl sm:p-10">
-        <h1 className="text-2xl font-semibold text-neutral-900">Complete your enrollment</h1>
+        <h1 className="text-2xl font-semibold text-neutral-900">{owned ? "You're already enrolled" : "Complete your enrollment"}</h1>
         {!user ? (
           <p className="mt-6 text-sm text-neutral-600">{error || "Checking your account…"}</p>
+        ) : owned ? (
+          <div className="mt-6 space-y-5">
+            <p className="text-sm text-neutral-600">
+              <span className="font-medium text-neutral-900">{title}</span> is already on your account ({user.email}).
+            </p>
+            <a
+              href={process.env.NEXT_PUBLIC_LAB_URL}
+              className="flex h-12 w-full items-center justify-center rounded-lg bg-[#1569a9] font-medium text-white transition hover:bg-[#115a91]"
+            >
+              Enter platform
+            </a>
+          </div>
         ) : (
           <form onSubmit={pay} className="mt-6 space-y-5">
             <div className="rounded-xl bg-[#f9f7ef] p-4">
@@ -64,6 +81,7 @@ export default function Checkout({ slug, title }) {
                 <span className="mb-1.5 block text-sm font-medium text-neutral-700">Mobile number (required by the payment gateway)</span>
                 <input
                   name="phone" type="tel" required pattern="[+\d\s-]{10,15}" autoComplete="tel" placeholder="98765 43210"
+                  defaultValue={phone} title="10-digit mobile number"
                   className="h-11 w-full rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-[#1569a9] focus:ring-2 focus:ring-[#1569a9]/25"
                 />
               </label>

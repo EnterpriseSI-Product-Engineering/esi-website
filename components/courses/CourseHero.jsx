@@ -1,7 +1,7 @@
 import Link from "next/link";
+import EnrollButton from "./EnrollButton";
 import {
   ArrowDown,
-  ArrowRight,
   BookOpen,
   Clock,
   Layers,
@@ -67,13 +67,7 @@ export default function CourseHero({ program }) {
                   Coming Soon
                 </span>
               ) : (
-                <Link
-                  href={`/checkout/${program.slug}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1569a9] px-8 py-3.5 font-semibold text-white transition-colors hover:bg-[#0d5a8f]"
-                >
-                  Enroll
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <EnrollButton slug={program.slug} />
               )}
               {/* Smooth scrolling comes from `scroll-behavior` on html */}
               <a

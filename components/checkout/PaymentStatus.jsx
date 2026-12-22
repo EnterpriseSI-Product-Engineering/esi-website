@@ -20,6 +20,15 @@ export default function PaymentStatus() {
   }, [orderId]);
   useEffect(check, [check]);
 
+  const labUrl = process.env.NEXT_PUBLIC_LAB_URL;
+  const enrolled = state.status === "PAID" && state.enrollmentStatus === "ENROLLED";
+  // Send the buyer to the lab platform once enrolled; the button below is the fallback.
+  useEffect(() => {
+    if (!enrolled) return;
+    const t = setTimeout(() => window.location.assign(labUrl), 3000);
+    return () => clearTimeout(t);
+  }, [enrolled, labUrl]);
+
   const paid = state.status === "PAID";
   return (
     <div className="mx-auto flex min-h-screen max-w-lg items-center px-4 pb-16 pt-32">
@@ -30,10 +39,14 @@ export default function PaymentStatus() {
           <>
             <CheckCircle2 className="mx-auto h-12 w-12 text-green-600" />
             <h1 className="mt-4 text-2xl font-semibold">Payment successful</h1>
-            <p className="mt-2 text-neutral-600">You are enrolled. We will be in touch with next steps.</p>
-            <Link href={`/courses/${state.course}`} className="mt-6 inline-block rounded-lg bg-[#1569a9] px-6 py-3 text-sm font-medium text-white">
-              Go to course
-            </Link>
+            <p className="mt-2 text-neutral-600">{enrolled ? "You are enrolled. Redirecting you to the lab platform…" : "Payment received."}</p>
+            {enrolled ? (
+              <a href={labUrl} className="mt-6 inline-block rounded-lg bg-[#1569a9] px-6 py-3 text-sm font-medium text-white">
+                Open the lab platform
+              </a>
+            ) : (
+              <p className="mt-4 text-sm text-amber-700">We are setting up your access. If the lab does not open soon, contact support.</p>
+            )}
           </>
         ) : (
           <>
