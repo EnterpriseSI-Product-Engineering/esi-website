@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Clock } from "lucide-react";
@@ -19,6 +19,18 @@ export default function PaymentStatus() {
     });
   }, [orderId]);
   useEffect(check, [check]);
+
+  // Paid but still PENDING: the webhook may be mid-enrollment, so ask again for ~20s before giving up.
+  const retries = useRef(0);
+  const pending = state.status === "PAID" && state.enrollmentStatus === "PENDING";
+  useEffect(() => {
+    if (!pending || retries.current >= 10) return;
+    const t = setTimeout(() => {
+      retries.current += 1;
+      check();
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [pending, check]);
 
   const labUrl = process.env.NEXT_PUBLIC_LAB_URL;
   const enrolled = state.status === "PAID" && state.enrollmentStatus === "ENROLLED";
